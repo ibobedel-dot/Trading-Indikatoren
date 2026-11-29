@@ -3,7 +3,34 @@
 Eigene TradingView-Indikatoren (Pine Script v6) für Pepperstone-Märkte:
 GER40, US500, NAS100, US30, XAUUSD, XAGUSD, SPOTCRUDE.
 
-## Ibo IFVG-CISD 1.3 (aktuell)
+## Ibo IFVG-CISD 1.4 (aktuell)
+
+Datei: `indikatoren/ibo-ifvg-cisd-1.4.pine` · Zeitrahmen: M2 und M5 · in TradingView unter „Meine Skripte“
+
+**Neu gegenüber 1.3**
+- **Profil** (Auto / M2 / M5 / manuell, Standard Auto): erkennt den Zeitrahmen selbst
+  - **M2-Profil** (M1–M3): Mindest-RR 2,5, FVG ab 0,4 × ATR, Sweep gibt keinen ★
+  - **M5-Profil**: Mindest-RR 1,5, FVG ab 0,3 × ATR – genau wie 1.3
+  - manuell: Mindest-RR und FVG-Größe aus „Setup“
+- **★-Fenster nach Zeit statt nach Kerzen:** Sweep ≈ 100 Min., Premium/Discount ≈ 250 Min. (M5 = 20/50 Kerzen wie bisher, M2 = 50/125 Kerzen). Der SL bleibt beim Tief/Hoch der letzten 20 Kerzen.
+- Tabelle zeigt das aktive Profil, z. B. „Ibo IFVG 1.4 (M2-Profil)“
+- 20 Einstellungen
+
+**Test XAUUSD M2 (40 Tage, Trend-Filter H1, nur Signale mit Trend, beide Einstiege)**
+
+| | Alarme | R mit Trend | R pro Alarm |
+|---|---|---|---|
+| 1.3 (M5-Werte) | 275 | +68,0 | 0,25 |
+| **1.4 M2-Profil** | **169** | **+117,1** | **0,69** |
+| 1.4 M2-Profil, Alarme ab Note B | 71 | +67,5 | 0,95 |
+| zum Vergleich: SL-Fenster auch nach Zeit | 157 | +63,5 | 0,40 → verworfen |
+
+Noten auf M2 (R pro Signal): Kerzen-Fenster mit Sweep-★ A 0,54 / B 0,38 / C 1,62 (verkehrt) → 1.4 B 0,95 / C 0,57.
+Sweep auf M2: Setups ohne Sweep 1,11 R, mit Sweep 0,45 R pro Signal → auf M2 kein ★ für den Sweep. Auf M5 hilft der Sweep (+159,9 R mit / +44,8 R ohne) und bleibt ein ★.
+M5 unverändert: 296 Alarme, +177,0 R mit Trend (identisch mit 1.3).
+Empfehlung M2: „Alarme ab Note B“ für weniger, bessere Alarme. Hinweis: 40 Tage und auf denselben Daten gesucht – Werte eher optimistisch.
+
+## Ibo IFVG-CISD 1.3
 
 Datei: `indikatoren/ibo-ifvg-cisd-1.3.pine` · Zeitrahmen: M2 und M5 · in TradingView unter „Meine Skripte“
 
@@ -164,6 +191,7 @@ Alle Signale kommen nur auf Kerzenschluss. Die Zeiten gelten für Europe/Vienna.
 | IFVG-CISD 1.1 | Killzones inkl. NY PM (Hintergrund zuschaltbar), Linien nur für den aktuellen Plan mit Preisschildern, Tabelle mit Ablauf/Trend/Plan, Limit-Order-Plan mit Nähe-Alarm, aggressiver Einstieg zuschaltbar. |
 | IFVG-CISD 1.2 | IFVG als dünner lila Rahmen an der ursprünglichen FVG statt gefüllter Box, Ergebnis-Label (blau/grün/rot/grau nach R), Trend-Reihenfolge M5→H4. |
 | IFVG-CISD 1.3 | Trend-Filter M5/M15/H1/H4 (Standard H1): Gegen-Trend-Signale grau ohne Alarm oder ausgeblendet; Zähler R mit/gegen Trend. |
+| IFVG-CISD 1.4 | Profil Auto/M2/M5/manuell (M2: RR 2,5, FVG 0,4 × ATR, Sweep ohne ★), ★-Fenster nach Zeit statt Kerzen; M5 unverändert. |
 
 ## In TradingView verwenden
 
