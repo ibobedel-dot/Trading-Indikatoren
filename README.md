@@ -24,6 +24,19 @@ Datei: `indikatoren/ibo-ifvg-cisd-1.3.pine` · Zeitrahmen: M2 und M5 · in Tradi
 
 → H1 und H4 filtern gut, M15 ist auf M5 kontraproduktiv. Standard H1 (gleich stark wie H4, reagiert schneller).
 
+**Test XAUUSD M2 (40 Tage, beide Einstiege zusammen)**
+
+| Trend-Filter | Signale mit Trend (Alarm) | R mit Trend | R gegen Trend |
+|---|---|---|---|
+| Aus | 586 | −68,7 | – |
+| M5 | 242 | +19,0 | −87,7 |
+| M15 | 255 | +61,6 | −130,3 |
+| H1 | 275 | +68,0 | −136,7 |
+| H4 | 274 | −8,9 | −59,9 |
+
+→ Auf M2 ist der Trend-Filter Pflicht; H1 am besten, H4 zu träge. Mit H1 ≈ +1,7 R pro Tag wie auf M5, aber ≈ 7 statt 3 Signale pro Tag (≈ 0,25 R statt 0,6 R pro Signal).
+Auffällig auf M2 (ohne Filter): Note A −46,8 R / Note C +49,0 R, mit Sweep −101,6 R / ohne Sweep +32,9 R – die ★ helfen auf M2 nicht. Eigene M2-Einstellungen werden geprüft.
+
 ## Ibo IFVG-CISD 1.2
 
 Datei: `indikatoren/ibo-ifvg-cisd-1.2.pine` · Zeitrahmen: M5 · in TradingView unter „Meine Skripte“
