@@ -3,6 +3,30 @@
 Eigene TradingView-Indikatoren (Pine Script v6) für Pepperstone-Märkte:
 GER40, US500, NAS100, US30, XAUUSD, XAGUSD, SPOTCRUDE.
 
+## Ibo IFVG-CISD 1.0 (neu)
+
+Datei: `indikatoren/ibo-ifvg-cisd-1.0.pine` · Zeitrahmen: M5 (M1 noch nicht abgestimmt) · in TradingView unter „Meine Skripte“
+
+ICT-Modell **Inversion Fair Value Gap + Change in State of Delivery**. Long (Short spiegelverkehrt):
+1. Bärische FVG (ab 0,3 × ATR) wird gemerkt.
+2. **Signal:** Innerhalb von 10 Kerzen schließt eine Kerze über der FVG und über der Eröffnung ihrer mittleren Kerze (Inversion + CISD) → **aggressiver Einstieg** auf Kerzenschluss.
+3. **Konservativer Einstieg:** Limit an der IFVG-Kante beim Rücklauf.
+4. SL unter dem Tief der Bewegung (20 Kerzen), TP am nächsten Swing-Hoch (Swing 20, mind. RR 1,5 für den konservativen Einstieg) – gleich für beide Einstiege.
+5. **Bestätigungen (★):** Sweep, Killzone (London 08–11 Wien, NY AM 08:30–11 NY, Silver Bullet 10–11 NY, blau hinterlegt), Discount/Premium, Displacement (Körper ≥ 1 × ATR), BPR. Note A = 4–5 ★, B = 2–3 ★, C = 0–1 ★.
+6. Historie: die letzten 50 Signale mit Ergebnis (A = aggressiv, K = konservativ: ✓ TP, ✗ SL, – ungültig).
+
+**Test XAUUSD (Standardwerte)**
+
+| | M5 (103 Tage) | M1 (19 Tage) |
+|---|---|---|
+| Signale | 660 (davon 506 mit Sweep) | 647 |
+| Aggressiv TP / SL | 236 / 403 → **+94,7 R** | 187 / 421 → −70,3 R |
+| Konservativ gefüllt, TP / SL | 575, 160 / 400 → **+110,0 R** | 581, 129 / 421 → −60,1 R |
+| Ergebnis mit / ohne Sweep | +159,9 R / +44,8 R | −170,6 R / +40,2 R |
+| Ergebnis Note A / B / C | +27,4 / +165,0 / +12,3 R | −19,6 / −126,4 / +15,6 R |
+
+Das Beispiel vom 27.11. (02:00 Wien, LONG) wird erkannt. Auf M1 passen die Werte noch nicht.
+
 ## Ibo LTF Entry System 1.2 (aktuell)
 
 Datei: `indikatoren/ibo-ltf-entry-system-1.2.pine` · Zeitrahmen: M1, M2, M5 · in TradingView unter „Meine Skripte“
@@ -66,6 +90,7 @@ Alle Signale kommen nur auf Kerzenschluss. Die Zeiten gelten für Europe/Vienna.
 | 1.0 | Erste Version auf GitHub |
 | 1.1 | **Trend-Filter:** Gegen-Trend-Setups werden nur markiert (⚠ GEGEN-TREND, graues Label) statt gesperrt; Alarme nur für Mit-Trend-Setups; Trend-Pivot-Stärke 5, getrennt von den Setup-Swings. **Tabelle:** Standardgröße „small“, neue Einstellung „Tabellengröße“. **Sweep:** Close-Back innerhalb von 1–3 Kerzen (Grab), Tiefe 0,1–1 × ATR, Levels nach Stärke gewichtet (+1 Note bei starkem Level, optional nur starke Levels), Reaktion per Verdrängungskerze ≥ 0,7 × ATR, abgeholte Levels sind verbraucht. Alle Werte einstellbar. |
 | 1.2 | Kurze Labels (nur offene Pläne) und kurze Alarme für Watchlists, Plan ungültig bei Bruch der FVG, Schlüssel-Levels (Vortag, Vorwoche, Asia), Session-Filter für Alarme (London, NY AM, NY PM), Zähler inkl. Ergebnis in R, 26 Einstellungen, kein Spread, Standard: Trend H4 und FVG 0,3 × ATR (auf XAUUSD M5 optimiert). |
+| IFVG-CISD 1.0 | Neuer Indikator nach dem ICT-Modell IFVG + CISD: aggressiver und konservativer Einstieg, Sweep/Killzone/Discount/Displacement/BPR als ★-Bestätigungen, Historie mit Ergebnis. |
 
 ## In TradingView verwenden
 
