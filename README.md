@@ -3,7 +3,32 @@
 Eigene TradingView-Indikatoren (Pine Script v6) für Pepperstone-Märkte:
 GER40, US500, NAS100, US30, XAUUSD, XAGUSD, SPOTCRUDE.
 
-## Ibo IFVG-CISD 1.0 (neu)
+## Ibo IFVG-CISD 1.1 (aktuell)
+
+Datei: `indikatoren/ibo-ifvg-cisd-1.1.pine` · Zeitrahmen: M5 · in TradingView unter „Meine Skripte“
+
+**Neu gegenüber 1.0**
+- Killzones inkl. **NY PM** (13:30–16:00 NY); Hintergrund zuschaltbar (Standard aus, z. B. bei LuxAlgo ICT Killzones)
+- Linien nur für den **aktuellen Plan**, mit Preisschildern rechts (Limit, SL, TP); abgeschlossene Signale nur noch als farbige Box + Ergebnis-Label
+- **Tabelle oben rechts:** Status, Ablauf, Trend H4/H1/M15/M5, aktueller Plan; Größe wählbar (tiny/small/normal/large)
+- **Limit-Order-Plan:** Alarm „Plan: Limit setzen“ → „nahe Limit“ → „Limit gefüllt“ / „Limit ungültig → löschen“
+- Aggressiver Einstieg zuschaltbar (Standard an, Dreieck + Label)
+- 16 Einstellungen
+
+Alarm-Beispiel: `XAUUSD M5 LONG B ★★★ · Plan: Limit 3565.15 · SL 3557.29 · TP 3579.80 · RR 1.8 · aggressiv 3566.54 (RR 1.6)`
+
+## Für später
+
+1. Stufe 2 (ICT): **SMT-Divergenz** (NAS100/US500/US30, Gold/Silber)
+2. Stufe 2 (ICT): **HTF-Bias / Draw on Liquidity** (HTF-Indikator)
+3. Stufe 2 (ICT): **Liquiditäts-Levels** als Sweep-Ziele (Asia-Range, Vortag, Midnight Open)
+4. **Lot-Rechner** im IFVG-CISD
+5. IFVG-CISD auf **M1** abstimmen (aktuell negativ)
+6. IFVG-CISD in den **LTF-Indikator** einbauen, wenn bewährt
+7. **News-Filter**
+8. **Strategie-Version** für den Strategietester
+
+## Ibo IFVG-CISD 1.0
 
 Datei: `indikatoren/ibo-ifvg-cisd-1.0.pine` · Zeitrahmen: M5 (M1 noch nicht abgestimmt) · in TradingView unter „Meine Skripte“
 
@@ -91,6 +116,7 @@ Alle Signale kommen nur auf Kerzenschluss. Die Zeiten gelten für Europe/Vienna.
 | 1.1 | **Trend-Filter:** Gegen-Trend-Setups werden nur markiert (⚠ GEGEN-TREND, graues Label) statt gesperrt; Alarme nur für Mit-Trend-Setups; Trend-Pivot-Stärke 5, getrennt von den Setup-Swings. **Tabelle:** Standardgröße „small“, neue Einstellung „Tabellengröße“. **Sweep:** Close-Back innerhalb von 1–3 Kerzen (Grab), Tiefe 0,1–1 × ATR, Levels nach Stärke gewichtet (+1 Note bei starkem Level, optional nur starke Levels), Reaktion per Verdrängungskerze ≥ 0,7 × ATR, abgeholte Levels sind verbraucht. Alle Werte einstellbar. |
 | 1.2 | Kurze Labels (nur offene Pläne) und kurze Alarme für Watchlists, Plan ungültig bei Bruch der FVG, Schlüssel-Levels (Vortag, Vorwoche, Asia), Session-Filter für Alarme (London, NY AM, NY PM), Zähler inkl. Ergebnis in R, 26 Einstellungen, kein Spread, Standard: Trend H4 und FVG 0,3 × ATR (auf XAUUSD M5 optimiert). |
 | IFVG-CISD 1.0 | Neuer Indikator nach dem ICT-Modell IFVG + CISD: aggressiver und konservativer Einstieg, Sweep/Killzone/Discount/Displacement/BPR als ★-Bestätigungen, Historie mit Ergebnis. |
+| IFVG-CISD 1.1 | Killzones inkl. NY PM (Hintergrund zuschaltbar), Linien nur für den aktuellen Plan mit Preisschildern, Tabelle mit Ablauf/Trend/Plan, Limit-Order-Plan mit Nähe-Alarm, aggressiver Einstieg zuschaltbar. |
 
 ## In TradingView verwenden
 
