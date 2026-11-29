@@ -27,6 +27,7 @@ Alarm-Beispiel: `XAUUSD M5 LONG B ★★★ · Plan: Limit 3565.15 · SL 3557.29
 6. IFVG-CISD in den **LTF-Indikator** einbauen, wenn bewährt
 7. **News-Filter**
 8. **Strategie-Version** für den Strategietester
+9. **ICT-Killzones farbig im Hintergrund:** Asia rot, London blau, New York AM orange, New York PM blau
 
 ## Ibo IFVG-CISD 1.0
 
