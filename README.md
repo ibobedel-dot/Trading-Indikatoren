@@ -3,7 +3,28 @@
 Eigene TradingView-Indikatoren (Pine Script v6) für Pepperstone-Märkte:
 GER40, US500, NAS100, US30, XAUUSD, XAGUSD, SPOTCRUDE.
 
-## Ibo IFVG-CISD 1.2 (aktuell)
+## Ibo IFVG-CISD 1.3 (aktuell)
+
+Datei: `indikatoren/ibo-ifvg-cisd-1.3.pine` · Zeitrahmen: M2 und M5 · in TradingView unter „Meine Skripte“
+
+**Neu gegenüber 1.2**
+- **Trend-Filter** (Aus / M5 / M15 / H1 / H4, Standard **H1**): Trend aufwärts = nur LONG-Signale, abwärts = nur SHORT-Signale, neutral = keine Signale mit Trend
+- **Gegen-Trend-Signale:** „grau markieren“ (Standard: graues Label mit ⚠, graues Dreieck, **kein Alarm**) oder „ausblenden“
+- Tabelle zeigt den gewählten Filter, z. B. „Trend (H1) … → nur Long“
+- Zähler im Datenfenster: Ergebnis mit Trend / gegen Trend (R)
+- 19 Einstellungen
+
+**Test XAUUSD M5 (103 Tage, beide Einstiege zusammen)**
+
+| Trend-Filter | Signale mit Trend (Alarm) | R mit Trend | R gegen Trend |
+|---|---|---|---|
+| M15 | 258 | −9,8 | +214,5 |
+| H1 | 296 | +177,0 | +27,7 |
+| H4 | 305 | +178,5 | +26,1 |
+
+→ H1 und H4 filtern gut, M15 ist auf M5 kontraproduktiv. Standard H1 (gleich stark wie H4, reagiert schneller).
+
+## Ibo IFVG-CISD 1.2
 
 Datei: `indikatoren/ibo-ifvg-cisd-1.2.pine` · Zeitrahmen: M5 · in TradingView unter „Meine Skripte“
 
@@ -129,6 +150,7 @@ Alle Signale kommen nur auf Kerzenschluss. Die Zeiten gelten für Europe/Vienna.
 | IFVG-CISD 1.0 | Neuer Indikator nach dem ICT-Modell IFVG + CISD: aggressiver und konservativer Einstieg, Sweep/Killzone/Discount/Displacement/BPR als ★-Bestätigungen, Historie mit Ergebnis. |
 | IFVG-CISD 1.1 | Killzones inkl. NY PM (Hintergrund zuschaltbar), Linien nur für den aktuellen Plan mit Preisschildern, Tabelle mit Ablauf/Trend/Plan, Limit-Order-Plan mit Nähe-Alarm, aggressiver Einstieg zuschaltbar. |
 | IFVG-CISD 1.2 | IFVG als dünner lila Rahmen an der ursprünglichen FVG statt gefüllter Box, Ergebnis-Label (blau/grün/rot/grau nach R), Trend-Reihenfolge M5→H4. |
+| IFVG-CISD 1.3 | Trend-Filter M5/M15/H1/H4 (Standard H1): Gegen-Trend-Signale grau ohne Alarm oder ausgeblendet; Zähler R mit/gegen Trend. |
 
 ## In TradingView verwenden
 
