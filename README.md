@@ -3,7 +3,17 @@
 Eigene TradingView-Indikatoren (Pine Script v6) für Pepperstone-Märkte:
 GER40, US500, NAS100, US30, XAUUSD, XAGUSD, SPOTCRUDE.
 
-## Ibo IFVG-CISD 1.1 (aktuell)
+## Ibo IFVG-CISD 1.2 (aktuell)
+
+Datei: `indikatoren/ibo-ifvg-cisd-1.2.pine` · Zeitrahmen: M5 · in TradingView unter „Meine Skripte“
+
+**Neu gegenüber 1.1**
+- Keine gefüllten Boxen mehr: **dünner, gepunkteter lila Rahmen genau um die invertierte FVG** (von ihrer Entstehung bis zur Inversion) mit Text „iFVG“ – passt zu FVG-Indikatoren wie Nephew Sam; zuschaltbar
+- **Label an der Signal-Kerze:** blau = Plan läuft, grün = Gewinn, rot = Verlust, grau = kein Trade ausgelöst (Summe aus beiden Einstiegen in R)
+- Trend in der Tabelle in der Reihenfolge **M5, M15, H1, H4**
+- 17 Einstellungen
+
+## Ibo IFVG-CISD 1.1
 
 Datei: `indikatoren/ibo-ifvg-cisd-1.1.pine` · Zeitrahmen: M5 · in TradingView unter „Meine Skripte“
 
@@ -118,6 +128,7 @@ Alle Signale kommen nur auf Kerzenschluss. Die Zeiten gelten für Europe/Vienna.
 | 1.2 | Kurze Labels (nur offene Pläne) und kurze Alarme für Watchlists, Plan ungültig bei Bruch der FVG, Schlüssel-Levels (Vortag, Vorwoche, Asia), Session-Filter für Alarme (London, NY AM, NY PM), Zähler inkl. Ergebnis in R, 26 Einstellungen, kein Spread, Standard: Trend H4 und FVG 0,3 × ATR (auf XAUUSD M5 optimiert). |
 | IFVG-CISD 1.0 | Neuer Indikator nach dem ICT-Modell IFVG + CISD: aggressiver und konservativer Einstieg, Sweep/Killzone/Discount/Displacement/BPR als ★-Bestätigungen, Historie mit Ergebnis. |
 | IFVG-CISD 1.1 | Killzones inkl. NY PM (Hintergrund zuschaltbar), Linien nur für den aktuellen Plan mit Preisschildern, Tabelle mit Ablauf/Trend/Plan, Limit-Order-Plan mit Nähe-Alarm, aggressiver Einstieg zuschaltbar. |
+| IFVG-CISD 1.2 | IFVG als dünner lila Rahmen an der ursprünglichen FVG statt gefüllter Box, Ergebnis-Label (blau/grün/rot/grau nach R), Trend-Reihenfolge M5→H4. |
 
 ## In TradingView verwenden
 
