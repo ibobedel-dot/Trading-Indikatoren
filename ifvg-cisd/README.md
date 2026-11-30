@@ -27,6 +27,19 @@ Datei: `ibo-ifvg-cisd-1.4.3.pine` · Basis 1.4.2
 
 Zum Vergleich 1.4.2 mit Trend-Filter H1: M5 301 Signale, +178,4 R · M2 175 Signale, +113,1 R.
 
+**Varianten (Gold, passende Signale, beide Einstiege, brutto)**
+
+| Variante | M5 Signale | M5 R | R/Signal | M2 Signale | M2 R |
+|---|---|---|---|---|---|
+| nur Trend H1 (= 1.4.2) | 301 | +178,4 | 0,59 | 175 | +113,1 |
+| nur Zone (D/H4/H1, je 3) | 483 | +195,4 | 0,40 | 233 | −58,9 |
+| nur Zone (je 1) | 420 | +108,4 | 0,26 | – | – |
+| **Zone + Trend (D/H4/H1, je 3)** | **176** | **+145,6** | **0,83** | 81 | +1,7 |
+| Zone + Trend (je 1) | 161 | +132,7 | 0,82 | – | – |
+| Zone + Trend (nur D/H4) | 96 | +85,5 | 0,89 | – | – |
+
+→ Auf M5 macht „Zone + Trend“ die Signale besser (0,83 statt 0,59 R pro Signal, 40 % weniger Alarme), aber das Gesamtergebnis ist kleiner. Auf M2 schadet der Zonen-Filter klar.
+
 ## Ibo IFVG-CISD 1.4.2 (aktuell – Hauptversion)
 
 Datei: `ibo-ifvg-cisd-1.4.2.pine` · Basis 1.4 · Zeitrahmen M2 und M5
