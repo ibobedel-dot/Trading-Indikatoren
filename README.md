@@ -67,6 +67,17 @@ XAUUSD **M2** (≈ 43 Tage): 319 Trades, 30,4 % Treffer, +0,32 R/Trade, Profit-F
 
 Entscheidung: 1.4 bleibt die Hauptversion. Der HTF-Abgleich (Daily-Richtung, Zonen auf H4/H1/D) erfolgt manuell im parallelen HTF-Chart. 1.5 (Statistik) wird erst übernommen, wenn 1.4 ausgereift ist.
 
+**1.4 auf höheren Zeitrahmen (Strategietester, Gold, gleiche Signale, 0,5 % Risiko pro Einstieg, netto Spread)**
+
+| Zeitrahmen | Zeitraum | Trades | Profit-Faktor | Ergebnis | Max. DD | Long / Short |
+|---|---|---|---|---|---|---|
+| M5 (Filter H1) | Dez 2025 – Aug 2026 | 1.318 | 0,78 | −2.797 € | 86 % | PF 0,57 / 1,03 |
+| M15 (Filter H1) | Dez 2025 – Nov 2026 | 520 | 0,96 | −210 € | 24 % | PF 0,67 / 1,23 |
+| H1 (Filter H4) | Dez 2025 – Nov 2026 | 128 | 1,98 | +1.039 € | 10,7 % | PF 1,08 / 2,62 |
+| H1 (Filter H4) | Dez 2025 – Aug 2026 | 65 | 1,06 | +37 € | 9,1 % | PF 0,40 / 1,61 |
+
+→ H1 verliert in der schwierigen Phase nicht (≈ ±0), gewinnt im Abwärtstrend und hat den kleinsten Drawdown – aber wenige Trades (≈ 2–3 pro Woche) und schwache Longs. M15 bringt nichts.
+
 Datei: `indikatoren/ibo-ifvg-cisd-1.4.pine` · Zeitrahmen: M2 und M5 · in TradingView unter „Meine Skripte“
 
 **Neu gegenüber 1.3**
