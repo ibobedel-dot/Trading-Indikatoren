@@ -5,11 +5,27 @@ ICT-Modell **Inversion Fair Value Gap + CISD** für M2 und M5 (Pine Script v6).
 | Datei | Status |
 |---|---|
 | `ibo-ifvg-cisd-1.4.2.pine` | **aktuell – Hauptversion** |
+| `ibo-ifvg-cisd-1.4.3.pine` | Test: Zonen-Filter (D/H4/H1) |
 | `ibo-ifvg-cisd-1.4.pine` | Vorgänger (Basis von 1.4.2) |
 | `trade-journal-vorlage.csv` | Vorlage für deine Trade-Notizen (Excel, Semikolon) |
 | `ibo-ifvg-cisd-1.5.pine` | Statistik / Prüfwerkzeug (gleiche Signale wie 1.4) |
 | `ibo-ifvg-cisd-1.5-strategie.pine` | Strategietester (gleiche Signale wie 1.4) |
 | `archiv/` | 1.0, 1.1, 1.2, 1.3 |
+
+## Ibo IFVG-CISD 1.4.3 (Test – Zonen-Filter)
+
+Datei: `ibo-ifvg-cisd-1.4.3.pine` · Basis 1.4.2
+
+- **Zonen-Filter:** Swing-Hoch/-Tief (letzte 3, ± 0,3 × H1-ATR) und offene FVGs (letzte 3) auf Daily, H4 und H1. Long: Tief der Bewegung erreicht ein Swing-Tief oder eine bullische FVG; Short spiegelverkehrt. Ohne Zone = grau ohne Alarm; +1 ★ bei mehreren Zeitrahmen; Zonen-Filter an → Trend-Filter aus.
+
+**Erster Test Gold (beide Einstiege, brutto)**
+
+| | Signale | an Zone | R an Zone | R ohne Zone |
+|---|---|---|---|---|
+| M5 (≈ 106 Tage) | 672 | 483 (72 %) | +195,4 | +20,1 |
+| M2 (≈ 43 Tage) | 401 | 233 (58 %) | −58,9 | +29,2 |
+
+Zum Vergleich 1.4.2 mit Trend-Filter H1: M5 301 Signale, +178,4 R · M2 175 Signale, +113,1 R.
 
 ## Ibo IFVG-CISD 1.4.2 (aktuell – Hauptversion)
 
