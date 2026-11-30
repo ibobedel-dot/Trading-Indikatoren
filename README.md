@@ -3,7 +3,7 @@
 Eigene TradingView-Indikatoren (Pine Script v6) für Pepperstone-Märkte:
 GER40, US500, NAS100, US30, XAUUSD, XAGUSD, SPOTCRUDE.
 
-## Ibo IFVG-CISD 1.4.1 (in Arbeit)
+## Ibo IFVG-CISD 1.4.1 (verworfen – zu viele Regeln)
 
 Datei: `indikatoren/ibo-ifvg-cisd-1.4.1.pine` · Basis 1.4 (ohne Statistik) · Zeitrahmen M2 und M5
 
@@ -63,7 +63,9 @@ XAUUSD **M2** (≈ 43 Tage): 319 Trades, 30,4 % Treffer, +0,32 R/Trade, Profit-F
 
 → **Kein stabiler Vorteil.** Der Gewinn der letzten ≈ 105 Tage kommt aus dem Gold-Abwärtstrend (Shorts mit dem Trend). In der Phase davor verliert das Setup deutlich. Nicht live handeln.
 
-## Ibo IFVG-CISD 1.4
+## Ibo IFVG-CISD 1.4 (aktuell – Hauptversion)
+
+Entscheidung: 1.4 bleibt die Hauptversion. Der HTF-Abgleich (Daily-Richtung, Zonen auf H4/H1/D) erfolgt manuell im parallelen HTF-Chart. 1.5 (Statistik) wird erst übernommen, wenn 1.4 ausgereift ist.
 
 Datei: `indikatoren/ibo-ifvg-cisd-1.4.pine` · Zeitrahmen: M2 und M5 · in TradingView unter „Meine Skripte“
 
