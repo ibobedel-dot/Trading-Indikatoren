@@ -3,7 +3,22 @@
 Eigene TradingView-Indikatoren (Pine Script v6) für Pepperstone-Märkte:
 GER40, US500, NAS100, US30, XAUUSD, XAGUSD, SPOTCRUDE.
 
-## Ibo IFVG-CISD 1.5 (aktuell) + Strategie
+## Ibo IFVG-CISD 1.4.1 (in Arbeit)
+
+Datei: `indikatoren/ibo-ifvg-cisd-1.4.1.pine` · Basis 1.4 (ohne Statistik) · Zeitrahmen M2 und M5
+
+**Neu gegenüber 1.4**
+- **HTF-Filter** (Standard an): Daily-Richtung = Lage in der Daily-Range (letztes Daily-Swing-Hoch bis -Tief) → Discount nur Long, Premium nur Short
+- **HTF-Zonen D/H4/H1:** Swing-Tief/-Hoch (± 0,3 × H1-ATR) oder offene FVG im Discount/Premium der Range ihres eigenen Zeitrahmens; das Signal passt, wenn das Tief/Hoch der M5-Bewegung die Zone erreicht hat
+- **+1 ★**, wenn H4- und H1-Zone zusammenfallen; Zone steht im Label, im Alarm und in der Tabelle
+- **Neuer Einstieg BOS + FVG-Rücklauf:** M5-Strukturbruch → aggressiv auf der Bruch-Kerze, konservativ Limit in der FVG des Bruchs (Label „BOS“)
+- Nicht passende Signale grau ohne Alarm (oder ausgeblendet); Trend-Filter bleibt als Option, Standard **Aus**
+- Tabelle: neue Zeilen „Daily“ und „Zone“; Zonen-Markierung optional (Standard aus)
+- 24 Einstellungen
+
+Erster Lauf Gold M5 (≈ 105 Tage, Gold im Abwärtstrend): 1.457 Signale (iFVG + BOS), davon 417 passend mit Alarm. Passende Signale −42,5 R, nicht passende +155,5 R (beide Einstiege, brutto).
+
+## Ibo IFVG-CISD 1.5 + Strategie
 
 Dateien: `indikatoren/ibo-ifvg-cisd-1.5.pine` (Indikator) · `indikatoren/ibo-ifvg-cisd-1.5-strategie.pine` (Strategietester)
 
@@ -240,6 +255,7 @@ Alle Signale kommen nur auf Kerzenschluss. Die Zeiten gelten für Europe/Vienna.
 | IFVG-CISD 1.3 | Trend-Filter M5/M15/H1/H4 (Standard H1): Gegen-Trend-Signale grau ohne Alarm oder ausgeblendet; Zähler R mit/gegen Trend. |
 | IFVG-CISD 1.4 | Profil Auto/M2/M5/manuell (M2: RR 2,5, FVG 0,4 × ATR, Sweep ohne ★), ★-Fenster nach Zeit statt Kerzen; M5 unverändert. |
 | IFVG-CISD 1.5 | Statistik (netto, Drawdown, Serien, Geld, Aufschlüsselung, Monate, Hälften), Kapitalkurve, Strategie-Version für den Strategietester. |
+| IFVG-CISD 1.4.1 | Basis 1.4: HTF-Filter (Daily-Richtung Premium/Discount + Zonen D/H4/H1), ★ bei H4+H1, BOS-Einstieg (aggressiv + FVG-Limit), Trend-Filter Standard aus. |
 
 ## In TradingView verwenden
 
