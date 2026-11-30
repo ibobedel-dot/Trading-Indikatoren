@@ -1,0 +1,2 @@
+Datum;Uhrzeit (Wien);Markt;Zeitrahmen;Richtung (Long/Short);Einstieg (aggressiv/Limit);Note;Sterne;Alarm vom Indikator? (ja/nein);HTF-Grund (Daily/H4/H1 – Zone, Swing, FVG);Einstieg;SL;TP;Lot;Ausstieg;Ergebnis (R);Ergebnis (€);Hätte der Indikator ohne meinen Filter den Trade genommen? (ja/nein);Notiz
+30.11.2026;14:35;XAUUSD;M5;Short;Limit;B;3;ja;H4 FVG im Premium, Daily bärisch;3655.20;3661.80;3640.10;0.05;3640.10;2.3;37.95;ja;Beispielzeile – löschen
