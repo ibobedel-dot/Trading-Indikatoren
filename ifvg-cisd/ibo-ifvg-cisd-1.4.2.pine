@@ -16,7 +16,7 @@ indicator("Ibo IFVG-CISD 1.4.2", shorttitle = "Ibo IFVG 1.4.2", overlay = true, 
 //   Killzone (London 08–11 Wien, NY AM 08:30–11, Silver Bullet 10–11, NY PM 13:30–16 NY), Discount/Premium (Entry
 //   auf der richtigen Seite der 50-%-Linie der letzten ≈ 250 Min.), Displacement (Körper der Signal-Kerze
 //   ≥ 1 × ATR), BPR (neue bullische FVG überlappt die IFVG). Note: A = 4–5 ★, B = 2–3 ★, C = 0–1 ★.
-// Anzeige: lila Rahmen (gestrichelt, Stärke 1–3) genau um die invertierte FVG (passt zu FVG-Indikatoren wie Nephew Sam),
+// Anzeige: lila Rahmen (durchgehend, Stärke 1–3) genau um die invertierte FVG (passt zu FVG-Indikatoren wie Nephew Sam),
 //   Label an der Signal-Kerze: blau = läuft, grün = Gewinn, rot = Verlust, grau = kein Trade (Summe in R).
 // Trend-Filter (M5/M15/H1/H4): mit dem Trend = normale Signale; gegen den Trend oder neutral = grau (⚠, ohne Alarm)
 //   oder ausgeblendet.
@@ -24,7 +24,7 @@ indicator("Ibo IFVG-CISD 1.4.2", shorttitle = "Ibo IFVG 1.4.2", overlay = true, 
 //   M5 = Mindest-RR 1,5 + FVG 0,3 × ATR (wie 1.3). Auto: M1–M3 → M2-Profil, sonst M5-Profil.
 // ★-Fenster nach ZEIT statt nach Kerzen: Sweep ≈ 100 Min., Premium/Discount ≈ 250 Min.
 //   (M5 = 20 / 50 Kerzen wie bisher, M2 = 50 / 125 Kerzen). SL-Bewegung bleibt 20 Kerzen.
-// 1.4.2: Limit gilt 2 Stunden · eigener Alarm für den aggressiven Einstieg · Lot-Rechner · Rahmen gestrichelt (1–3) ·
+// 1.4.2: Limit gilt 2 Stunden · eigener Alarm für den aggressiven Einstieg · Lot-Rechner · Rahmen durchgehend (1–3) ·
 //   farbige Killzones (Asia rot, London hellblau, NY AM orange, NY PM dunkelblau; Asia ohne ★).
 // Limit ungültig: Schluss unter der IFVG, TP vor Füllung oder 2 Stunden ohne Rücklauf.
 // Alle Signale nur auf Kerzenschluss.
@@ -57,7 +57,7 @@ bool alAgg = input.bool(true, "Alarm: aggressiver Einstieg", group = G_A, toolti
 
 string G_D = "Anzeige"
 bool showAgg = input.bool(true, "Aggressiven Einstieg anzeigen", group = G_D, tooltip = "Dreieck auf der Signal-Kerze und Zusatz im Alarm. Die Auswertung im Datenfenster läuft immer.")
-bool showFrame = input.bool(true, "IFVG-Rahmen anzeigen", group = G_D, tooltip = "Gestrichelter lila Rahmen genau um die invertierte FVG – ohne Füllung, damit FVG-Indikatoren (z. B. Nephew Sam) sichtbar bleiben. Stärke unter „Rahmen-Stärke“.")
+bool showFrame = input.bool(true, "IFVG-Rahmen anzeigen", group = G_D, tooltip = "Durchgehender lila Rahmen genau um die invertierte FVG – ohne Füllung, damit FVG-Indikatoren (z. B. Nephew Sam) sichtbar bleiben. Stärke unter „Rahmen-Stärke“.")
 bool showKzBg = input.bool(false, "Killzones im Hintergrund", group = G_D, tooltip = "Asia rot, London hellblau, NY AM orange (inkl. Silver Bullet), NY PM dunkelblau.")
 int frameW = input.int(2, "Rahmen-Stärke", minval = 1, maxval = 3, group = G_D)
 string tblSizeIn = input.string("small", "Tabellengröße", options = ["tiny", "small", "normal", "large"], group = G_D)
@@ -413,7 +413,7 @@ f_make(bool isL, float top, float bot, int fbar) =>
 f_draw(Sig g) =>
     bool isL = g.dir == 1
     if showFrame
-        g.bx := box.new(g.fBar - 2, g.top, bar_index, g.bot, border_color = color.purple, border_style = line.style_dashed, border_width = frameW, bgcolor = color.new(color.purple, 100), text = "iFVG", text_size = size.tiny, text_color = color.purple, text_halign = text.align_left, text_valign = isL ? text.align_bottom : text.align_top)
+        g.bx := box.new(g.fBar - 2, g.top, bar_index, g.bot, border_color = color.purple, border_style = line.style_solid, border_width = frameW, bgcolor = color.new(color.purple, 100), text = "iFVG", text_size = size.tiny, text_color = color.purple, text_halign = text.align_left, text_valign = isL ? text.align_bottom : text.align_top)
     g.lnS := line.new(bar_index, g.sl, bar_index + 1, g.sl, color = color.red)
     g.lnT := line.new(bar_index, g.tp, bar_index + 1, g.tp, color = color.green)
     g.lnC := line.new(bar_index, g.consE, bar_index + 1, g.consE, color = color.gray, style = line.style_dashed)
