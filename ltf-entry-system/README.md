@@ -4,12 +4,16 @@ Einstiegs-Indikator für M1, M2 und M5 (Pine Script v6).
 
 | Datei | Status |
 |---|---|
-| `ibo-ltf-entry-system-1.1.pine` | **aktuell** |
-| `archiv/` | 1.0 (erste Version), 1.2 |
+| `ibo-ltf-entry-system-1.0.pine` | **aktuell** (erste Version) |
+| `archiv/` | 1.1, 1.2 |
 
-## Ibo LTF Entry System 1.1 (aktuell)
+## Ibo LTF Entry System 1.0 (aktuell)
 
-Datei: `ibo-ltf-entry-system-1.1.pine` (Version 1.0 im Archiv) · Zeitrahmen: M1, M2, M5
+Datei: `ibo-ltf-entry-system-1.0.pine` · Zeitrahmen: M1, M2, M5 · erste Version. Die Versionen 1.1 und 1.2 liegen im Archiv.
+
+## Ibo LTF Entry System 1.1 (archiv)
+
+Datei: `archiv/ibo-ltf-entry-system-1.1.pine` · Zeitrahmen: M1, M2, M5
 
 **Ablauf**
 1. **Liquidität:** Signifikante Swing-Hochs (BSL) und Swing-Tiefs (SSL). Jedes Level wird nur einmal gesweept.
@@ -67,7 +71,7 @@ Nur ein Markt und ein Zeitraum – die Werte lassen sich nicht 1:1 auf andere M�
 
 | Version | Änderung |
 |---|---|
-| 1.0 | Erste Version auf GitHub |
+| 1.0 | Erste Version auf GitHub – **aktuell** |
 | 1.1 | **Trend-Filter:** Gegen-Trend-Setups werden nur markiert (⚠ GEGEN-TREND, graues Label) statt gesperrt; Alarme nur für Mit-Trend-Setups; Trend-Pivot-Stärke 5, getrennt von den Setup-Swings. **Tabelle:** Standardgröße „small“, neue Einstellung „Tabellengröße“. **Sweep:** Close-Back innerhalb von 1–3 Kerzen (Grab), Tiefe 0,1–1 × ATR, Levels nach Stärke gewichtet (+1 Note bei starkem Level, optional nur starke Levels), Reaktion per Verdrängungskerze ≥ 0,7 × ATR, abgeholte Levels sind verbraucht. Alle Werte einstellbar. |
 | 1.2 | Kurze Labels (nur offene Pläne) und kurze Alarme für Watchlists, Plan ungültig bei Bruch der FVG, Schlüssel-Levels (Vortag, Vorwoche, Asia), Session-Filter für Alarme (London, NY AM, NY PM), Zähler inkl. Ergebnis in R, 26 Einstellungen, kein Spread, Standard: Trend H4 und FVG 0,3 × ATR (auf XAUUSD M5 optimiert). |
 
