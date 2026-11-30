@@ -17,14 +17,12 @@ Datei: `ibo-ifvg-cisd-1.4.2.pine` · Basis 1.4 · Zeitrahmen M2 und M5
 
 **Neu gegenüber 1.4**
 - **Limit gilt 2 Stunden** (vorher 100 Kerzen ≈ 8 Std. auf M5)
-- **Aggressiver Einstieg nur ab RR 1** – sonst nur das Limit (Label „A –“)
 - **Eigener Alarm „aggressiv jetzt“** (zuschaltbar); der Plan-Alarm enthält den aggressiven Teil nicht mehr
-- **Break-even bei +1 R** (SL auf Einstand + Alarm) – zuschaltbar, **Standard aus** (Test deutlich schlechter)
-- **Nur ein offener Plan je Richtung** – zuschaltbar, **Standard aus** (Test deutlich schlechter)
 - **Lot-Rechner** in der Tabelle: Lot für Limit und aggressiv aus Depot (3.300 €), Risiko % (0,5 %) und SL-Abstand; Kontraktgröße Auto (XAUUSD 100, XAGUSD 5000, Indizes 1, SPOTCRUDE 100) – bitte im MetaTrader prüfen
-- **Rahmen durchgehend**, Stärke 1–3 (Standard 2), volle Farbe
+- **Rahmen gestrichelt**, Stärke 1–3 (Standard 2), volle Farbe
 - **Killzones farbig** (zuschaltbar): Asia rot (nur Anzeige, kein ★), London hellblau, NY AM orange, NY PM dunkelblau
-- 28 Einstellungen
+- 26 Einstellungen
+- Getestet und **wieder entfernt**, weil sie nichts bringen: Break-even bei +1 R, „nur ein offener Plan je Richtung“, aggressiver Einstieg nur ab RR 1
 
 **Tests Gold, nur Signale mit Trend (beide Einstiege, brutto)**
 
@@ -32,9 +30,9 @@ Datei: `ibo-ifvg-cisd-1.4.2.pine` · Basis 1.4 · Zeitrahmen M2 und M5
 |---|---|---|
 | Basis (wie 1.4) | +173,5 R | +111,1 R |
 | Limit 2 Std. | **+178,4 R** | **+113,1 R** |
-| Aggressiv nur ab RR 1 | +166,8 R (weniger Trades) | +111,9 R |
-| Break-even bei +1 R | +65,9 R ✗ | – |
-| Nur ein offener Plan | +54,6 R ✗ | – |
+| Aggressiv nur ab RR 1 | +166,8 R ✗ (entfernt) | +111,9 R |
+| Break-even bei +1 R | +65,9 R ✗ (entfernt) | – |
+| Nur ein offener Plan | +54,6 R ✗ (entfernt) | – |
 
 **Untersuchung der schwachen Longs** (Strategietester, Gold M5, Dez 2025 – Nov 2026)
 
@@ -239,7 +237,7 @@ Das Beispiel vom 27.11. (02:00 Wien, LONG) wird erkannt. Auf M1 passen die Werte
 | 1.2 | IFVG als dünner lila Rahmen an der ursprünglichen FVG statt gefüllter Box, Ergebnis-Label (blau/grün/rot/grau nach R), Trend-Reihenfolge M5→H4. |
 | 1.3 | Trend-Filter M5/M15/H1/H4 (Standard H1): Gegen-Trend-Signale grau ohne Alarm oder ausgeblendet; Zähler R mit/gegen Trend. |
 | 1.4 | Profil Auto/M2/M5/manuell (M2: RR 2,5, FVG 0,4 × ATR, Sweep ohne ★), ★-Fenster nach Zeit statt Kerzen; M5 unverändert. |
-| 1.4.2 | Limit 2 Std., aggressiv ab RR 1 + eigener Alarm, Break-even und „ein Plan“ optional (aus), Lot-Rechner, Rahmen durchgehend 1–3, Killzones farbig. |
+| 1.4.2 | Limit 2 Std., eigener Alarm „aggressiv jetzt“, Lot-Rechner, Rahmen gestrichelt 1–3, Killzones farbig. |
 | 1.5 | Statistik (netto, Drawdown, Serien, Geld, Aufschlüsselung, Monate, Hälften), Kapitalkurve, Strategie-Version für den Strategietester. |
 
 ## In TradingView verwenden
