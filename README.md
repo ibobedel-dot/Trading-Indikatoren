@@ -38,6 +38,16 @@ XAUUSD **M2** (≈ 43 Tage): 319 Trades, 30,4 % Treffer, +0,32 R/Trade, Profit-F
 - Strategietester Gold M5: 545 Trades, +2.201 € (+66,7 %), Profit-Faktor 1,41, Max. DD 15,3 % – passt zum Indikator. **Long Profit-Faktor 0,72 (−724 €), Short 2,03 (+2.925 €)** bei fallendem Gold (Buy & Hold −16 %).
 - Kosten: Spread/Slippage kosten auf Gold M5 ≈ 14 R (0,03 R pro Trade).
 
+**Langzeit-Test (Deep Backtest) Gold M5, 01.12.2025 – 14.08.2026 (vor dem Abwärtstrend)**
+
+| | Trades | Treffer | Profit-Faktor | Ergebnis | Max. DD |
+|---|---|---|---|---|---|
+| Gesamt | 1.318 | 25,4 % | **0,78** | **−2.797 € (−85 %)** | 86 % |
+| Long | 678 | 22,4 % | 0,57 | −2.943 € | |
+| Short | 640 | 28,6 % | 1,03 | +146 € | |
+
+→ **Kein stabiler Vorteil.** Der Gewinn der letzten ≈ 105 Tage kommt aus dem Gold-Abwärtstrend (Shorts mit dem Trend). In der Phase davor verliert das Setup deutlich. Nicht live handeln.
+
 ## Ibo IFVG-CISD 1.4
 
 Datei: `indikatoren/ibo-ifvg-cisd-1.4.pine` · Zeitrahmen: M2 und M5 · in TradingView unter „Meine Skripte“
