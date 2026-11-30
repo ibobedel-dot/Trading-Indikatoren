@@ -3,7 +3,42 @@
 Eigene TradingView-Indikatoren (Pine Script v6) für Pepperstone-Märkte:
 GER40, US500, NAS100, US30, XAUUSD, XAGUSD, SPOTCRUDE.
 
-## Ibo IFVG-CISD 1.4 (aktuell)
+## Ibo IFVG-CISD 1.5 (aktuell) + Strategie
+
+Dateien: `indikatoren/ibo-ifvg-cisd-1.5.pine` (Indikator) · `indikatoren/ibo-ifvg-cisd-1.5-strategie.pine` (Strategietester)
+
+**Neu gegenüber 1.4 – Statistik** (Signale und Alarme unverändert)
+- Jeder Einstieg (aggressiv / Limit) zählt als Trade; Auswertung **netto** nach Spread, Kommission und Slippage (Auto-Werte = Schätzung, einstellbar)
+- **Statistik-Tabelle** unten links, umschaltbar: *Übersicht* (Trades, Trefferquote, Ø Gewinn, Erwartung, Profit-Faktor, netto/brutto/Kosten in R, Max. Drawdown, Verlust-/Gewinnserie, Zeit unter Wasser, Haltedauer, Ergebnis und Drawdown in € und %, Endkapital, Limit-Quote, Zeit bis Füllung, 1./2. Hälfte, Monate im Plus) · *Aufschlüsselung* (Long/Short, Session, Wochentag, Note, Hälften) · *Monate*
+- **Statistik für:** Alarm-Signale (Standard) / mit Trend / alle Signale
+- **Geld:** Depot (Standard 3.300 €), Risiko pro Einstieg (Standard 0,5 %), fester Einsatz oder Zinseszins
+- **Kapitalkurve** im Fenster unter dem Chart (alles andere bleibt im Preis-Chart)
+- 30 Einstellungen
+- **Strategie-Version:** gleiche Signale als echte Orders (Markt + Limit, SL/TP, Löschen der Limits), Spread über verschobene Order-Preise, Margin 5 % (1:20), Ergebnisse im Strategietester
+
+**Watchlist-Vergleich M5** (Alarm-Signale, H1-Filter, netto, 0,5 % Risiko pro Einstieg, ≈ 105 Tage, Krypto ≈ 70 Tage)
+
+| Markt | Trades | Treffer | R/Trade | Profit-Faktor | netto R | brutto R | Max. DD | Ergebnis |
+|---|---|---|---|---|---|---|---|---|
+| **XAUUSD** | 541 | 38,8 % | **+0,30** | **1,47** | **+161,7** | +175,5 | 15,5 % | **+2.668 €** |
+| GER40 | 643 | 28,0 % | −0,10 | 0,87 | −64,8 | −25,2 | 47,7 % | −1.069 € |
+| NAS100 | 658 | 24,6 % | −0,18 | 0,77 | −120,0 | −91,1 | 63,8 % | −1.981 € |
+| US500 | 603 | 28,0 % | −0,22 | 0,73 | −131,3 | −72,0 | 68,4 % | −2.166 € |
+| US30 | 669 | 27,5 % | −0,14 | 0,83 | −91,1 | −42,1 | 63,1 % | −1.503 € |
+| XAGUSD | 562 | 25,1 % | −0,30 | 0,65 | −171,4 | −91,3 | 98,5 % | −2.828 € |
+| SPOTCRUDE | 549 | 25,1 % | −0,30 | 0,65 | −164,2 | −98,3 | 84,7 % | −2.709 € |
+| BTCUSDT.P | 811 | 27,9 % | −0,49 | 0,52 | −400,4 | −51,6 | > 100 % | −6.607 € |
+| ETHUSDT.P | 672 | 26,3 % | −0,47 | 0,52 | −319,2 | −96,1 | > 100 % | −5.266 € |
+
+XAUUSD **M2** (≈ 43 Tage): 319 Trades, 30,4 % Treffer, +0,32 R/Trade, Profit-Faktor 1,44, +100,8 R netto, Max. DD 9,5 %, +1.664 €.
+
+**Wichtige Erkenntnisse**
+- Nur **Gold** ist profitabel – alle anderen Märkte sind schon **brutto** negativ. Die Einstellungen sind auf Gold abgestimmt.
+- Gold: Gewinn liegt stark in der **2. Hälfte** (M5: +27,9 R / +133,8 R, M2: +3,4 R / +97,4 R) → Ergebnis hängt an einer Marktphase.
+- Strategietester Gold M5: 545 Trades, +2.201 € (+66,7 %), Profit-Faktor 1,41, Max. DD 15,3 % – passt zum Indikator. **Long Profit-Faktor 0,72 (−724 €), Short 2,03 (+2.925 €)** bei fallendem Gold (Buy & Hold −16 %).
+- Kosten: Spread/Slippage kosten auf Gold M5 ≈ 14 R (0,03 R pro Trade).
+
+## Ibo IFVG-CISD 1.4
 
 Datei: `indikatoren/ibo-ifvg-cisd-1.4.pine` · Zeitrahmen: M2 und M5 · in TradingView unter „Meine Skripte“
 
@@ -97,10 +132,10 @@ Alarm-Beispiel: `XAUUSD M5 LONG B ★★★ · Plan: Limit 3565.15 · SL 3557.29
 5. IFVG-CISD auf **M1** abstimmen (aktuell negativ)
 6. IFVG-CISD in den **LTF-Indikator** einbauen, wenn bewährt
 7. **News-Filter**
-8. **Strategie-Version** für den Strategietester
+8. ~~Strategie-Version~~ → erledigt in 1.5
 9. **ICT-Killzones farbig im Hintergrund:** Asia rot, London blau, New York AM orange, New York PM blau
-10. **Drawdown-Zähler** im IFVG-CISD: größter Rückgang zwischendurch (in R) und längste Verlustserie (Anzahl Trades) im Datenfenster
-11. **Spread/Kommission** in der Auswertung berücksichtigen (z. B. Abzug in R pro Trade), damit die Ergebnisse realistischer sind
+10. ~~Drawdown-Zähler~~ → erledigt in 1.5: im IFVG-CISD: größter Rückgang zwischendurch (in R) und längste Verlustserie (Anzahl Trades) im Datenfenster
+11. ~~Spread/Kommission~~ → erledigt in 1.5: in der Auswertung berücksichtigen (z. B. Abzug in R pro Trade), damit die Ergebnisse realistischer sind
 
 ## Ibo IFVG-CISD 1.0
 
@@ -194,6 +229,7 @@ Alle Signale kommen nur auf Kerzenschluss. Die Zeiten gelten für Europe/Vienna.
 | IFVG-CISD 1.2 | IFVG als dünner lila Rahmen an der ursprünglichen FVG statt gefüllter Box, Ergebnis-Label (blau/grün/rot/grau nach R), Trend-Reihenfolge M5→H4. |
 | IFVG-CISD 1.3 | Trend-Filter M5/M15/H1/H4 (Standard H1): Gegen-Trend-Signale grau ohne Alarm oder ausgeblendet; Zähler R mit/gegen Trend. |
 | IFVG-CISD 1.4 | Profil Auto/M2/M5/manuell (M2: RR 2,5, FVG 0,4 × ATR, Sweep ohne ★), ★-Fenster nach Zeit statt Kerzen; M5 unverändert. |
+| IFVG-CISD 1.5 | Statistik (netto, Drawdown, Serien, Geld, Aufschlüsselung, Monate, Hälften), Kapitalkurve, Strategie-Version für den Strategietester. |
 
 ## In TradingView verwenden
 
