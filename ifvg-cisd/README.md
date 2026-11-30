@@ -4,19 +4,30 @@ ICT-Modell **Inversion Fair Value Gap + CISD** für M2 und M5 (Pine Script v6).
 
 | Datei | Status |
 |---|---|
-| `ibo-ifvg-cisd-1.4.2.pine` | **aktuell – Hauptversion** |
-| `ibo-ifvg-cisd-1.4.3.pine` | Test: Zonen-Filter (D/H4/H1) |
+| `ibo-ifvg-cisd-1.4.3.pine` | **aktuell – Hauptversion** (1.4.2 + HTF-Zone im Label, Zonen-Filter zuschaltbar) |
+| `ibo-ifvg-cisd-1.4.2.pine` | Vorgänger (Basis von 1.4.3) |
 | `ibo-ifvg-cisd-1.4.pine` | Vorgänger (Basis von 1.4.2) |
 | `trade-journal-vorlage.csv` | Vorlage für deine Trade-Notizen (Excel, Semikolon) |
 | `ibo-ifvg-cisd-1.5.pine` | Statistik / Prüfwerkzeug (gleiche Signale wie 1.4) |
 | `ibo-ifvg-cisd-1.5-strategie.pine` | Strategietester (gleiche Signale wie 1.4) |
 | `archiv/` | 1.0, 1.1, 1.2, 1.3 |
 
-## Ibo IFVG-CISD 1.4.3 (Test – Zonen-Filter)
+## Ibo IFVG-CISD 1.4.3 (aktuell – Hauptversion)
 
-Datei: `ibo-ifvg-cisd-1.4.3.pine` · Basis 1.4.2
+Datei: `ibo-ifvg-cisd-1.4.3.pine` · Basis 1.4.2 · 27 Einstellungen
 
-- **Zonen-Filter:** Swing-Hoch/-Tief (letzte 3, ± 0,3 × H1-ATR) und offene FVGs (letzte 3) auf Daily, H4 und H1. Long: Tief der Bewegung erreicht ein Swing-Tief oder eine bullische FVG; Short spiegelverkehrt. Ohne Zone = grau ohne Alarm; +1 ★ bei mehreren Zeitrahmen; Zonen-Filter an → Trend-Filter aus.
+- **HTF-Zonen:** Swing-Hoch/-Tief (letzte 3, ± 0,3 × H1-ATR) und offene FVGs (letzte 3) auf **Daily, H4 und H1**. Long: das Tief der Bewegung (SL-Bereich) erreicht ein Swing-Tief oder eine bullische FVG; Short spiegelverkehrt.
+- **Zone immer angezeigt** (nur Hinweis): im Label (z. B. „H4 Tief · H1 FVG“), im Plan-Alarm und in der Tabelle (Zeile Plan).
+- **Neue Einstellung „Zonen-Filter (Trend + Zone)“, Standard aus.** An: ein Signal braucht den Trend **und** eine Zone, sonst grau ohne Alarm. Empfehlung: auf M5 nach Geschmack, auf M2 aus lassen.
+- Kein Zone-allein-Modus, kein Extra-★, keine Woche, keine Zonen-Zeichnung – bewusst einfach gehalten.
+- Mit Zonen-Filter aus rechnet 1.4.3 exakt wie 1.4.2.
+
+**Prüfung der fertigen Version (Gold M5, ≈ 106 Tage, beide Einstiege, brutto)**
+
+| Einstellung | Signale mit Alarm | R passend |
+|---|---|---|
+| Standard (Trend H1, Zonen-Filter aus) | 301 | +178,4 |
+| Zonen-Filter an (Trend H1 + Zone) | 176 | +145,6 |
 
 **Erster Test Gold (beide Einstiege, brutto)**
 
@@ -38,9 +49,9 @@ Zum Vergleich 1.4.2 mit Trend-Filter H1: M5 301 Signale, +178,4 R · M2 175 Sign
 | Zone + Trend (je 1) | 161 | +132,7 | 0,82 | – | – |
 | Zone + Trend (nur D/H4) | 96 | +85,5 | 0,89 | – | – |
 
-→ Auf M5 macht „Zone + Trend“ die Signale besser (0,83 statt 0,59 R pro Signal, 40 % weniger Alarme), aber das Gesamtergebnis ist kleiner. Auf M2 schadet der Zonen-Filter klar.
+→ Auf M5 macht „Zone + Trend“ die Signale besser (0,83 statt 0,59 R pro Signal, 40 % weniger Alarme), aber das Gesamtergebnis ist kleiner. Auf M2 schadet der Zonen-Filter klar. Deshalb: Zonen-Filter als Schalter (Standard aus), Zone immer als Hinweis im Label.
 
-## Ibo IFVG-CISD 1.4.2 (aktuell – Hauptversion)
+## Ibo IFVG-CISD 1.4.2
 
 Datei: `ibo-ifvg-cisd-1.4.2.pine` · Basis 1.4 · Zeitrahmen M2 und M5
 
@@ -267,6 +278,7 @@ Das Beispiel vom 27.11. (02:00 Wien, LONG) wird erkannt. Auf M1 passen die Werte
 | 1.3 | Trend-Filter M5/M15/H1/H4 (Standard H1): Gegen-Trend-Signale grau ohne Alarm oder ausgeblendet; Zähler R mit/gegen Trend. |
 | 1.4 | Profil Auto/M2/M5/manuell (M2: RR 2,5, FVG 0,4 × ATR, Sweep ohne ★), ★-Fenster nach Zeit statt Kerzen; M5 unverändert. |
 | 1.4.2 | Limit 2 Std., eigener Alarm „aggressiv jetzt“, Lot-Rechner, Rahmen durchgehend 1–3, Killzones farbig. |
+| 1.4.3 | HTF-Zone (D/H4/H1: Swing-Hoch/-Tief, offene FVG) im Label, Plan-Alarm und Tabelle; Zonen-Filter „Trend + Zone“ zuschaltbar (Standard aus). |
 | 1.5 | Statistik (netto, Drawdown, Serien, Geld, Aufschlüsselung, Monate, Hälften), Kapitalkurve, Strategie-Version für den Strategietester. |
 
 ## In TradingView verwenden

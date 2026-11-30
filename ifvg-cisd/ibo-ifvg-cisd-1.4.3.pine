@@ -26,10 +26,10 @@ indicator("Ibo IFVG-CISD 1.4.3", shorttitle = "Ibo IFVG 1.4.3", overlay = true, 
 //   (M5 = 20 / 50 Kerzen wie bisher, M2 = 50 / 125 Kerzen). SL-Bewegung bleibt 20 Kerzen.
 // 1.4.2: Limit gilt 2 Stunden · eigener Alarm für den aggressiven Einstieg · Lot-Rechner · Rahmen durchgehend (1–3) ·
 //   farbige Killzones (Asia rot, London hellblau, NY AM orange, NY PM dunkelblau; Asia ohne ★).
-// 1.4.3: ZONEN-FILTER (Umkehr an HTF-Zonen): Swing-Hoch/-Tief (letzte 3, ± 0,3 × H1-ATR) und offene FVGs (letzte 3)
-//   auf Daily, H4 und H1. Long: Tief der Bewegung (SL-Bereich) erreicht ein Swing-Tief oder eine bullische FVG,
-//   Short spiegelverkehrt. Ohne Zone = grau ohne Alarm. +1 ★, wenn mehrere Zeitrahmen zusammenfallen.
-//   Zonen-Filter an → Trend-Filter aus.
+// 1.4.3: HTF-ZONEN: Swing-Hoch/-Tief (letzte 3, ± 0,3 × H1-ATR) und offene FVGs (letzte 3) auf Daily, H4 und H1.
+//   Long: Tief der Bewegung (SL-Bereich) erreicht ein Swing-Tief oder eine bullische FVG, Short spiegelverkehrt.
+//   Die Zone steht immer im Label und im Plan-Alarm (nur Hinweis). Zonen-Filter (Standard aus): an = Signal braucht
+//   Trend UND Zone, sonst grau ohne Alarm (Test Gold M5: weniger, aber bessere Signale; auf M2 aus lassen).
 // Limit ungültig: Schluss unter der IFVG, TP vor Füllung oder 2 Stunden ohne Rücklauf.
 // Alle Signale nur auf Kerzenschluss.
 // =====================================================================
@@ -48,11 +48,11 @@ float minRRIn = input.float(1.5, "Mindest-RR (konservativer Einstieg)", minval =
 float minSlAtr = input.float(0.5, "Mindest-SL (× ATR)", minval = 0.0, step = 0.1, group = G_S, tooltip = "Setups mit kleinerem SL (konservativer Einstieg) werden verworfen.")
 
 string G_Z = "Zonen-Filter"
-bool zoneOn = input.bool(true, "Zonen-Filter (Umkehr an D/H4/H1-Zone)", group = G_Z, tooltip = "An: nur Signale, deren Bewegung ein Swing-Hoch/-Tief oder eine offene FVG auf Daily, H4 oder H1 erreicht hat. Andere Signale grau ohne Alarm. Der Trend-Filter ist dann aus.")
+bool zoneOn = input.bool(false, "Zonen-Filter (Trend + Zone)", group = G_Z, tooltip = "An: ein Signal braucht den Trend UND eine Zone (Swing-Hoch/-Tief oder offene FVG auf Daily, H4 oder H1). Sonst grau ohne Alarm. Test Gold M5: 176 statt 301 Signale, 0,83 statt 0,59 R pro Signal. Auf M2 aus lassen. Die Zone steht immer im Label.")
 
 string G_T = "Trend-Filter"
-string trendTf = input.string("H1", "Trend-Filter (übergeordneter Zeitrahmen)", options = ["Aus", "M5", "M15", "H1", "H4"], group = G_T, tooltip = "Trend aufwärts = nur LONG-Signale, abwärts = nur SHORT-Signale. Neutral = kein Signal mit Trend. Trend = Strukturbruch (wie in der Tabelle). Wirkt nur, wenn der Zonen-Filter aus ist.")
-string ctMode = input.string("grau markieren", "Nicht passende Signale", options = ["grau markieren", "ausblenden"], group = G_T, tooltip = "Signale ohne Zone (bzw. gegen den Trend): grau markieren = sichtbar (⚠), aber ohne Alarm. ausblenden = erscheint gar nicht.")
+string trendTf = input.string("H1", "Trend-Filter (übergeordneter Zeitrahmen)", options = ["Aus", "M5", "M15", "H1", "H4"], group = G_T, tooltip = "Trend aufwärts = nur LONG-Signale, abwärts = nur SHORT-Signale. Neutral = kein Signal mit Trend. Trend = Strukturbruch (wie in der Tabelle).")
+string ctMode = input.string("grau markieren", "Nicht passende Signale", options = ["grau markieren", "ausblenden"], group = G_T, tooltip = "Signale gegen den Trend (bzw. ohne Zone bei Zonen-Filter an): grau markieren = sichtbar (⚠), aber ohne Alarm. ausblenden = erscheint gar nicht.")
 
 string G_A = "Alarme"
 string minGrade = input.string("C", "Alarme ab Note", options = ["C", "B", "A"], group = G_A)
@@ -186,7 +186,7 @@ int trH1 = nz(request.security(syminfo.tickerid, "60", f_bos(5)[1], lookahead = 
 int trM15 = nz(request.security(syminfo.tickerid, "15", f_bos(5)[1], lookahead = barmerge.lookahead_on))
 int trM5 = nz(request.security(syminfo.tickerid, "5", f_bos(5)[1], lookahead = barmerge.lookahead_on))
 
-string trEff = zoneOn ? "Aus" : trendTf
+string trEff = trendTf
 int trSel = trEff == "M5" ? trM5 : trEff == "M15" ? trM15 : trEff == "H1" ? trH1 : trEff == "H4" ? trH4 : 0
 
 // ---------- HTF-Zonen (D / H4 / H1): letzte 3 Swing-Hochs/-Tiefs + letzte 3 offene FVGs je Seite ----------
@@ -280,16 +280,15 @@ f_ztf(bool isL, float ext, string nm, float h1, float h2, float h3, float l1, fl
     string txt = sw and fv ? nm + w + "+FVG" : sw ? nm + w : fv ? nm + " FVG" : ""
     [sw or fv, txt]
 
-// Alle Zeitrahmen: [in Zone, mehrere Zeitrahmen, Text]
+// Alle Zeitrahmen: [in Zone, Text]
 f_zone(bool isL, float ext) =>
     [zD, tD] = f_ztf(isL, ext, "D", dH1, dH2, dH3, dL1, dL2, dL3, dB1T, dB1B, dB2T, dB2B, dB3T, dB3B, dR1T, dR1B, dR2T, dR2B, dR3T, dR3B)
     [z4, t4] = f_ztf(isL, ext, "H4", fH1, fH2, fH3, fL1, fL2, fL3, fB1T, fB1B, fB2T, fB2B, fB3T, fB3B, fR1T, fR1B, fR2T, fR2B, fR3T, fR3B)
     [z1, t1] = f_ztf(isL, ext, "H1", oH1, oH2, oH3, oL1, oL2, oL3, oB1T, oB1B, oB2T, oB2B, oB3T, oB3B, oR1T, oR1B, oR2T, oR2B, oR3T, oR3B)
-    int n = (zD ? 1 : 0) + (z4 ? 1 : 0) + (z1 ? 1 : 0)
     string txt = tD
     txt := t4 == "" ? txt : txt == "" ? t4 : txt + " · " + t4
     txt := t1 == "" ? txt : txt == "" ? t1 : txt + " · " + t1
-    [n > 0, n >= 2, txt]
+    [zD or z4 or z1, txt]
 
 f_arrow(int b) =>
     b == 1 ? "▲" : b == -1 ? "▼" : "–"
@@ -503,7 +502,7 @@ if bc
 f_make(bool isL, float top, float bot, int fbar) =>
     Sig res = na
     float ext = isL ? lowL : highL
-    [inZ, multiZ, zTxt] = f_zone(isL, ext)
+    [inZ, zTxt] = f_zone(isL, ext)
     bool wt = (trEff == "Aus" or trSel == (isL ? 1 : -1)) and (not zoneOn or inZ)
     float prevExt = isL ? prevLowS : prevHighS
     float swExt = isL ? swLowL : swHighL
@@ -519,7 +518,7 @@ f_make(bool isL, float top, float bot, int fbar) =>
                 bool kz = kzNow
                 bool pd = isL ? consE < rngMid : consE > rngMid
                 bool disp = math.abs(close - open) >= DISP * atr
-                int stars = (sweep and swStar ? 1 : 0) + (kz ? 1 : 0) + (pd ? 1 : 0) + (disp ? 1 : 0) + (multiZ ? 1 : 0)
+                int stars = (sweep and swStar ? 1 : 0) + (kz ? 1 : 0) + (pd ? 1 : 0) + (disp ? 1 : 0)
                 res := Sig.new(dir = isL ? 1 : -1, top = top, bot = bot, bar = bar_index, fBar = fbar, aggE = close, consE = consE, sl = sl, tp = tp, rrA = math.abs(tp - close) / riskA, rrC = math.abs(tp - consE) / riskC, stars = stars, sweep = sweep, kz = kz, pd = pd, disp = disp, wt = wt, zTxt = zTxt)
     res
 
@@ -710,7 +709,7 @@ if barstate.islast
         bool dOpen = array.size(dTop) > 0
         bool uOpen = array.size(uTop) > 0
         flow := dOpen and uOpen ? "FVGs offen → Inversion abwarten" : dOpen ? "bärische FVG offen → Long-Inversion abwarten" : uOpen ? "bullische FVG offen → Short-Inversion abwarten" : "Warten auf FVG"
-    string trInfo = zoneOn ? "  (Zonen-Filter an → Trend-Filter aus)" : trendTf == "Aus" ? "" : "  → " + (trSel == 1 ? "nur Long" : trSel == -1 ? "nur Short" : "neutral, keine Signale")
+    string trInfo = trendTf == "Aus" ? "" : "  → " + (trSel == 1 ? "nur Long" : trSel == -1 ? "nur Short" : "neutral, keine Signale")
     string trTxt = "M5 " + f_arrow(trM5) + "  M15 " + f_arrow(trM15) + "  H1 " + f_arrow(trH1) + "  H4 " + f_arrow(trH4) + trInfo
     string plTxt = na(cur) ? "–" : (cur.wt ? "" : "⚠ ") + (cur.dir == 1 ? "LONG " : "SHORT ") + f_grade(cur.stars) + (cur.stars > 0 ? " " + str.repeat("★", cur.stars) : "") + " · Limit " + f_px(cur.consE) + " · SL " + f_px(cur.sl) + " · TP " + f_px(cur.tp) + " · RR " + str.tostring(cur.rrC, "#.#") + (cur.zTxt != "" ? " · " + cur.zTxt : "")
     table.cell(tb, 0, 0, "Ibo IFVG 1.4.3 (" + (prof == "manuell" ? "manuell" : prof + "-Profil") + ")", text_color = color.black, bgcolor = cHd, text_size = tblSize)
