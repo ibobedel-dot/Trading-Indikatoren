@@ -77,6 +77,17 @@ Hälften: H1 geteilt am 15.12.2024, H2 am 01.01.2024, H4 am 01.09.2019.
 - Getestet nur auf Gold. Andere Märkte noch nicht.
 
 ## Für später
+- **Für 1.1 vorgemerkt:** H1-Profil FVG-Mindestgröße 0,15 statt 0,3 × ATR (automatisch bei Profil Auto auf H1; H2 und H4 bleiben 0,3, keine neue Einstellung). Test Gold (ganzer Zeitraum, ohne Hälften-Split):
+
+  | Chart | FVG-Mindestgröße | Signale | Ergebnis | pro Signal |
+  |---|---|---|---|---|
+  | H1 | 0,3 | 280 | +91 R | 0,33 R |
+  | H1 | 0,2 | 381 | +115 R | 0,30 R |
+  | H1 | 0,15 | 449 | +137 R | 0,30 R |
+  | H2 | 0,15 | 406 | +90 R | 0,22 R |
+  | H4 | 0,15 | 426 | +62 R | 0,15 R |
+
+  Bis dahin zum Ausprobieren: Profil „manuell“ + Mindestgröße FVG 0,15 (entspricht dem H1-Profil).
 - HTF-IFVG auch auf dem M5-Chart anzeigen (wo liegt die H1-/H4-Umkehrzone?).
 - M15 als eigenes Profil testen (mit Killzone-★), nur wenn der Test gut ist.
 - Silber und Indizes testen.
