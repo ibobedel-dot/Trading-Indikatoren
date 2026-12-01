@@ -98,8 +98,34 @@ Regeln (Long, Short spiegelverkehrt):
 
 Wird Schritt für Schritt besprochen – gebaut erst nach „bauen“.
 
-- H4-FVGs ≥ 0,5 × ATR in Trendrichtung als Zone auf dem kleinen Chart (H1 / M15 / M10), mit Mitte-Linie
-- Zone wird grau/ungültig, sobald der Preis durch die Mitte läuft
-- Alarm 1: Preis in der Zone · Alarm 2: Einstieg (LTF-Bruch) mit Entry, SL, TP
-- Optional: nur wenn Tag und Woche gleichgerichtet
-- offene Punkte: siehe Besprechung
+**Schritt 1 – Grundaufbau (entschieden)**
+- Zone: H4-FVG ≥ 0,5 × ATR (H4); zusätzlich Tages-FVGs als zweite, stärkere Zone
+- Trend: Standard **Tag + Woche** gleichgerichtet, umschaltbar auf nur Tag
+- Einstiegs-Chart: M10 / M15 (auch H1; M5 mit längerem Bruch)
+- Zone gültig: 12 H4-Kerzen (2 Tage) nach Entstehen
+- Läuft auf allen Märkten, Tabelle zeigt außer bei Gold den Hinweis „nicht getestet“
+
+**Schritt 2 – Einstieg / Ausstieg (entschieden)**
+- Zone aktiv, sobald der Preis in die FVG läuft (Docht reicht)
+- Mitte-Filter: Berührung der Mitte (50 %) → Zone ungültig (grau), kein Einstieg mehr
+- Bruch: Long = Schluss über dem Hoch der letzten 5 Kerzen (M5: 12), Short umgekehrt
+- **Einstieg Mischform:** sofort auf Kerzenschluss möglich **und** Limit am Bruch-Niveau für den Rücklauf – Entscheidung nach Test
+- SL: jenseits des Extrems seit der Berührung (+ 0,1 × ATR) · Mindest-SL 0,3 × ATR (H1), kleinere verworfen (wird mitgetestet)
+- TP: RR 3 Standard, einstellbar · ein Trade pro Zone
+
+**Schritt 3 – Anzeige (entschieden)**
+- Zonen als **dünne Linien** (Ober-/Unterkante, keine Füllung – Nephew-Sam-FVG-Indikator bleibt sichtbar): grün Long, rot Short
+- Tageszone: dickere, kräftigere Linien
+- Mitte: dünne gestrichelte Linie bei 50 %
+- Zonen gegen den Trend: grau und dünn (nur Info)
+- Ungültige Zone: grau, endet
+- Einstieg: Dreieck + Entry/SL/TP-Linien mit Preisschildern; Ergebnis-Label (blau läuft, grün TP, rot SL)
+- Tabelle: Status, Trend T/W, aktuelle Zone, Trefferquote/R bisher, Hinweis bei anderen Märkten
+- Historie: letzte ca. 20 Zonen
+
+**Schritt 4 – Alarme:** offen
+
+**Vor dem Bauen testen**
+1. Mitte-Strategie auch auf Tages-Zonen
+2. Mindest-SL 0,3 × ATR
+3. Mischform: Limit am Bruch-Niveau vs. Einstieg auf Kerzenschluss
