@@ -123,9 +123,28 @@ Wird Schritt für Schritt besprochen – gebaut erst nach „bauen“.
 - Tabelle: Status, Trend T/W, aktuelle Zone, Trefferquote/R bisher, Hinweis bei anderen Märkten
 - Historie: letzte ca. 20 Zonen
 
-**Schritt 4 – Alarme:** offen
+**Schritt 4 – Alarme (entschieden)** – alle einzeln schaltbar, für H4- und Tages-Zonen
+1. Neue Zone (an) · 2. Preis in der Zone · 3. Einstieg jetzt · 4. Limit am Bruch setzen (Mischform) · 5. Zone ungültig · 6. Ergebnis TP/SL (an)
+Gehandelt wird direkt in TradingView mit dem Pepperstone-Konto.
+
 
 **Vor dem Bauen testen**
 1. Mitte-Strategie auch auf Tages-Zonen
 2. Mindest-SL 0,3 × ATR
 3. Mischform: Limit am Bruch-Niveau vs. Einstieg auf Kerzenschluss
+
+### Ergebnisse der 3 offenen Tests (Gold, Mitte-Strategie, FVG ≥ 0,5 × ATR, RR 3)
+
+| Test | Trades | TP / SL | Ergebnis | pro Trade | 1. / 2. Hälfte |
+|---|---|---|---|---|---|
+| Basis H1-Chart, H4-Zone, Tag + Woche, Einstieg Markt | 39 | 19 / 20 | +37 R | 0,95 R | +13 / +24 |
+| + Mindest-SL 0,3 × H1-ATR | 39 | 19 / 20 | +37 R | 0,95 R | greift nie (0 verworfen) |
+| Limit am Bruch (6 Kerzen gültig) | 33 (6 verpasst) | 15 / 18 | +27 R | 0,82 R | +12 / +15 |
+| M15-Chart, H4-Zone, Tag, Markt | 21 | 8 / 13 | +11 R | 0,52 R | – |
+| M15 + Mindest-SL 0,3 | 21 | 8 / 13 | +11 R | 0,52 R | greift nie |
+| M15, Limit am Bruch | 19 (2 verpasst) | 8 / 11 | +13 R | 0,68 R | – |
+| **Tages-Zone**, Mitte-Strategie, Trend Woche | 20 | 7 / 13 | +8 R | 0,40 R | +6 / +2 |
+| **Tages-Zone**, Mitte-Strategie, Tag + Woche | 14 | 5 / 9 | +6 R | 0,43 R | +6 / 0 |
+| zum Vergleich: Tages-Zone, Limit an der Kante + Swing-SL, Woche | 69 | 42 / 25 | +101 R | 1,46 R | +45 / +56 |
+
+→ Mindest-SL wirkt nie (Mitte-Filter hält den SL ohnehin groß genug) · Limit am Bruch: auf H1 schwächer, auf M15 etwas besser – beide Einstiege anbieten · Tages-Zonen: Mitte-Strategie schwach, dort war Limit + Swing-SL deutlich besser.
