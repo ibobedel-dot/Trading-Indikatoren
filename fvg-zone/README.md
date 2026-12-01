@@ -1,4 +1,4 @@
-# Ibo FVG-Zone (in Planung)
+# Ibo FVG-Zone (Plan fertig – wartet auf „bauen“)
 
 Fortsetzungs-Strategie im Trend: **HTF-FVG (H4) als Zone, Einstieg auf kleinem Zeitrahmen** (H1 / M15 / M10).
 Gegenstück zum IFVG-CISD (Umkehr). Noch kein Indikator gebaut – hier stehen die Tests (Gold, PEPPERSTONE:XAUUSD, Stand 01.12.2026) und der Plan.
@@ -150,3 +150,34 @@ Gehandelt wird direkt in TradingView mit dem Pepperstone-Konto.
 **Entscheidung Tages-Zonen: A** – nur anzeigen und alarmieren (neue Zone, Preis in der Zone, ungültig); Einstiege nur aus H4-Zonen.
 
 → Mindest-SL wirkt nie (Mitte-Filter hält den SL ohnehin groß genug) · Limit am Bruch: auf H1 schwächer, auf M15 etwas besser – beide Einstiege anbieten · Tages-Zonen: Mitte-Strategie schwach, dort war Limit + Swing-SL deutlich besser.
+
+### Lower-Timeframe-Kombinationen (Gold, Mitte-Strategie, FVG ≥ 0,5 × ATR, Bruch-Fenster 60 Min., RR 3, Tagestrend)
+
+| Einstieg | Daten | Zone M15 | Zone H1 | Zone H2 | Zone H4 |
+|---|---|---|---|---|---|
+| M1 | 23 Tage | – | 4 Trades, ±0 R | – | – |
+| M2 | 44 Tage | – | 5 Trades, −1 R | – | – |
+| M5 | 107 Tage | 35 / +2 R (H1-Trend: 30 / +11 R) | 13 / +7 R | 10 / +10 R | 9 / −1 R |
+| **M10** | 205 Tage | 53 / +8 R (H1-Trend) | **20 / +20 R (1,0 R/Trade)** | 13 / +15 R (1,15 R/Trade) | 14 / +10 R |
+| M15 | 334 Tage | – | **30 / +22 R (0,73 R/Trade)** | 19 / +9 R | 21 / +11 R |
+
+Gegenprobe H1-Zone / Einstieg M10: Silber 26 / +2 R, NAS100 28 / ±0 R → nur Gold.
+M1/M2: zu wenig Historie in TradingView – live beobachten.
+
+## Zusammenfassung Plan „Ibo FVG-Zone 1.0“ (ein Indikator für HTF und LTF)
+
+**Auto (Standard) – je nach Chart:**
+
+| Chart | Zone | Trend (Standard) | Bruch-Fenster |
+|---|---|---|---|
+| M1 – M15 | **H1-FVG** | Tag (umschaltbar Tag + Woche) | 60 Minuten |
+| H1 (und höher) | **H4-FVG** | **Tag + Woche** (umschaltbar Tag) | 5 Kerzen |
+| alle | Tages-FVG | – | nur Anzeige + Alarme, kein Einstieg |
+
+Manuell wählbar: Zone H1 / H2 / H4.
+
+**Regeln:** FVG ≥ 0,5 × ATR der Zone in Trendrichtung · Zone gültig 12 Zonen-Kerzen · Preis läuft in die FVG · Mitte (50 %) berührt → Zone ungültig · Bruch: Schluss über Hoch / unter Tief des Bruch-Fensters · Einstieg Mischform: sofort auf Kerzenschluss **oder** Limit am Bruch-Niveau · SL hinter dem Extrem seit Berührung (+ 0,1 × ATR), Mindest-SL als interne Sicherung · TP RR 3 (einstellbar) · ein Trade pro Zone.
+
+**Anzeige:** dünne Linien (keine Füllung) grün Long / rot Short · Tageszone dicker/kräftiger · Mitte dünn gestrichelt · Zonen gegen den Trend grau und dünn · ungültige Zone grau · Einstieg mit Dreieck, Entry/SL/TP-Linien und Preisschildern · Ergebnis-Label · Tabelle (Status, Trend T/W, aktive Zone, Trefferquote/R, Hinweis „nicht getestet“ außer Gold) · letzte ca. 20 Zonen.
+
+**Alarme** (einzeln schaltbar, H1-/H4- und Tages-Zonen): neue Zone · Preis in der Zone · Einstieg jetzt · Limit am Bruch setzen · Zone ungültig · Ergebnis TP/SL.
