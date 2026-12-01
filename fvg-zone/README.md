@@ -258,6 +258,20 @@ Variante „Schluss Zone“: Zone erst ungültig, wenn eine Kerze des Zonen-Zeit
 
 → Schluss-Regel: 50–65 % mehr Trades, aber fast gleiches Gesamtergebnis – die zusätzlichen Trades sind ≈ ±0 (M10: +17 Trades / +4 R, H1: +26 Trades / +2 R). Nach Kosten eher leicht negativ. SL hinter der anderen Kante: größerer SL, nicht besser.
 
+### Test Gegen-Trend-Einstiege (graue Zonen, Mitte-Strategie, Gold, RR 3, vor Kosten)
+
+| Chart | Zonen / Trend | Daten | Trades | TP / SL | Trefferquote | Ergebnis | pro Trade | Long / Short |
+|---|---|---|---|---|---|---|---|---|
+| M10 | H1 + H4, Tag – **mit Trend (1.0)** | 205 Tage | 34 | 16 / 18 | 47 % | +30 R | 0,88 R | +10 / +20 |
+| M10 | H1 + H4, Tag – nicht mit Trend | 205 Tage | 39 | 12 / 27 | 31 % | +9 R | 0,23 R | 0 / +9 |
+| M15 | H1 + H4, Tag – nicht mit Trend | 334 Tage | 61 | 14 / 47 | 23 % | −5 R | −0,08 R | −24 / +19 |
+| H1 | H4, Tag + Woche – **mit Trend (1.0)** | 4 Jahre | 39 | 19 / 20 | 49 % | +37 R | 0,95 R | +31 / +6 |
+| H1 | H4 – nicht mit Trend (gegen oder neutral) | 4 Jahre | 59 | 17 / 42 | 29 % | +9 R | 0,15 R | +2 / +7 |
+| H1 | H4 – klar gegen Trend (Tag und Woche dagegen) | 4 Jahre | 26 | 8 / 18 | 31 % | +6 R | 0,23 R | +2 / +4 |
+
+→ Gegen-Trend-Einstiege: Trefferquote 23–31 % statt 47–49 %, pro Trade 0,15–0,23 R oder negativ – nach Kosten ≈ ±0. Höchstens als graue Info ohne Alarm.
+
 ## Für später
 
 - **Vielleicht einbauen:** Einstellung „Mitte-Regel: Docht (Standard) / Schlusskurs Zone“ (Zone erst ungültig, wenn die H1-/H4-Kerze jenseits der Mitte schließt; Einstieg auch während die Zonen-Kerze läuft; SL hinter dem Extrem). Test: mehr Trades, aber fast gleiches Ergebnis – siehe „Test Mitte-Regel“ oben.
+- **Vielleicht einbauen:** Einstellung „Gegen-Trend-Einstiege: aus (Standard) / grau anzeigen“ – graue Pfeile/Linien, ⚠ im Label, keine Alarme, eigene Statistik-Zeile. Test: deutlich schwächer (siehe „Test Gegen-Trend-Einstiege“).
