@@ -267,6 +267,7 @@ Das Beispiel vom 27.11. (02:00 Wien, LONG) wird erkannt. Auf M1 passen die Werte
 9. ~~ICT-Killzones farbig~~ → erledigt in 1.4.2 (Asia rot, London hellblau, NY AM orange, NY PM dunkelblau)
 10. ~~Drawdown-Zähler~~ → erledigt in 1.5: im IFVG-CISD: größter Rückgang zwischendurch (in R) und längste Verlustserie (Anzahl Trades) im Datenfenster
 11. ~~Spread/Kommission~~ → erledigt in 1.5: in der Auswertung berücksichtigen (z. B. Abzug in R pro Trade), damit die Ergebnisse realistischer sind
+- HTF-Version (H1/H2/H4) jetzt als eigener Indikator in [`../ifvg-cisd-htf/`](../ifvg-cisd-htf/); dort auf der Liste: HTF-IFVG auch auf dem M5-Chart anzeigen.
 
 ## Versionen
 
