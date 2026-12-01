@@ -1,0 +1,105 @@
+# Ibo FVG-Zone (in Planung)
+
+Fortsetzungs-Strategie im Trend: **HTF-FVG (H4) als Zone, Einstieg auf kleinem Zeitrahmen** (H1 / M15 / M10).
+Gegenstück zum IFVG-CISD (Umkehr). Noch kein Indikator gebaut – hier stehen die Tests (Gold, PEPPERSTONE:XAUUSD, Stand 01.12.2026) und der Plan.
+
+Ausgangspunkt: Beobachtung Gold H1 ab 09.11.2026 – Abwärtstrend, FVGs entstehen, Preis läuft in die FVG zurück, dann geht es weiter abwärts.
+
+## Tests
+
+Alle Zahlen vor Kosten (Spread/Kommission), Trades ohne Zeitbegrenzung, R = Vielfaches des Risikos.
+„1. / 2. Hälfte“ = Prüfung gegen Zufallstreffer (H1 geteilt am 15.12.2024, H4 am 01.09.2019).
+
+### 1. Einfache Trend-FVG (FVG und Einstieg auf demselben Zeitrahmen)
+
+Bärische FVG im Tages-Abwärtstrend (bullisch im Aufwärtstrend), Limit an der Kante beim Rücklauf (max. 24 Kerzen).
+
+| Test (Gold H1, ≈ 4 Jahre) | Trades | Ergebnis | 1. / 2. Hälfte |
+|---|---|---|---|
+| nur 09.11.–01.12.2026, SL knapp hinter FVG, RR 2 | 13 | +9 R | – |
+| ganze Historie, SL knapp hinter FVG, RR 2 | 623 | −13 R | −8 / −5 |
+| Einstieg an der Mitte | 268 | −40 R | −22 / −18 |
+| nur Displacement-FVGs | 405 | +16 R | +8 / +8 |
+| nur erste 2 FVGs nach BOS | 430 | −27 R | – |
+| nur Premium/Discount | 162 | −33 R | – |
+| **SL hinter dem Swing (10 Kerzen), RR 2** | 856 | **+183 R** | +131 / +52 |
+| SL Swing, RR 1,5 / **RR 3** | 831 / 874 | +133 / **+295 R** | RR 3: +164 / +131 |
+| TP am Swing-Tief | 96 | +19 R | – |
+
+Gegenprobe SL Swing, RR 3: Gold H4 (14 Jahre) +75 R (1. Hälfte −32), Silber H1 +101 R (1. Hälfte −50), NAS100 H1 −19 R.
+→ Wirkt vor allem in starken Trendphasen; einfache Version allein ist kein robuster Vorteil.
+
+### 2. HTF-FVG als Zone, Einstieg auf kleinerem Chart
+
+| FVG aus | Einstieg (H1-Chart) | Trend | Trades | Ergebnis | pro Trade | 1. / 2. Hälfte |
+|---|---|---|---|---|---|---|
+| H2 | Limit, Swing-SL, RR 3 | Tag | 465 | +124 R | 0,27 R | +37 / +87 |
+| H4 | Limit, Swing-SL, RR 3 | Tag | 274 | +111 R | 0,41 R | +25 / +86 |
+| H4 | Limit, Swing-SL, RR 3 | Tag + Woche | 195 | +118 R | 0,61 R | +32 / +86 |
+| H4 | LTF-Bruch (Schluss unter Tief / über Hoch der letzten 5 Kerzen), SL über Extrem seit Berührung, RR 3 | Tag | 146 | +74 R | 0,51 R | +15 / +59 |
+| H4 | LTF-Bruch | Tag + Woche | 105 | +67 R | 0,64 R | +16 / +51 |
+| Tag | Limit, Swing-SL, RR 3 | Woche | 69 | +101 R | 1,46 R | +45 / +56 |
+
+Einstieg auf kleinerem Zeitrahmen (H4-FVG, LTF-Bruch, Tagestrend):
+
+| Einstieg | Daten | Trades | Ergebnis | pro Trade | gleicher Zeitraum 16.08.–01.12. |
+|---|---|---|---|---|---|
+| M5 (Bruch 5 Kerzen = 25 Min.) | ≈ 107 Tage | 18 | +2 R | 0,11 R | +2 R |
+| M5 (Bruch 12 Kerzen = 1 Std.) | ≈ 107 Tage | 18 | +6 R | 0,33 R | +6 R |
+| M10 (Bruch 5 = 50 Min.) | ≈ 205 Tage | 35 | +17 R | 0,49 R | +10 R |
+| M15 (Bruch 5 = 75 Min.) | ≈ 334 Tage | 47 | +21 R | 0,45 R | +6 R |
+
+→ Bruch-Länge ≈ 1 Stunde passt am besten; M10/M15 bevorzugt.
+Gegenprobe: NAS100 H1 (H4-FVG, Tag+Woche) −1 R; Tages-FVG −12 R. Silber H1 +68 R (1. Hälfte −17).
+
+### 3. Statistik: welche FVGs werden angelaufen und halten?
+
+„Hält“ = nach dem Anlaufen Reaktion ≥ 1 × ATR, bevor eine Kerze jenseits der FVG schließt.
+
+| Merkmal | Tag (14 J.) | H4 (14 J.) | H1 (4 J.) |
+|---|---|---|---|
+| angelaufen (innerhalb 20 Kerzen) | 83 % | 84 % | 83 % |
+| hält – alle | 45 % | 48 % | 45 % |
+| klein (< 0,5 × ATR) | 39 % | 41 % | 38 % |
+| mittel (0,5–1 × ATR) | 52 % | 55 % | 53 % |
+| **groß (> 1 × ATR)** | **67 %** | **65 %** | **68 %** |
+| **Berührung nur bis zur Mitte** | **64 %** | **66 %** | **65 %** |
+| Preis läuft über die Mitte (50 %) | 34 % | 35 % | 32 % |
+| mit / ohne Displacement | 50 / 40 % | 53 / 43 % | 52 / 40 % |
+| mit / gegen Trend | 45 / 45 % | 49 / 47 % | 46 / 43 % |
+| in offener FVG des höheren Zeitrahmens | 31 % (26) | 45–50 % | 51 % (65) |
+| schnell (≤ 3 Kerzen) / spät angelaufen | 44 / 48 % | 48 / 48 % | 43 / 48 % |
+
+Nur FVGs ab 0,5 × ATR: H4 58 % (mit Trend 60 %), Tag 56 % (mit Trend 60 %, gegen 51 %).
+→ Größe und die **Mitte (50 %)** sind die wichtigsten Merkmale.
+
+### 4. Mitte-Strategie (beste Variante)
+
+Regeln (Long, Short spiegelverkehrt):
+1. Zone: bullische **H4-FVG ≥ 0,5 × ATR** in Richtung Tagestrend (optional Tag + Woche).
+2. Preis läuft innerhalb von 12 H4-Kerzen (2 Tage) in die FVG.
+3. **Mitte-Filter:** läuft der Preis durch die Mitte der FVG → Zone ungültig.
+4. Einstieg: Schluss über dem Hoch der letzten 5 Kerzen (LTF-Bruch).
+5. SL: knapp unter dem Tiefpunkt seit der Berührung. TP: RR 3.
+
+| Variante (Gold, H1-Chart, ≈ 4 Jahre) | Trades | TP / SL | Ergebnis | pro Trade | 1. / 2. Hälfte | Long / Short |
+|---|---|---|---|---|---|---|
+| Limit an der Kante, SL an der Mitte | 125 | 39 / 86 | +31 R | 0,25 R | +10 / +21 | – |
+| Mitte-Filter + LTF-Bruch (FVG ≥ 0,3) | 76 | 31 / 45 | +48 R | 0,63 R | +9 / +39 | +35 / +13 |
+| **Mitte-Filter + LTF-Bruch (FVG ≥ 0,5)** | 55 | 23 / 32 | +37 R | **0,67 R** | +16 / +21 | +28 / +9 |
+| **… + Tag und Woche gleichgerichtet** | 39 | 19 / 20 | +37 R | **0,95 R** | +13 / +24 | +31 / +6 |
+| Einstieg M15 (≈ 334 Tage) | 21 | 8 / 13 | +11 R | 0,52 R | – | – |
+| Gegenprobe Silber H1 | 46 | 12 / 34 | +2 R | ≈ 0 | – | – |
+| Gegenprobe NAS100 H1 | 68 | 16 / 52 | −4 R | ≈ 0 | – | – |
+
+**Einordnung:** bisher beste Variante, aber nur auf Gold, wenige Trades (≈ 10–20 pro Jahr), ohne Kosten. Erst beobachten bzw. klein traden.
+
+## Plan Indikator „Ibo FVG-Zone 1.0“ (Gold)
+
+Wird Schritt für Schritt besprochen – gebaut erst nach „bauen“.
+
+- H4-FVGs ≥ 0,5 × ATR in Trendrichtung als Zone auf dem kleinen Chart (H1 / M15 / M10), mit Mitte-Linie
+- Zone wird grau/ungültig, sobald der Preis durch die Mitte läuft
+- Alarm 1: Preis in der Zone · Alarm 2: Einstieg (LTF-Bruch) mit Entry, SL, TP
+- Optional: nur wenn Tag und Woche gleichgerichtet
+- offene Punkte: siehe Besprechung
