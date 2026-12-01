@@ -88,7 +88,9 @@ Hälften: H1 geteilt am 15.12.2024, H2 am 01.01.2024, H4 am 01.09.2019.
   | H4 | 0,15 | 426 | +62 R | 0,15 R |
 
   Bis dahin zum Ausprobieren: Profil „manuell“ + Mindestgröße FVG 0,15 (entspricht dem H1-Profil).
-- HTF-IFVG auch auf dem M5-Chart anzeigen (wo liegt die H1-/H4-Umkehrzone?).
+- **Fairer Vergleich H1 / H2 / H4:** alle drei über denselben Zeitraum (z. B. 2023 bis heute) rechnen, grob mit Kosten (Spread/Kommission). Frage: Ist H1 wirklich besser oder profitiert es nur von der starken Gold-Phase 2025/26?
+- **Idee: HTF-Signal sehen, auf kleiner Zeiteinheit einsteigen.** Signal/IFVG auf H1, H2 oder H4 erkennen (große Umkehrbewegung), den Einstieg aber auf M2, M5, M10 oder M15 nehmen → SL viel enger, TP (HTF-Ziel) bleibt → viel größeres RR. Umsetzung z. B.: HTF-IFVG-Zone + HTF-Ziel auf dem kleinen Chart anzeigen und LTF-Signale (wie 1.4.2) in Richtung der HTF-Umkehr innerhalb der Zone hervorheben. Vorher testen: Wie oft wird der enge SL ausgestoppt, bevor die große Bewegung startet? (Trefferquote sinkt, RR steigt – was bleibt unterm Strich?)
+- HTF-IFVG auch auf dem M5-Chart anzeigen (wo liegt die H1-/H4-Umkehrzone?) – Teil der Idee oben.
 - M15 als eigenes Profil testen (mit Killzone-★), nur wenn der Test gut ist.
 - Silber und Indizes testen.
 
