@@ -190,11 +190,15 @@ M1/M2: zu wenig Historie in TradingView – live beobachten.
 
 | Chart | Zone | Trend (Standard) | Bruch-Fenster |
 |---|---|---|---|
-| M1 – M15 | **H1-FVG** | Tag (umschaltbar Tag + Woche) | 60 Minuten |
+| M1 – M15 | **H1- und H4-FVG gleichzeitig** | Tag (umschaltbar Tag + Woche) | 60 Minuten |
 | H1 (und höher) | **H4-FVG** | **Tag + Woche** (umschaltbar Tag) | 5 Kerzen |
 | alle | Tages-FVG | – | nur Anzeige + Alarme, kein Einstieg |
 
 Manuell wählbar: Zone H1 / H2 / H4.
+
+**Märkte:** Gold = getestet und positiv · GER40 = Tabelle „nur beobachten“ (letztes Jahr positiv, über 4 Jahre ±0) · alle anderen = „nicht empfohlen“.
+
+**Mehrere Signale gleichzeitig:** keine Sperre („nur ein Trade gleichzeitig“ kostete im Test 3 R). Der Indikator zeigt jedes Signal; läuft schon ein Trade, steht in der Tabelle der Hinweis „Trade läuft bereits“, damit das doppelte Risiko bewusst ist.
 
 **Regeln:** FVG ≥ 0,5 × ATR der Zone in Trendrichtung · Zone gültig 12 Zonen-Kerzen · Preis läuft in die FVG · Mitte (50 %) berührt → Zone ungültig · Bruch: Schluss über Hoch / unter Tief des Bruch-Fensters · Einstieg Mischform: sofort auf Kerzenschluss **oder** Limit am Bruch-Niveau · SL hinter dem Extrem seit Berührung (+ 0,1 × ATR), Mindest-SL als interne Sicherung · TP RR 3 (einstellbar) · ein Trade pro Zone.
 
