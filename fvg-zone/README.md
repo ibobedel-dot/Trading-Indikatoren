@@ -257,3 +257,7 @@ Variante „Schluss Zone“: Zone erst ungültig, wenn eine Kerze des Zonen-Zeit
 | H1 | Schluss Zone | andere Kante | 65 | 26 / 39 | +39 R | 0,60 R | 3,7 |
 
 → Schluss-Regel: 50–65 % mehr Trades, aber fast gleiches Gesamtergebnis – die zusätzlichen Trades sind ≈ ±0 (M10: +17 Trades / +4 R, H1: +26 Trades / +2 R). Nach Kosten eher leicht negativ. SL hinter der anderen Kante: größerer SL, nicht besser.
+
+## Für später
+
+- **Vielleicht einbauen:** Einstellung „Mitte-Regel: Docht (Standard) / Schlusskurs Zone“ (Zone erst ungültig, wenn die H1-/H4-Kerze jenseits der Mitte schließt; Einstieg auch während die Zonen-Kerze läuft; SL hinter dem Extrem). Test: mehr Trades, aber fast gleiches Ergebnis – siehe „Test Mitte-Regel“ oben.
