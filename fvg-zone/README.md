@@ -242,3 +242,18 @@ Manuell wählbar: Zone H1 / H2 / H4.
 **Anzeige:** dünne Linien (keine Füllung) grün Long / rot Short · Tageszone dicker/kräftiger · Mitte dünn gestrichelt · Zonen gegen den Trend grau und dünn · ungültige Zone grau · Einstieg mit Dreieck, Entry/SL/TP-Linien und Preisschildern · Ergebnis-Label · Tabelle (Status, Trend T/W, aktive Zone, Trefferquote/R, Hinweis „nicht getestet“ außer Gold) · letzte ca. 20 Zonen.
 
 **Alarme** (einzeln schaltbar, H1-/H4- und Tages-Zonen): neue Zone · Preis in der Zone · Einstieg jetzt · Limit am Bruch setzen · Zone ungültig · Ergebnis TP/SL.
+
+### Test Mitte-Regel: Docht vs. Schlusskurs der Zonen-Kerze (Gold, RR 3, vor Kosten)
+
+Variante „Schluss Zone“: Zone erst ungültig, wenn eine Kerze des Zonen-Zeitrahmens (H1/H4) jenseits der Mitte schließt; Einstieg auch während die Zonen-Kerze noch läuft.
+
+| Chart | Mitte-Regel | SL | Trades | TP / SL | Ergebnis | pro Trade | Ø SL (× ATR Chart) |
+|---|---|---|---|---|---|---|---|
+| M10 (H1 + H4, Tag, 205 Tage) | **Docht (1.0)** | Extrem | 34 | 16 / 18 | **+30 R** | **0,88 R** | 2,3 |
+| M10 | Schluss Zone | Extrem | 51 | 21 / 29 | +34 R | 0,67 R | 2,4 |
+| M10 | Schluss Zone | andere Kante | 51 | 19 / 31 | +26 R | 0,51 R | 4,4 |
+| H1 (H4, Tag + Woche, 4 Jahre) | **Docht (1.0)** | Extrem | 39 | 19 / 20 | **+37 R** | **0,95 R** | 2,4 |
+| H1 | Schluss Zone | Extrem | 65 | 26 / 39 | +39 R | 0,60 R | 2,6 |
+| H1 | Schluss Zone | andere Kante | 65 | 26 / 39 | +39 R | 0,60 R | 3,7 |
+
+→ Schluss-Regel: 50–65 % mehr Trades, aber fast gleiches Gesamtergebnis – die zusätzlichen Trades sind ≈ ±0 (M10: +17 Trades / +4 R, H1: +26 Trades / +2 R). Nach Kosten eher leicht negativ. SL hinter der anderen Kante: größerer SL, nicht besser.
