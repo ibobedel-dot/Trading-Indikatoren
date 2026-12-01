@@ -164,6 +164,26 @@ Gehandelt wird direkt in TradingView mit dem Pepperstone-Konto.
 Gegenprobe H1-Zone / Einstieg M10: Silber 26 / +2 R, NAS100 28 / ±0 R → nur Gold.
 M1/M2: zu wenig Historie in TradingView – live beobachten.
 
+### H1 + H4-Zonen kombiniert und weitere Märkte (Mitte-Strategie, Tagestrend, Bruch-Fenster 60 Min., RR 3)
+
+| Markt | Chart | Zonen | Daten | Trades | TP / SL | Ergebnis | pro Trade |
+|---|---|---|---|---|---|---|---|
+| **Gold** | M10 | **H1 + H4** | 205 Tage | 34 | 16 / 18 | **+30 R** | 0,88 R |
+| Gold | M10 | H1 + H4, nur ein Trade gleichzeitig | 205 Tage | 33 | 15 / 18 | +27 R | 0,82 R |
+| **Gold** | M15 | **H1 + H4** | 334 Tage | 53 | 21 / 32 | **+31 R** | 0,58 R |
+| Gold | H1 | H4 (Bruch 5 Kerzen) | 4 Jahre | 55 | 23 / 32 | +37 R | 0,67 R |
+| GER40 | M10 | H1 + H4 | 233 Tage | 32 | 13 / 19 | +20 R | 0,63 R |
+| GER40 | M15 | H1 + H4 | 366 Tage | 56 | 18 / 38 | +16 R | 0,29 R |
+| GER40 | H1 | H4 (Bruch 5 Kerzen) | 4 Jahre | 43 | 11 / 32 | +1 R | ≈ 0 (1. Hälfte +8, 2. Hälfte −7) |
+| US500 | M10 | H1 + H4 | 205 Tage | 26 | 6 / 20 | −2 R | ≈ 0 |
+| US30 | M10 | H1 + H4 | 205 Tage | 22 | 3 / 19 | −10 R | negativ |
+| SPOTCRUDE | M10 | H1 + H4 | 205 Tage | 29 | 8 / 21 | +3 R | ≈ 0 |
+| Silber | M10 | H1 | 205 Tage | 26 | 7 / 19 | +2 R | ≈ 0 |
+| NAS100 | M10 | H1 | 205 Tage | 28 | 7 / 21 | ±0 R | ≈ 0 |
+
+→ H1 + H4 zusammen addieren sich sauber (kaum Überschneidung) – auf Gold ≈ 1,5 Trades pro Woche bei 0,6–0,9 R/Trade.
+→ GER40: im letzten Jahr positiv, über 4 Jahre ±0 – unsicher, nur beobachten. Übrige Märkte ±0 oder negativ.
+
 ## Zusammenfassung Plan „Ibo FVG-Zone 1.0“ (ein Indikator für HTF und LTF)
 
 **Auto (Standard) – je nach Chart:**
