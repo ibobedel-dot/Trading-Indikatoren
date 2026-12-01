@@ -267,6 +267,7 @@ Das Beispiel vom 27.11. (02:00 Wien, LONG) wird erkannt. Auf M1 passen die Werte
 9. ~~ICT-Killzones farbig~~ → erledigt in 1.4.2 (Asia rot, London hellblau, NY AM orange, NY PM dunkelblau)
 10. ~~Drawdown-Zähler~~ → erledigt in 1.5: im IFVG-CISD: größter Rückgang zwischendurch (in R) und längste Verlustserie (Anzahl Trades) im Datenfenster
 11. ~~Spread/Kommission~~ → erledigt in 1.5: in der Auswertung berücksichtigen (z. B. Abzug in R pro Trade), damit die Ergebnisse realistischer sind
+- **M10 / M15 für 1.4.2 (Test 01.12.2026, Gold, Standard-Einstellung Trend H1, beide Einstiege, brutto, nur Signale mit Trend):** M10 (≈ 205 Tage) 296 Signale, +39 R (0,13 R/Signal; gegen den Trend sogar +69 R → H1-Filter passt dort nicht) · M15 (≈ 334 Tage) 284 Signale, −56 R · zum Vergleich M5 (≈ 107 Tage) 304 Signale, +185 R. Auto nimmt auf M10/M15 das M5-Profil (nie dafür abgestimmt). Später: eigene Profile für M10/M15 testen und alle Zeitrahmen über denselben Zeitraum vergleichen. Wichtig für die Idee „HTF-Signal, Einstieg auf kleiner Zeiteinheit“ (siehe `../ifvg-cisd-htf/`): bisher eignen sich M2 und M5 am besten.
 - HTF-Version (H1/H2/H4) jetzt als eigener Indikator in [`../ifvg-cisd-htf/`](../ifvg-cisd-htf/); dort auf der Liste: HTF-IFVG auch auf dem M5-Chart anzeigen.
 
 ## Versionen
