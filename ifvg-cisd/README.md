@@ -4,15 +4,15 @@ ICT-Modell **Inversion Fair Value Gap + CISD** für M2 und M5 (Pine Script v6).
 
 | Datei | Status |
 |---|---|
-| `ibo-ifvg-cisd-1.4.3.pine` | **aktuell – Hauptversion** (1.4.2 + HTF-Zone im Label, Zonen-Filter zuschaltbar) |
-| `ibo-ifvg-cisd-1.4.2.pine` | Vorgänger (Basis von 1.4.3) |
+| `ibo-ifvg-cisd-1.4.2.pine` | **aktuell – Hauptversion** |
+| `ibo-ifvg-cisd-1.4.3.pine` | Alternative: 1.4.2 + HTF-Zone im Label, Zonen-Filter zuschaltbar (nicht genutzt) |
 | `ibo-ifvg-cisd-1.4.pine` | Vorgänger (Basis von 1.4.2) |
 | `trade-journal-vorlage.csv` | Vorlage für deine Trade-Notizen (Excel, Semikolon) |
 | `ibo-ifvg-cisd-1.5.pine` | Statistik / Prüfwerkzeug (gleiche Signale wie 1.4) |
 | `ibo-ifvg-cisd-1.5-strategie.pine` | Strategietester (gleiche Signale wie 1.4) |
 | `archiv/` | 1.0, 1.1, 1.2, 1.3 |
 
-## Ibo IFVG-CISD 1.4.3 (aktuell – Hauptversion)
+## Ibo IFVG-CISD 1.4.3 (Alternative – nicht genutzt)
 
 Datei: `ibo-ifvg-cisd-1.4.3.pine` · Basis 1.4.2 · 27 Einstellungen
 
@@ -51,7 +51,7 @@ Zum Vergleich 1.4.2 mit Trend-Filter H1: M5 301 Signale, +178,4 R · M2 175 Sign
 
 → Auf M5 macht „Zone + Trend“ die Signale besser (0,83 statt 0,59 R pro Signal, 40 % weniger Alarme), aber das Gesamtergebnis ist kleiner. Auf M2 schadet der Zonen-Filter klar. Deshalb: Zonen-Filter als Schalter (Standard aus), Zone immer als Hinweis im Label.
 
-## Ibo IFVG-CISD 1.4.2
+## Ibo IFVG-CISD 1.4.2 (aktuell – Hauptversion)
 
 Datei: `ibo-ifvg-cisd-1.4.2.pine` · Basis 1.4 · Zeitrahmen M2 und M5
 
