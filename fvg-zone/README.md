@@ -147,4 +147,6 @@ Gehandelt wird direkt in TradingView mit dem Pepperstone-Konto.
 | **Tages-Zone**, Mitte-Strategie, Tag + Woche | 14 | 5 / 9 | +6 R | 0,43 R | +6 / 0 |
 | zum Vergleich: Tages-Zone, Limit an der Kante + Swing-SL, Woche | 69 | 42 / 25 | +101 R | 1,46 R | +45 / +56 |
 
+**Entscheidung Tages-Zonen: A** – nur anzeigen und alarmieren (neue Zone, Preis in der Zone, ungültig); Einstiege nur aus H4-Zonen.
+
 → Mindest-SL wirkt nie (Mitte-Filter hält den SL ohnehin groß genug) · Limit am Bruch: auf H1 schwächer, auf M15 etwas besser – beide Einstiege anbieten · Tages-Zonen: Mitte-Strategie schwach, dort war Limit + Swing-SL deutlich besser.
