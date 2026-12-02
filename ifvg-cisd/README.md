@@ -5,16 +5,14 @@ ICT-Modell **Inversion Fair Value Gap + CISD** für M2 und M5 (Pine Script v6).
 | Datei | Status |
 |---|---|
 | `ibo-ifvg-cisd-1.4.2.pine` | **aktuell – Hauptversion** |
-| `ibo-ifvg-cisd-1.4.3.pine` | Alternative: 1.4.2 + HTF-Zone im Label, Zonen-Filter zuschaltbar (nicht genutzt) |
-| `ibo-ifvg-cisd-1.4.pine` | Vorgänger (Basis von 1.4.2) |
 | `trade-journal-vorlage.csv` | Vorlage für deine Trade-Notizen (Excel, Semikolon) |
 | `ibo-ifvg-cisd-1.5.pine` | Statistik / Prüfwerkzeug (gleiche Signale wie 1.4) |
 | `ibo-ifvg-cisd-1.5-strategie.pine` | Strategietester (gleiche Signale wie 1.4) |
-| `archiv/` | 1.0, 1.1, 1.2, 1.3 |
+| `archiv/` | 1.0, 1.1, 1.2, 1.3, 1.4, 1.4.3 (Alternative mit HTF-Zone im Label und Zonen-Filter, nicht genutzt) |
 
 ## Ibo IFVG-CISD 1.4.3 (Alternative – nicht genutzt)
 
-Datei: `ibo-ifvg-cisd-1.4.3.pine` · Basis 1.4.2 · 27 Einstellungen
+Datei: `archiv/ibo-ifvg-cisd-1.4.3.pine` · Basis 1.4.2 · 27 Einstellungen
 
 - **HTF-Zonen:** Swing-Hoch/-Tief (letzte 3, ± 0,3 × H1-ATR) und offene FVGs (letzte 3) auf **Daily, H4 und H1**. Long: das Tief der Bewegung (SL-Bereich) erreicht ein Swing-Tief oder eine bullische FVG; Short spiegelverkehrt.
 - **Zone immer angezeigt** (nur Hinweis): im Label (z. B. „H4 Tief · H1 FVG“), im Plan-Alarm und in der Tabelle (Zeile Plan).
@@ -102,7 +100,7 @@ Entscheidung: 1.4 bleibt die Basis (weiterentwickelt als 1.4.2). Der HTF-Abgleic
 
 → H1 verliert in der schwierigen Phase nicht (≈ ±0), gewinnt im Abwärtstrend und hat den kleinsten Drawdown – aber wenige Trades (≈ 2–3 pro Woche) und schwache Longs. M15 bringt nichts.
 
-Datei: `ibo-ifvg-cisd-1.4.pine` · Zeitrahmen: M2 und M5 · in TradingView unter „Meine Skripte“
+Datei: `archiv/ibo-ifvg-cisd-1.4.pine` · Zeitrahmen: M2 und M5 · in TradingView unter „Meine Skripte“
 
 **Neu gegenüber 1.3**
 - **Profil** (Auto / M2 / M5 / manuell, Standard Auto): erkennt den Zeitrahmen selbst
