@@ -1,286 +1,32 @@
 # Ibo IFVG-CISD
 
-ICT-Modell **Inversion Fair Value Gap + CISD** für M2 und M5 (Pine Script v6).
+ICT-Modell **Inversion Fair Value Gap + CISD** (Umkehrsignal) für **M2 und M5** auf Gold (Pine Script v6).
+**Status: in Nutzung** · aktuelle Version **1.4.2**
 
-| Datei | Status |
+| Datei | Wofür |
 |---|---|
-| `ibo-ifvg-cisd-1.4.2.pine` | **aktuell – Hauptversion** |
-| `trade-journal-vorlage.csv` | Vorlage für deine Trade-Notizen (Excel, Semikolon) |
-| `ibo-ifvg-cisd-1.5.pine` | Statistik / Prüfwerkzeug (gleiche Signale wie 1.4) |
-| `ibo-ifvg-cisd-1.5-strategie.pine` | Strategietester (gleiche Signale wie 1.4) |
-| `archiv/` | 1.0, 1.1, 1.2, 1.3, 1.4, 1.4.3 (Alternative mit HTF-Zone im Label und Zonen-Filter, nicht genutzt) |
-
-## Ibo IFVG-CISD 1.4.3 (Alternative – nicht genutzt)
-
-Datei: `archiv/ibo-ifvg-cisd-1.4.3.pine` · Basis 1.4.2 · 27 Einstellungen
-
-- **HTF-Zonen:** Swing-Hoch/-Tief (letzte 3, ± 0,3 × H1-ATR) und offene FVGs (letzte 3) auf **Daily, H4 und H1**. Long: das Tief der Bewegung (SL-Bereich) erreicht ein Swing-Tief oder eine bullische FVG; Short spiegelverkehrt.
-- **Zone immer angezeigt** (nur Hinweis): im Label (z. B. „H4 Tief · H1 FVG“), im Plan-Alarm und in der Tabelle (Zeile Plan).
-- **Neue Einstellung „Zonen-Filter (Trend + Zone)“, Standard aus.** An: ein Signal braucht den Trend **und** eine Zone, sonst grau ohne Alarm. Empfehlung: auf M5 nach Geschmack, auf M2 aus lassen.
-- Kein Zone-allein-Modus, kein Extra-★, keine Woche, keine Zonen-Zeichnung – bewusst einfach gehalten.
-- Mit Zonen-Filter aus rechnet 1.4.3 exakt wie 1.4.2.
-
-**Prüfung der fertigen Version (Gold M5, ≈ 106 Tage, beide Einstiege, brutto)**
-
-| Einstellung | Signale mit Alarm | R passend |
-|---|---|---|
-| Standard (Trend H1, Zonen-Filter aus) | 301 | +178,4 |
-| Zonen-Filter an (Trend H1 + Zone) | 176 | +145,6 |
-
-**Erster Test Gold (beide Einstiege, brutto)**
-
-| | Signale | an Zone | R an Zone | R ohne Zone |
-|---|---|---|---|---|
-| M5 (≈ 106 Tage) | 672 | 483 (72 %) | +195,4 | +20,1 |
-| M2 (≈ 43 Tage) | 401 | 233 (58 %) | −58,9 | +29,2 |
-
-Zum Vergleich 1.4.2 mit Trend-Filter H1: M5 301 Signale, +178,4 R · M2 175 Signale, +113,1 R.
-
-**Varianten (Gold, passende Signale, beide Einstiege, brutto)**
-
-| Variante | M5 Signale | M5 R | R/Signal | M2 Signale | M2 R |
-|---|---|---|---|---|---|
-| nur Trend H1 (= 1.4.2) | 301 | +178,4 | 0,59 | 175 | +113,1 |
-| nur Zone (D/H4/H1, je 3) | 483 | +195,4 | 0,40 | 233 | −58,9 |
-| nur Zone (je 1) | 420 | +108,4 | 0,26 | – | – |
-| **Zone + Trend (D/H4/H1, je 3)** | **176** | **+145,6** | **0,83** | 81 | +1,7 |
-| Zone + Trend (je 1) | 161 | +132,7 | 0,82 | – | – |
-| Zone + Trend (nur D/H4) | 96 | +85,5 | 0,89 | – | – |
-
-→ Auf M5 macht „Zone + Trend“ die Signale besser (0,83 statt 0,59 R pro Signal, 40 % weniger Alarme), aber das Gesamtergebnis ist kleiner. Auf M2 schadet der Zonen-Filter klar. Deshalb: Zonen-Filter als Schalter (Standard aus), Zone immer als Hinweis im Label.
-
-## Ibo IFVG-CISD 1.4.2 (aktuell – Hauptversion)
-
-Datei: `ibo-ifvg-cisd-1.4.2.pine` · Basis 1.4 · Zeitrahmen M2 und M5
-
-**Neu gegenüber 1.4**
-- **Limit gilt 2 Stunden** (vorher 100 Kerzen ≈ 8 Std. auf M5)
-- **Eigener Alarm „aggressiv jetzt“** (zuschaltbar); der Plan-Alarm enthält den aggressiven Teil nicht mehr
-- **Lot-Rechner** in der Tabelle: Lot für Limit und aggressiv aus Depot (3.300 €), Risiko % (0,5 %) und SL-Abstand; Kontraktgröße Auto (XAUUSD 100, XAGUSD 5000, Indizes 1, SPOTCRUDE 100) – bitte im MetaTrader prüfen
-- **Rahmen durchgehend**, Stärke 1–3 (Standard 2), volle Farbe
-- **Killzones farbig** (zuschaltbar): Asia rot (nur Anzeige, kein ★), London hellblau, NY AM orange, NY PM dunkelblau
-- 26 Einstellungen
-- Getestet und **wieder entfernt**, weil sie nichts bringen: Break-even bei +1 R, „nur ein offener Plan je Richtung“, aggressiver Einstieg nur ab RR 1
-
-**Tests Gold, nur Signale mit Trend (beide Einstiege, brutto)**
-
-| Änderung | M5 (≈ 106 Tage) | M2 (≈ 43 Tage) |
-|---|---|---|
-| Basis (wie 1.4) | +173,5 R | +111,1 R |
-| Limit 2 Std. | **+178,4 R** | **+113,1 R** |
-| Aggressiv nur ab RR 1 | +166,8 R ✗ (entfernt) | +111,9 R |
-| Break-even bei +1 R | +65,9 R ✗ (entfernt) | – |
-| Nur ein offener Plan | +54,6 R ✗ (entfernt) | – |
-
-**Untersuchung der schwachen Longs** (Strategietester, Gold M5, Dez 2025 – Nov 2026)
-
-| Variante | Long Profit-Faktor | Short Profit-Faktor |
-|---|---|---|
-| Standard (Trend H1) | 0,57 | 1,00 |
-| nur Killzones | 0,63 | 0,95 |
-| Sweep verlangen | 0,59 | 1,05 |
-| Trend H4 | 0,64 | 0,98 |
-
-→ Die Longs verlieren auf M5 mit **jedem** Filter, auch in der Phase, in der Gold nicht gefallen ist. Kein Filter repariert das. Auf H1 liegen die Longs bei ±0 (Profit-Faktor 1,08).
-
-**Trade-Notiz:** `trade-journal-vorlage.csv` in Excel öffnen und jeden echten Trade eintragen. Nach ein paar Wochen vergleichen wir deine Trades mit den ungefilterten Indikator-Signalen.
-
-## Ibo IFVG-CISD 1.4
-
-Entscheidung: 1.4 bleibt die Basis (weiterentwickelt als 1.4.2). Der HTF-Abgleich (Daily-Richtung, Zonen auf H4/H1/D) erfolgt manuell im parallelen HTF-Chart. 1.5 (Statistik) wird erst übernommen, wenn 1.4 ausgereift ist.
-
-**1.4 auf höheren Zeitrahmen (Strategietester, Gold, gleiche Signale, 0,5 % Risiko pro Einstieg, netto Spread)**
-
-| Zeitrahmen | Zeitraum | Trades | Profit-Faktor | Ergebnis | Max. DD | Long / Short |
-|---|---|---|---|---|---|---|
-| M5 (Filter H1) | Dez 2025 – Aug 2026 | 1.318 | 0,78 | −2.797 € | 86 % | PF 0,57 / 1,03 |
-| M15 (Filter H1) | Dez 2025 – Nov 2026 | 520 | 0,96 | −210 € | 24 % | PF 0,67 / 1,23 |
-| H1 (Filter H4) | Dez 2025 – Nov 2026 | 128 | 1,98 | +1.039 € | 10,7 % | PF 1,08 / 2,62 |
-| H1 (Filter H4) | Dez 2025 – Aug 2026 | 65 | 1,06 | +37 € | 9,1 % | PF 0,40 / 1,61 |
-
-→ H1 verliert in der schwierigen Phase nicht (≈ ±0), gewinnt im Abwärtstrend und hat den kleinsten Drawdown – aber wenige Trades (≈ 2–3 pro Woche) und schwache Longs. M15 bringt nichts.
-
-Datei: `archiv/ibo-ifvg-cisd-1.4.pine` · Zeitrahmen: M2 und M5 · in TradingView unter „Meine Skripte“
-
-**Neu gegenüber 1.3**
-- **Profil** (Auto / M2 / M5 / manuell, Standard Auto): erkennt den Zeitrahmen selbst
-  - **M2-Profil** (M1–M3): Mindest-RR 2,5, FVG ab 0,4 × ATR, Sweep gibt keinen ★
-  - **M5-Profil**: Mindest-RR 1,5, FVG ab 0,3 × ATR – genau wie 1.3
-  - manuell: Mindest-RR und FVG-Größe aus „Setup“
-- **★-Fenster nach Zeit statt nach Kerzen:** Sweep ≈ 100 Min., Premium/Discount ≈ 250 Min. (M5 = 20/50 Kerzen wie bisher, M2 = 50/125 Kerzen). Der SL bleibt beim Tief/Hoch der letzten 20 Kerzen.
-- Tabelle zeigt das aktive Profil, z. B. „Ibo IFVG 1.4 (M2-Profil)“
-- 20 Einstellungen
-
-**Test XAUUSD M2 (40 Tage, Trend-Filter H1, nur Signale mit Trend, beide Einstiege)**
-
-| | Alarme | R mit Trend | R pro Alarm |
-|---|---|---|---|
-| 1.3 (M5-Werte) | 275 | +68,0 | 0,25 |
-| **1.4 M2-Profil** | **169** | **+117,1** | **0,69** |
-| 1.4 M2-Profil, Alarme ab Note B | 71 | +67,5 | 0,95 |
-| zum Vergleich: SL-Fenster auch nach Zeit | 157 | +63,5 | 0,40 → verworfen |
-
-Noten auf M2 (R pro Signal): Kerzen-Fenster mit Sweep-★ A 0,54 / B 0,38 / C 1,62 (verkehrt) → 1.4 B 0,95 / C 0,57.
-Sweep auf M2: Setups ohne Sweep 1,11 R, mit Sweep 0,45 R pro Signal → auf M2 kein ★ für den Sweep. Auf M5 hilft der Sweep (+159,9 R mit / +44,8 R ohne) und bleibt ein ★.
-M5 unverändert: 296 Alarme, +177,0 R mit Trend (identisch mit 1.3).
-Empfehlung M2: „Alarme ab Note B“ für weniger, bessere Alarme. Hinweis: 40 Tage und auf denselben Daten gesucht – Werte eher optimistisch.
-
-## Ibo IFVG-CISD 1.5 + Strategie (Prüfwerkzeug)
-
-Dateien: `ibo-ifvg-cisd-1.5.pine` (Indikator) · `ibo-ifvg-cisd-1.5-strategie.pine` (Strategietester)
-
-**Neu gegenüber 1.4 – Statistik** (Signale und Alarme unverändert)
-- Jeder Einstieg (aggressiv / Limit) zählt als Trade; Auswertung **netto** nach Spread, Kommission und Slippage (Auto-Werte = Schätzung, einstellbar)
-- **Statistik-Tabelle** unten links, umschaltbar: *Übersicht* (Trades, Trefferquote, Ø Gewinn, Erwartung, Profit-Faktor, netto/brutto/Kosten in R, Max. Drawdown, Verlust-/Gewinnserie, Zeit unter Wasser, Haltedauer, Ergebnis und Drawdown in € und %, Endkapital, Limit-Quote, Zeit bis Füllung, 1./2. Hälfte, Monate im Plus) · *Aufschlüsselung* (Long/Short, Session, Wochentag, Note, Hälften) · *Monate*
-- **Statistik für:** Alarm-Signale (Standard) / mit Trend / alle Signale
-- **Geld:** Depot (Standard 3.300 €), Risiko pro Einstieg (Standard 0,5 %), fester Einsatz oder Zinseszins
-- **Kapitalkurve** im Fenster unter dem Chart (alles andere bleibt im Preis-Chart)
-- 30 Einstellungen
-- **Strategie-Version:** gleiche Signale als echte Orders (Markt + Limit, SL/TP, Löschen der Limits), Spread über verschobene Order-Preise, Margin 5 % (1:20), Ergebnisse im Strategietester
-
-**Watchlist-Vergleich M5** (Alarm-Signale, H1-Filter, netto, 0,5 % Risiko pro Einstieg, ≈ 105 Tage, Krypto ≈ 70 Tage)
-
-| Markt | Trades | Treffer | R/Trade | Profit-Faktor | netto R | brutto R | Max. DD | Ergebnis |
-|---|---|---|---|---|---|---|---|---|
-| **XAUUSD** | 541 | 38,8 % | **+0,30** | **1,47** | **+161,7** | +175,5 | 15,5 % | **+2.668 €** |
-| GER40 | 643 | 28,0 % | −0,10 | 0,87 | −64,8 | −25,2 | 47,7 % | −1.069 € |
-| NAS100 | 658 | 24,6 % | −0,18 | 0,77 | −120,0 | −91,1 | 63,8 % | −1.981 € |
-| US500 | 603 | 28,0 % | −0,22 | 0,73 | −131,3 | −72,0 | 68,4 % | −2.166 € |
-| US30 | 669 | 27,5 % | −0,14 | 0,83 | −91,1 | −42,1 | 63,1 % | −1.503 € |
-| XAGUSD | 562 | 25,1 % | −0,30 | 0,65 | −171,4 | −91,3 | 98,5 % | −2.828 € |
-| SPOTCRUDE | 549 | 25,1 % | −0,30 | 0,65 | −164,2 | −98,3 | 84,7 % | −2.709 € |
-| BTCUSDT.P | 811 | 27,9 % | −0,49 | 0,52 | −400,4 | −51,6 | > 100 % | −6.607 € |
-| ETHUSDT.P | 672 | 26,3 % | −0,47 | 0,52 | −319,2 | −96,1 | > 100 % | −5.266 € |
-
-XAUUSD **M2** (≈ 43 Tage): 319 Trades, 30,4 % Treffer, +0,32 R/Trade, Profit-Faktor 1,44, +100,8 R netto, Max. DD 9,5 %, +1.664 €.
-
-**Wichtige Erkenntnisse**
-- Nur **Gold** ist profitabel – alle anderen Märkte sind schon **brutto** negativ. Die Einstellungen sind auf Gold abgestimmt.
-- Gold: Gewinn liegt stark in der **2. Hälfte** (M5: +27,9 R / +133,8 R, M2: +3,4 R / +97,4 R) → Ergebnis hängt an einer Marktphase.
-- Strategietester Gold M5: 545 Trades, +2.201 € (+66,7 %), Profit-Faktor 1,41, Max. DD 15,3 % – passt zum Indikator. **Long Profit-Faktor 0,72 (−724 €), Short 2,03 (+2.925 €)** bei fallendem Gold (Buy & Hold −16 %).
-- Kosten: Spread/Slippage kosten auf Gold M5 ≈ 14 R (0,03 R pro Trade).
-
-**Langzeit-Test (Deep Backtest) Gold M5, 01.12.2025 – 14.08.2026 (vor dem Abwärtstrend)**
-
-| | Trades | Treffer | Profit-Faktor | Ergebnis | Max. DD |
-|---|---|---|---|---|---|
-| Gesamt | 1.318 | 25,4 % | **0,78** | **−2.797 € (−85 %)** | 86 % |
-| Long | 678 | 22,4 % | 0,57 | −2.943 € | |
-| Short | 640 | 28,6 % | 1,03 | +146 € | |
-
-→ **Kein stabiler Vorteil.** Der Gewinn der letzten ≈ 105 Tage kommt aus dem Gold-Abwärtstrend (Shorts mit dem Trend). In der Phase davor verliert das Setup deutlich. Nicht live handeln.
-
-## Ibo IFVG-CISD 1.3
-
-Datei: `archiv/ibo-ifvg-cisd-1.3.pine` · Zeitrahmen: M2 und M5 · in TradingView unter „Meine Skripte“
-
-**Neu gegenüber 1.2**
-- **Trend-Filter** (Aus / M5 / M15 / H1 / H4, Standard **H1**): Trend aufwärts = nur LONG-Signale, abwärts = nur SHORT-Signale, neutral = keine Signale mit Trend
-- **Gegen-Trend-Signale:** „grau markieren“ (Standard: graues Label mit ⚠, graues Dreieck, **kein Alarm**) oder „ausblenden“
-- Tabelle zeigt den gewählten Filter, z. B. „Trend (H1) … → nur Long“
-- Zähler im Datenfenster: Ergebnis mit Trend / gegen Trend (R)
-- 19 Einstellungen
-
-**Test XAUUSD M5 (103 Tage, beide Einstiege zusammen)**
-
-| Trend-Filter | Signale mit Trend (Alarm) | R mit Trend | R gegen Trend |
-|---|---|---|---|
-| M15 | 258 | −9,8 | +214,5 |
-| H1 | 296 | +177,0 | +27,7 |
-| H4 | 305 | +178,5 | +26,1 |
-
-→ H1 und H4 filtern gut, M15 ist auf M5 kontraproduktiv. Standard H1 (gleich stark wie H4, reagiert schneller).
-
-**Test XAUUSD M2 (40 Tage, beide Einstiege zusammen)**
-
-| Trend-Filter | Signale mit Trend (Alarm) | R mit Trend | R gegen Trend |
-|---|---|---|---|
-| Aus | 586 | −68,7 | – |
-| M5 | 242 | +19,0 | −87,7 |
-| M15 | 255 | +61,6 | −130,3 |
-| H1 | 275 | +68,0 | −136,7 |
-| H4 | 274 | −8,9 | −59,9 |
-
-→ Auf M2 ist der Trend-Filter Pflicht; H1 am besten, H4 zu träge. Mit H1 ≈ +1,7 R pro Tag wie auf M5, aber ≈ 7 statt 3 Signale pro Tag (≈ 0,25 R statt 0,6 R pro Signal).
-Auffällig auf M2 (ohne Filter): Note A −46,8 R / Note C +49,0 R, mit Sweep −101,6 R / ohne Sweep +32,9 R – die ★ helfen auf M2 nicht. Eigene M2-Einstellungen werden geprüft.
-
-## Ibo IFVG-CISD 1.2
-
-Datei: `archiv/ibo-ifvg-cisd-1.2.pine` · Zeitrahmen: M5 · in TradingView unter „Meine Skripte“
-
-**Neu gegenüber 1.1**
-- Keine gefüllten Boxen mehr: **dünner, gepunkteter lila Rahmen genau um die invertierte FVG** (von ihrer Entstehung bis zur Inversion) mit Text „iFVG“ – passt zu FVG-Indikatoren wie Nephew Sam; zuschaltbar
-- **Label an der Signal-Kerze:** blau = Plan läuft, grün = Gewinn, rot = Verlust, grau = kein Trade ausgelöst (Summe aus beiden Einstiegen in R)
-- Trend in der Tabelle in der Reihenfolge **M5, M15, H1, H4**
-- 17 Einstellungen
-
-## Ibo IFVG-CISD 1.1
-
-Datei: `archiv/ibo-ifvg-cisd-1.1.pine` · Zeitrahmen: M5 · in TradingView unter „Meine Skripte“
-
-**Neu gegenüber 1.0**
-- Killzones inkl. **NY PM** (13:30–16:00 NY); Hintergrund zuschaltbar (Standard aus, z. B. bei LuxAlgo ICT Killzones)
-- Linien nur für den **aktuellen Plan**, mit Preisschildern rechts (Limit, SL, TP); abgeschlossene Signale nur noch als farbige Box + Ergebnis-Label
-- **Tabelle oben rechts:** Status, Ablauf, Trend H4/H1/M15/M5, aktueller Plan; Größe wählbar (tiny/small/normal/large)
-- **Limit-Order-Plan:** Alarm „Plan: Limit setzen“ → „nahe Limit“ → „Limit gefüllt“ / „Limit ungültig → löschen“
-- Aggressiver Einstieg zuschaltbar (Standard an, Dreieck + Label)
-- 16 Einstellungen
-
-Alarm-Beispiel: `XAUUSD M5 LONG B ★★★ · Plan: Limit 3565.15 · SL 3557.29 · TP 3579.80 · RR 1.8 · aggressiv 3566.54 (RR 1.6)`
-
-## Ibo IFVG-CISD 1.0
-
-Datei: `archiv/ibo-ifvg-cisd-1.0.pine` · Zeitrahmen: M5 (M1 noch nicht abgestimmt) · in TradingView unter „Meine Skripte“
-
-ICT-Modell **Inversion Fair Value Gap + Change in State of Delivery**. Long (Short spiegelverkehrt):
-1. Bärische FVG (ab 0,3 × ATR) wird gemerkt.
-2. **Signal:** Innerhalb von 10 Kerzen schließt eine Kerze über der FVG und über der Eröffnung ihrer mittleren Kerze (Inversion + CISD) → **aggressiver Einstieg** auf Kerzenschluss.
-3. **Konservativer Einstieg:** Limit an der IFVG-Kante beim Rücklauf.
-4. SL unter dem Tief der Bewegung (20 Kerzen), TP am nächsten Swing-Hoch (Swing 20, mind. RR 1,5 für den konservativen Einstieg) – gleich für beide Einstiege.
-5. **Bestätigungen (★):** Sweep, Killzone (London 08–11 Wien, NY AM 08:30–11 NY, Silver Bullet 10–11 NY, blau hinterlegt), Discount/Premium, Displacement (Körper ≥ 1 × ATR), BPR. Note A = 4–5 ★, B = 2–3 ★, C = 0–1 ★.
-6. Historie: die letzten 50 Signale mit Ergebnis (A = aggressiv, K = konservativ: ✓ TP, ✗ SL, – ungültig).
-
-**Test XAUUSD (Standardwerte)**
-
-| | M5 (103 Tage) | M1 (19 Tage) |
-|---|---|---|
-| Signale | 660 (davon 506 mit Sweep) | 647 |
-| Aggressiv TP / SL | 236 / 403 → **+94,7 R** | 187 / 421 → −70,3 R |
-| Konservativ gefüllt, TP / SL | 575, 160 / 400 → **+110,0 R** | 581, 129 / 421 → −60,1 R |
-| Ergebnis mit / ohne Sweep | +159,9 R / +44,8 R | −170,6 R / +40,2 R |
-| Ergebnis Note A / B / C | +27,4 / +165,0 / +12,3 R | −19,6 / −126,4 / +15,6 R |
-
-Das Beispiel vom 27.11. (02:00 Wien, LONG) wird erkannt. Auf M1 passen die Werte noch nicht.
-
-## Für später
-
-1. Stufe 2 (ICT): **SMT-Divergenz** (NAS100/US500/US30, Gold/Silber)
-2. Stufe 2 (ICT): **HTF-Bias / Draw on Liquidity** (HTF-Indikator)
-3. Stufe 2 (ICT): **Liquiditäts-Levels** als Sweep-Ziele (Asia-Range, Vortag, Midnight Open)
-4. ~~Lot-Rechner~~ → erledigt in 1.4.2
-5. IFVG-CISD auf **M1** abstimmen (aktuell negativ)
-6. IFVG-CISD in den **LTF-Indikator** einbauen, wenn bewährt
-7. **News-Filter**
-8. ~~Strategie-Version~~ → erledigt in 1.5
-9. ~~ICT-Killzones farbig~~ → erledigt in 1.4.2 (Asia rot, London hellblau, NY AM orange, NY PM dunkelblau)
-10. ~~Drawdown-Zähler~~ → erledigt in 1.5: im IFVG-CISD: größter Rückgang zwischendurch (in R) und längste Verlustserie (Anzahl Trades) im Datenfenster
-11. ~~Spread/Kommission~~ → erledigt in 1.5: in der Auswertung berücksichtigen (z. B. Abzug in R pro Trade), damit die Ergebnisse realistischer sind
-- **M10 / M15 für 1.4.2 (Test 01.12.2026, Gold, Standard-Einstellung Trend H1, beide Einstiege, brutto, nur Signale mit Trend):** M10 (≈ 205 Tage) 296 Signale, +39 R (0,13 R/Signal; gegen den Trend sogar +69 R → H1-Filter passt dort nicht) · M15 (≈ 334 Tage) 284 Signale, −56 R · zum Vergleich M5 (≈ 107 Tage) 304 Signale, +185 R. Auto nimmt auf M10/M15 das M5-Profil (nie dafür abgestimmt). Später: eigene Profile für M10/M15 testen und alle Zeitrahmen über denselben Zeitraum vergleichen. Wichtig für die Idee „HTF-Signal, Einstieg auf kleiner Zeiteinheit“ (siehe `../ifvg-cisd-htf/`): bisher eignen sich M2 und M5 am besten.
-- HTF-Version (H1/H2/H4) jetzt als eigener Indikator in [`../ifvg-cisd-htf/`](../ifvg-cisd-htf/); dort auf der Liste: HTF-IFVG auch auf dem M5-Chart anzeigen.
-
-## Versionen
-
-| Version | Änderung |
-|---|---|
-| 1.0 | Neuer Indikator nach dem ICT-Modell IFVG + CISD: aggressiver und konservativer Einstieg, Sweep/Killzone/Discount/Displacement/BPR als ★-Bestätigungen, Historie mit Ergebnis. |
-| 1.1 | Killzones inkl. NY PM (Hintergrund zuschaltbar), Linien nur für den aktuellen Plan mit Preisschildern, Tabelle mit Ablauf/Trend/Plan, Limit-Order-Plan mit Nähe-Alarm, aggressiver Einstieg zuschaltbar. |
-| 1.2 | IFVG als dünner lila Rahmen an der ursprünglichen FVG statt gefüllter Box, Ergebnis-Label (blau/grün/rot/grau nach R), Trend-Reihenfolge M5→H4. |
-| 1.3 | Trend-Filter M5/M15/H1/H4 (Standard H1): Gegen-Trend-Signale grau ohne Alarm oder ausgeblendet; Zähler R mit/gegen Trend. |
-| 1.4 | Profil Auto/M2/M5/manuell (M2: RR 2,5, FVG 0,4 × ATR, Sweep ohne ★), ★-Fenster nach Zeit statt Kerzen; M5 unverändert. |
-| 1.4.2 | Limit 2 Std., eigener Alarm „aggressiv jetzt“, Lot-Rechner, Rahmen durchgehend 1–3, Killzones farbig. |
-| 1.4.3 | HTF-Zone (D/H4/H1: Swing-Hoch/-Tief, offene FVG) im Label, Plan-Alarm und Tabelle; Zonen-Filter „Trend + Zone“ zuschaltbar (Standard aus). |
-| 1.5 | Statistik (netto, Drawdown, Serien, Geld, Aufschlüsselung, Monate, Hälften), Kapitalkurve, Strategie-Version für den Strategietester. |
-
-## In TradingView verwenden
-
-Den Inhalt der `.pine`-Datei kopieren, im Pine-Editor einfügen und auf **Zum Chart hinzufügen** klicken.
+| [`ibo-ifvg-cisd-1.4.2.pine`](ibo-ifvg-cisd-1.4.2.pine) | **Der Indikator** (in TradingView „Ibo IFVG-CISD 1.4.2“) |
+| [`ibo-ifvg-cisd-1.5.pine`](ibo-ifvg-cisd-1.5.pine) | Statistik / Prüfwerkzeug (gleiche Signale, netto nach Kosten) |
+| [`ibo-ifvg-cisd-1.5-strategie.pine`](ibo-ifvg-cisd-1.5-strategie.pine) | Strategietester (gleiche Signale als Orders) |
+| [`trade-journal-vorlage.csv`](trade-journal-vorlage.csv) | Vorlage für deine Trade-Notizen (Excel, Semikolon) |
+| [`archiv/`](archiv/) | ältere Versionen 1.0 – 1.4 und 1.4.3 (Alternative mit HTF-Zone, nicht genutzt) |
+| [`versionen.md`](versionen.md) | alle Änderungen und Tests je Version |
+
+## So funktioniert es (Long, Short spiegelverkehrt)
+1. Eine bärische FVG wird gemerkt (ab Mindestgröße).
+2. **Signal:** Eine Kerze schließt über der FVG-Oberkante und über der Eröffnung ihrer mittleren Kerze (CISD), innerhalb von 10 Kerzen. Das ist der **aggressive Einstieg** (eigener Alarm).
+3. **Plan:** Limit an der IFVG beim Rücklauf (gilt 2 Stunden), mit Alarmen „Plan“ · „nahe“ · „gefüllt / ungültig“.
+4. **SL** unter dem Tief der Bewegung, **TP** am nächsten Swing (Mindest-RR).
+5. **★ Bestätigungen** (keine Hürden): Sweep, Killzone, Premium/Discount, Displacement, BPR → Note A / B / C.
+6. **Trend-Filter** (Standard H1): Signale gegen den Trend sind grau und lösen keinen Alarm aus.
+
+Profil „Auto“: M1–M3 → M2-Profil, sonst M5-Profil. Dazu: lila Rahmen um die IFVG (Linienart/Stärke einstellbar), Lot-Rechner in der Tabelle, farbige Killzones (zuschaltbar).
+
+## Ergebnisse (Gold, vor Kosten, nur Signale mit Trend)
+- **M5** (≈ 106 Tage): +178 R · **M2** (≈ 43 Tage): +113 R – das war eine Abwärtsphase von Gold.
+- Über längere Zeit schwächer: M5 Dez 2025 – Aug 2026 netto Profit-Faktor 0,78 (siehe `versionen.md`, Abschnitt 1.5).
+- **Longs sind auf M5 schwach**, kein Filter repariert das.
+- **Nur Gold** ist profitabel, alle anderen Märkte sind schon brutto negativ.
+- **M10 / M15** passen nicht (M10 +39 R, M15 −56 R); eigene Profile dafür sind offen.
+
+Offene Ideen: [`../fuer-spaeter.md`](../fuer-spaeter.md)
