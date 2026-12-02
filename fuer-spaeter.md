@@ -1,0 +1,39 @@
+# Für später – offene Ideen
+
+Alles, was wir uns vorgemerkt haben, an einer Stelle. Erledigtes ist durchgestrichen.
+
+## Ibo FVG-Zone (`fvg-zone/`)
+- **Vielleicht einbauen:** Einstellung „Mitte-Regel: Docht (Standard) / Schlusskurs Zone“ (Zone erst ungültig, wenn die H1-/H4-Kerze jenseits der Mitte schließt; Einstieg auch während die Zonen-Kerze läuft; SL hinter dem Extrem). Test: mehr Trades, aber fast gleiches Ergebnis – siehe „Test Mitte-Regel“ in [`fvg-zone/tests.md`](fvg-zone/tests.md).
+- **Vielleicht einbauen:** Einstellung „Gegen-Trend-Einstiege: aus (Standard) / grau anzeigen“ – graue Pfeile/Linien, ⚠ im Label, keine Alarme, eigene Statistik-Zeile. Test: deutlich schwächer (siehe „Test Gegen-Trend-Einstiege“ in [`fvg-zone/tests.md`](fvg-zone/tests.md)).
+
+## Ibo IFVG-CISD HTF (`ifvg-cisd-htf/`)
+- **Für 1.1 vorgemerkt:** H1-Profil FVG-Mindestgröße 0,15 statt 0,3 × ATR (automatisch bei Profil Auto auf H1; H2 und H4 bleiben 0,3, keine neue Einstellung). Test Gold (ganzer Zeitraum, ohne Hälften-Split):
+
+  | Chart | FVG-Mindestgröße | Signale | Ergebnis | pro Signal |
+  |---|---|---|---|---|
+  | H1 | 0,3 | 280 | +91 R | 0,33 R |
+  | H1 | 0,2 | 381 | +115 R | 0,30 R |
+  | H1 | 0,15 | 449 | +137 R | 0,30 R |
+  | H2 | 0,15 | 406 | +90 R | 0,22 R |
+  | H4 | 0,15 | 426 | +62 R | 0,15 R |
+
+  Bis dahin zum Ausprobieren: Profil „manuell“ + Mindestgröße FVG 0,15 (entspricht dem H1-Profil).
+- **Fairer Vergleich H1 / H2 / H4:** alle drei über denselben Zeitraum (z. B. 2023 bis heute) rechnen, grob mit Kosten (Spread/Kommission). Frage: Ist H1 wirklich besser oder profitiert es nur von der starken Gold-Phase 2025/26?
+- **Idee: HTF-Signal sehen, auf kleiner Zeiteinheit einsteigen.** Signal/IFVG auf H1, H2 oder H4 erkennen (große Umkehrbewegung), den Einstieg aber auf M2, M5, M10 oder M15 nehmen → SL viel enger, TP (HTF-Ziel) bleibt → viel größeres RR. Umsetzung z. B.: HTF-IFVG-Zone + HTF-Ziel auf dem kleinen Chart anzeigen und LTF-Signale (wie 1.4.2) in Richtung der HTF-Umkehr innerhalb der Zone hervorheben. Vorher testen: Wie oft wird der enge SL ausgestoppt, bevor die große Bewegung startet? (Trefferquote sinkt, RR steigt – was bleibt unterm Strich?)
+- HTF-IFVG auch auf dem M5-Chart anzeigen (wo liegt die H1-/H4-Umkehrzone?) – Teil der Idee oben.
+- M15 als eigenes Profil testen (mit Killzone-★), nur wenn der Test gut ist.
+- Silber und Indizes testen.
+
+## Ibo IFVG-CISD (`ifvg-cisd/`)
+1. Stufe 2 (ICT): **SMT-Divergenz** (NAS100/US500/US30, Gold/Silber)
+2. Stufe 2 (ICT): **HTF-Bias / Draw on Liquidity** (HTF-Indikator)
+3. Stufe 2 (ICT): **Liquiditäts-Levels** als Sweep-Ziele (Asia-Range, Vortag, Midnight Open)
+4. ~~Lot-Rechner~~ → erledigt in 1.4.2
+5. IFVG-CISD auf **M1** abstimmen (aktuell negativ)
+6. IFVG-CISD in den **LTF-Indikator** einbauen, wenn bewährt
+7. **News-Filter**
+8. ~~Strategie-Version~~ → erledigt in 1.5
+9. ~~ICT-Killzones farbig~~ → erledigt in 1.4.2 (Asia rot, London hellblau, NY AM orange, NY PM dunkelblau)
+10. ~~Drawdown-Zähler~~ → erledigt in 1.5: im IFVG-CISD: größter Rückgang zwischendurch (in R) und längste Verlustserie (Anzahl Trades) im Datenfenster
+11. ~~Spread/Kommission~~ → erledigt in 1.5: in der Auswertung berücksichtigen (z. B. Abzug in R pro Trade), damit die Ergebnisse realistischer sind
+- **M10 / M15 für 1.4.2 (Test 01.12.2026, Gold, Standard-Einstellung Trend H1, beide Einstiege, brutto, nur Signale mit Trend):** M10 (≈ 205 Tage) 296 Signale, +39 R (0,13 R/Signal; gegen den Trend sogar +69 R → H1-Filter passt dort nicht) · M15 (≈ 334 Tage) 284 Signale, −56 R · zum Vergleich M5 (≈ 107 Tage) 304 Signale, +185 R. Auto nimmt auf M10/M15 das M5-Profil (nie dafür abgestimmt). Später: eigene Profile für M10/M15 testen und alle Zeitrahmen über denselben Zeitraum vergleichen. Wichtig für die Idee „HTF-Signal, Einstieg auf kleiner Zeiteinheit“ (siehe `ifvg-cisd-htf/`): bisher eignen sich M2 und M5 am besten.

@@ -1,21 +1,29 @@
 # Trading – Indikatoren
 
-Eigene TradingView-Indikatoren (Pine Script v6) für Pepperstone-Märkte:
-GER40, US500, NAS100, US30, XAUUSD, XAGUSD, SPOTCRUDE.
+Eigene TradingView-Indikatoren (Pine Script v6) für Pepperstone-Märkte. Schwerpunkt Gold (XAUUSD).
 
-## Indikatoren
+## Schnellstart: welche Datei kopiere ich?
 
-| Indikator | Ordner | Aktuelle Version | Zeitrahmen | Status |
+| Indikator | Datei (zum Kopieren) | Chart | Märkte | Status |
 |---|---|---|---|---|
-| Ibo IFVG-CISD | [`ifvg-cisd/`](ifvg-cisd/) | 1.4.2 | M2, M5 | **in Nutzung**; 1.5 = Statistik/Strategietester |
-| Ibo IFVG-CISD HTF | [`ifvg-cisd-htf/`](ifvg-cisd-htf/) | 1.0 | H1, H2, H4 | **in Test** (Gold) |
-| Ibo FVG-Zone | [`fvg-zone/`](fvg-zone/) | 1.0 | Zone H1/H4 (Auto), Einstieg M5–H1 | **in Test** (Gold) |
-| Ibo LTF Entry System | [`ltf-entry-system/`](ltf-entry-system/) | 1.0 | M1, M2, M5 | **in Nutzung** |
+| **Ibo IFVG-CISD** – Umkehr | [`ifvg-cisd/ibo-ifvg-cisd-1.4.2.pine`](ifvg-cisd/ibo-ifvg-cisd-1.4.2.pine) | M2, M5 | Gold | **in Nutzung** |
+| **Ibo IFVG-CISD HTF** – Umkehr, höhere Zeitrahmen | [`ifvg-cisd-htf/ibo-ifvg-cisd-htf-1.0.pine`](ifvg-cisd-htf/ibo-ifvg-cisd-htf-1.0.pine) | H1, H2, H4 | Gold | in Test |
+| **Ibo FVG-Zone** – Fortsetzung im Trend | [`fvg-zone/ibo-fvg-zone-1.0.pine`](fvg-zone/ibo-fvg-zone-1.0.pine) | M1 – H1 | Gold | in Test |
+| **Ibo LTF Entry System** | [`ltf-entry-system/ibo-ltf-entry-system-1.0.pine`](ltf-entry-system/ibo-ltf-entry-system-1.0.pine) | M1, M2, M5 | – | **in Nutzung** |
 
-Jeder Ordner hat eine eigene README mit Beschreibung, Tests und Änderungen. Im Ordner liegt nur die aktuelle Version (bei IFVG-CISD zusätzlich das Statistik-Werkzeug und der Strategietester). Alle älteren Versionen liegen im Unterordner `archiv/`.
+*in Nutzung* = läuft bei dir auf dem Chart · *in Test* = gebaut und auf Gold geprüft, wird beobachtet.
 
-**Status:** *in Nutzung* = läuft bei dir auf dem Chart · *in Test* = gebaut und auf Gold geprüft, wird beobachtet. Die Liste „Für später“ steht in [`ifvg-cisd/README.md`](ifvg-cisd/README.md#für-später).
+## Aufbau des Repositories
+
+- **Ein Ordner je Indikator** mit kurzer `README.md` (Was ist es, welche Datei, Ergebnisse).
+- Im Ordner liegt nur die **aktuelle** Version, alle älteren Versionen im Unterordner `archiv/`.
+- Die Details stehen in `versionen.md` (Änderungen je Version) und `tests.md` (Testzahlen).
+- Alle offenen Ideen: [`fuer-spaeter.md`](fuer-spaeter.md).
 
 ## In TradingView verwenden
 
-Den Inhalt der `.pine`-Datei kopieren, im Pine-Editor einfügen und auf **Zum Chart hinzufügen** klicken.
+1. Auf die `.pine`-Datei klicken und oben rechts das **Kopier-Symbol** („Copy raw file“) drücken.
+2. In TradingView den **Pine-Editor** öffnen, den Code einfügen und auf **Zum Chart hinzufügen** klicken.
+3. Alarme: Bedingung **„Any alert() function call“** wählen, dann kommen alle eingeschalteten Alarme mit Preisen.
+
+**Hinweis:** Alle Ergebnisse sind vor Kosten und nur auf Gold belastbar. Erst beobachten oder klein traden.
