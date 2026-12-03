@@ -18,7 +18,19 @@ Eigene TradingView-Indikatoren (Pine Script v6) für Pepperstone-Märkte. Schwer
 - **Ein Ordner je Indikator** mit kurzer `README.md` (Was ist es, welche Datei, Ergebnisse).
 - Im Ordner liegt nur die **aktuelle** Version, alle älteren Versionen im Unterordner `archiv/`.
 - Die Details stehen in `versionen.md` (Änderungen je Version) und `tests.md` (Testzahlen).
-- Alle offenen Ideen: [`fuer-spaeter.md`](fuer-spaeter.md).
+- Alle offenen Ideen: [`fuer-spaeter.md`](fuer-spaeter.md) (Übersicht) und als Tickets unter [Issues](https://github.com/ibobedel-dot/Trading-Indikatoren/issues).
+
+## Offene Aufgaben (Issues)
+
+| Nr. | Aufgabe | Art |
+|---|---|---|
+| [#8](https://github.com/ibobedel-dot/Trading-Indikatoren/issues/8) | IFVG-CISD 1.6 bauen (wartet auf „bauen“) | bauen |
+| [#9](https://github.com/ibobedel-dot/Trading-Indikatoren/issues/9) | DXY (Dollar-Index) in IFVG-CISD einbauen | Idee |
+| [#10](https://github.com/ibobedel-dot/Trading-Indikatoren/issues/10) | M5-Long-Signale im Aufwärtstrend prüfen | später prüfen |
+| [#11](https://github.com/ibobedel-dot/Trading-Indikatoren/issues/11) | Fairer Vergleich aller Indikatoren (mit Kosten) | Test |
+| [#12](https://github.com/ibobedel-dot/Trading-Indikatoren/issues/12) | FVG-Zone: Mitte-Regel per Schlusskurs, Gegen-Trend grau | Test |
+| [#13](https://github.com/ibobedel-dot/Trading-Indikatoren/issues/13) | FVG-Zone: H1/H4 als Trendoption auf M5 | Test |
+| [#14](https://github.com/ibobedel-dot/Trading-Indikatoren/issues/14) | IFVG-CISD HTF 1.1: H1-Profil mit FVG 0,15 × ATR | Test |
 
 ## In TradingView verwenden
 
