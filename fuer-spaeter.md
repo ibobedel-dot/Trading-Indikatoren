@@ -42,20 +42,6 @@ Die Netto-Auswertung (Spread, Kommission, Drawdown) bleibt im Statistik-Werkzeug
 
 **Zu prüfen, sobald es einen Aufwärtstrend gibt:** Funktionieren die M5-Long-Signale dann so gut wie jetzt die Short-Signale? (Aktuell: Long −38 R, Short +232 R in einer Gold-Abwärtsphase.)
 
-### Idee: DXY (Dollar-Index) in IFVG-CISD 1.4.2 einbauen (Entscheidung offen – Ibo wird später gefragt)
-
-Symbol: `PEPPERSTONE:USDX` (M5 ab 05.11.2026, H1 ab 01.2026). Gold und Dollar laufen meist gegeneinander (Long nur bei DXY-Trend abwärts, Short nur bei DXY aufwärts).
-
-| | Variante | Aufwand |
-|---|---|---|
-| A | DXY-Trend als **zusätzlicher Filter** | klein |
-| B | DXY als **★-Bestätigung** (gegenläufiger DXY-Trend = ein ★ mehr, nichts wird gesperrt) | klein |
-| C | DXY-Trend nur **anzeigen** (Pfeil in der Trend-Zeile der Tabelle, optional zweiter Streifen) | sehr klein |
-| D | **SMT-Divergenz** Gold gegen DXY | groß |
-| E | IFVG-Signal auf dem DXY in Gegenrichtung | groß |
-
-Vorschlag: C mit in die 1.6, A und B vorher per Vergleichstest prüfen (Gold M5/M2, DXY-Trend auf H1/M15/H4, getrennt Long/Short). Vorsicht: Die ca. 100 Tage M5-Daten sind genau die Phase „Dollar steigt, Gold fällt“ – ein DXY-Filter sieht dort fast automatisch gut aus. Offene Fragen an Ibo: Filter, Bestätigung oder nur Anzeige? Vergleichstest jetzt machen?
-
 ### Weitere Ideen
 1. Stufe 2 (ICT): **SMT-Divergenz** (NAS100/US500/US30, Gold/Silber)
 2. Stufe 2 (ICT): **HTF-Bias / Draw on Liquidity** (HTF-Indikator)
