@@ -376,7 +376,23 @@ Limit statt an der IFVG-Kante in der OTE-Zone:
 - **Breaker-Block** als Bestätigung: zu aufwendig und zu viel Auslegung, nicht getestet.
 - Früher schon getestet und entfernt: Break-even bei +1 R, „nur ein offener Plan je Richtung“, Filter „nur Killzones“ und „Sweep verlangen“ (siehe 1.4.2).
 
+## C: Premium/Discount auf höherem Zeitrahmen
+
+Der heutige Discount-★ prüft, ob der Limit-Einstieg auf der günstigen Seite der 50-%-Linie der letzten ca. 250 Minuten liegt (Long unter, Short über der Mitte). Test: andere Spannen für die Mitte. „richtig“ = günstige Seite, „falsch“ = ungünstige Seite. Summe beider Gruppen = Grundlinie.
+
+| Chart | Spanne für die Mitte | richtig: Signale · R · R je Signal | falsch: Signale · R · R je Signal |
+|---|---|---|---|
+| M5 | 250 Min. (aktuell) | 154 · +124,4 R · 0,81 | 144 · +70,2 R · 0,49 |
+| M5 | 24 Stunden | 75 · +58,9 R · 0,79 | 223 · +135,6 R · 0,61 |
+| M5 | 5 Tage | 101 · +84,8 R · 0,84 | 197 · +109,8 R · 0,56 |
+| M5 | Vortag (Hoch/Tief) | 66 · +81,1 R · 1,23 | 232 · +113,5 R · 0,49 |
+| M2 | 250 Min. (aktuell) | 108 · +75,8 R · 0,70 | 90 · +56,7 R · 0,63 |
+| M2 | 24 Stunden | 38 · −22,5 R · −0,59 | 160 · +155,0 R · 0,97 |
+| M2 | 5 Tage | 68 · +27,0 R · 0,40 | 130 · +105,6 R · 0,81 |
+| M2 | Vortag (Hoch/Tief) | 34 · +26,6 R · 0,78 | 164 · +106,0 R · 0,65 |
+
+→ Auf M5 ist die günstige Seite bei jeder Spanne besser (der heutige ★ hat also einen Wert), die längeren Spannen sind aber nicht klar besser als die 250 Minuten, und es bleiben weniger Signale. Auf M2 ist das Bild gemischt, bei 24 Stunden und 5 Tagen sogar umgekehrt. **Keine Änderung:** der ★ bleibt bei der Spanne von ca. 250 Minuten. Als harter Filter wäre es schlecht, weil auch die ungünstige Seite im Plus liegt (z. B. M5: +70 bis +136 R).
+
 ## Noch offen
 
-- **C:** Premium/Discount auf höherem Zeitrahmen (H4 oder Tag) statt der Spanne der letzten ca. 250 Minuten.
 - **G:** Trade-Management (Teilgewinn, SL nachziehen) im Statistik-Werkzeug 1.5.
