@@ -393,6 +393,21 @@ Der heutige Discount-★ prüft, ob der Limit-Einstieg auf der günstigen Seite 
 
 → Auf M5 ist die günstige Seite bei jeder Spanne besser (der heutige ★ hat also einen Wert), die längeren Spannen sind aber nicht klar besser als die 250 Minuten, und es bleiben weniger Signale. Auf M2 ist das Bild gemischt, bei 24 Stunden und 5 Tagen sogar umgekehrt. **Keine Änderung:** der ★ bleibt bei der Spanne von ca. 250 Minuten. Als harter Filter wäre es schlecht, weil auch die ungünstige Seite im Plus liegt (z. B. M5: +70 bis +136 R).
 
+## G: Trade-Management (Teilgewinn, SL nachziehen)
+
+Gold, 1.4.2-Logik, nur Signale mit H1-Trend, aggressiver und Limit-Einstieg als getrennte Trades, vor Kosten (Teilverkäufe würden zusätzlich Spread kosten). „Größter Rückgang“ = größter Rückgang der laufenden R-Summe in der Reihenfolge der Trade-Enden. Schwelle = Gewinn in R, ab der die Regel greift. Teilgewinn = 50 % der Position, der Rest läuft zum Ziel (SL unverändert, außer bei „+ BE“).
+
+| Regel | M5 Summe | M5 größter Rückgang | M2 Summe | M2 größter Rückgang |
+|---|---|---|---|---|
+| **fester SL/TP (aktuell)** | **+194,6 R** | 35,0 R | **+132,6 R** | 17,6 R |
+| Teilgewinn bei +1 R | +138,0 R | 26,1 R | +68,9 R | 16,3 R |
+| Teilgewinn bei +1 R, Rest mit Break-even | +88,2 R | 22,9 R | +30,8 R | 22,8 R |
+| SL nachziehen (5-Kerzen-Tief/-Hoch) ab +1 R | +82,8 R | 28,7 R | +45,0 R | 20,9 R |
+| Teilgewinn bei +2 R | +169,6 R | 30,1 R | +88,1 R | 18,7 R |
+| SL nachziehen (10 Kerzen) ab +2 R | +144,8 R | 27,4 R | +97,8 R | 22,0 R |
+
+→ Jede Regel kostet mehr Ergebnis, als sie an Rückgang spart: M5 −25 bis −112 R für 5 bis 12 R weniger Rückgang, auf M2 kein Vorteil beim Rückgang. Der feste SL/TP bleibt. Passt zum früheren Test „Break-even bei +1 R“ (entfernt in 1.4.2).
+
 ## Noch offen
 
-- **G:** Trade-Management (Teilgewinn, SL nachziehen) im Statistik-Werkzeug 1.5.
+- Nichts mehr aus der ICT-Recherche. Offene Punkte stehen in den Issues (#8 bis #14).
