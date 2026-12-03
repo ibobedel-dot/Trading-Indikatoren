@@ -297,3 +297,86 @@ Auf M5 trägt der Short-Teil das gesamte Ergebnis. Das war eine Abwärtsphase vo
 | M2 | H4 | 188 | −23 R | −30 | +7 |
 
 → H1 ist auf beiden Charts am besten, H2 liegt dazwischen, H4 auf M2 negativ. Die Shorts sind mit jedem Filter ähnlich gut, der Unterschied entsteht bei den Longs. H2 kommt als Auswahl-Option dazu, **Standard bleibt H1**. Kleine Stichprobe, nur eine Marktphase.
+
+# ICT-Ideen getestet (Stand 03.12.2026)
+
+Gold (PEPPERSTONE:XAUUSD), Standard-Einstellungen von 1.4.2 (Trend-Filter H1), nur Signale mit Trend, aggressiver und Limit-Einstieg zusammen, **vor Kosten**. Ergebnis: **keine der Ideen kommt in die 1.6.** Alle Zahlen sind ein Hinweis, kein Beweis (ca. 100 Tage M5, 45 Tage M2, eine Marktphase, teils sehr kleine Stichproben).
+
+Grundlinie dieser Tests: M5 663 Signale, Long 108 · −28,5 R, Short 190 · +223,1 R (zusammen **+194,6 R**) · M2 Long 75 · +45,5 R, Short 123 · +87,1 R (zusammen **+132,6 R**).
+
+## B: Ziel an Liquiditäts-Levels statt am nächsten Swing
+
+Levels: Asia-Hoch/-Tief (20:00–02:00 New York) und Vortag-Hoch/-Tief.
+
+| Chart | TP-Regel | Long | Short | Summe |
+|---|---|---|---|---|
+| M5 | Swing (aktuell) | 108 · −28,5 R | 190 · +223,1 R | **+194,6 R** |
+| M5 | nur Level | 66 · −15,9 R | 141 · +160,1 R | +144,1 R |
+| M5 | Level, sonst Swing | 108 · −31,4 R | 190 · +164,8 R | +133,4 R |
+| M2 | Swing (aktuell) | 75 · +45,5 R | 123 · +87,1 R | **+132,6 R** |
+| M2 | nur Level | 51 · −26,0 R | 82 · −1,1 R | −27,1 R |
+| M2 | Level, sonst Swing | 77 · +7,0 R | 123 · +49,8 R | +56,8 R |
+
+→ Der Swing als Ziel ist auf beiden Charts klar besser. Die Levels liegen meist zu weit weg.
+
+## A: Sweep eines großen Levels als Bestätigung (★)
+
+Gemeint: Der Kurs nimmt kurz vor dem Signal ein Asia- oder Vortag-Level zum ersten Mal (Fenster in Minuten).
+
+| Chart | Fenster | Signale mit Level-Sweep | Ergebnis | Signale ohne |
+|---|---|---|---|---|
+| M5 | 100 | 7 | −8,2 R | 291 |
+| M5 | 300 | 9 | −3,9 R | 289 |
+| M5 | 720 | 17 | −2,7 R | 281 |
+| M2 | 100 | 1 | −2 R | 197 |
+
+→ Solche Sweeps sind selten (selbst mit 12 Stunden nur etwa 6 % der Signale) und bringen keinen erkennbaren Vorteil. Passt zum kleinen Sweep („Sweep verlangen“), der auch kaum etwas bringt.
+
+## D: OTE-Zone (62–79 % Rücklauf)
+
+Tiefe des Limits an der IFVG-Kante in der Bewegung (Tief bis Hoch):
+
+| Tiefe | M5 | M2 |
+|---|---|---|
+| unter 50 % | 261 Signale · +180,1 R | 178 · +120,4 R |
+| 50 bis 62 % | 30 · +18,0 R | 15 · +10,0 R |
+| **62 bis 79 % (OTE)** | **7 · −3,5 R** | **4 · +4,2 R** |
+| über 79 % | 0 | 1 · −2 R |
+
+Limit statt an der IFVG-Kante in der OTE-Zone:
+
+| Chart | Limit-Lage | Long | Short | Summe |
+|---|---|---|---|---|
+| M5 | IFVG-Kante (aktuell) | 108 · −28,5 R | 190 · +223,1 R | **+194,6 R** |
+| M5 | 62 % | 108 · −14,2 R | 204 · +193,2 R | +179,0 R |
+| M5 | 70,5 % | 106 · −9,2 R | 202 · +142,3 R | +133,1 R |
+| M2 | IFVG-Kante (aktuell) | 75 · +45,5 R | 123 · +87,1 R | **+132,6 R** |
+| M2 | 62 % | 80 · +34,0 R | 137 · +49,5 R | +83,5 R |
+| M2 | 70,5 % | 80 · +28,2 R | 142 · +62,6 R | +90,8 R |
+
+→ Als ★ erscheint die OTE-Zone fast nie, als Einstieg ist sie schlechter (der Zielwert ändert sich mit dem Einstieg, das betrifft auch den aggressiven Teil). Die M5-Longs werden mit tieferem Limit weniger schlecht, die Shorts dafür deutlich schlechter.
+
+## DXY (Dollar-Index, PEPPERSTONE:USDX) als Filter oder Bestätigung
+
+„Passt“ = Long bei fallendem, Short bei steigendem Dollar (Strukturbruch-Trend des DXY).
+
+| Chart | DXY-Trend auf | Richtung | passt: Signale · R | passt nicht: Signale · R |
+|---|---|---|---|---|
+| M5 | H1 | Long | 60 · −14 R | 48 · −14 R |
+| M5 | H1 | Short | 125 · +117 R | 65 · +106 R |
+| M5 | H4 | Long | 44 · −25 R | 64 · −3 R |
+| M5 | H4 | Short | 160 · +211 R | 30 · +12 R |
+| M2 | H1 | Long | 33 · +30 R | 42 · +15 R |
+| M2 | H1 | Short | 87 · +39 R | 36 · +48 R |
+
+→ Kein einheitliches Bild (je nach Zeitrahmen und Chart gegensätzlich), die Daten stammen aus einer reinen „Dollar steigt, Gold fällt“-Phase. Idee verworfen.
+
+## Weitere verworfene Ideen
+
+- **Breaker-Block** als Bestätigung: zu aufwendig und zu viel Auslegung, nicht getestet.
+- Früher schon getestet und entfernt: Break-even bei +1 R, „nur ein offener Plan je Richtung“, Filter „nur Killzones“ und „Sweep verlangen“ (siehe 1.4.2).
+
+## Noch offen
+
+- **C:** Premium/Discount auf höherem Zeitrahmen (H4 oder Tag) statt der Spanne der letzten ca. 250 Minuten.
+- **G:** Trade-Management (Teilgewinn, SL nachziehen) im Statistik-Werkzeug 1.5.

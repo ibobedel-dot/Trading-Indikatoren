@@ -45,7 +45,7 @@ Die Netto-Auswertung (Spread, Kommission, Drawdown) bleibt im Statistik-Werkzeug
 ### Weitere Ideen
 1. Stufe 2 (ICT): **SMT-Divergenz** (NAS100/US500/US30, Gold/Silber)
 2. Stufe 2 (ICT): **HTF-Bias / Draw on Liquidity** (HTF-Indikator)
-3. Stufe 2 (ICT): **Liquiditäts-Levels** als Sweep-Ziele (Asia-Range, Vortag, Midnight Open)
+3. ~~Stufe 2 (ICT): **Liquiditäts-Levels** als Sweep-Ziele (Asia-Range, Vortag, Midnight Open)~~ → getestet 03.12.2026, verworfen (Level-Sweep zu selten, Ziel an Levels schlechter), siehe [`ifvg-cisd/versionen.md`](ifvg-cisd/versionen.md), Abschnitt „ICT-Ideen getestet“
 4. ~~Lot-Rechner~~ → erledigt in 1.4.2
 5. IFVG-CISD auf **M1** abstimmen (aktuell negativ)
 6. IFVG-CISD in den **LTF-Indikator** einbauen, wenn bewährt
