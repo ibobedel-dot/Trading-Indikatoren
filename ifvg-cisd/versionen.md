@@ -258,3 +258,42 @@ ICT-Modell **Inversion Fair Value Gap + Change in State of Delivery**. Long (Sho
 | Ergebnis Note A / B / C | +27,4 / +165,0 / +12,3 R | −19,6 / −126,4 / +15,6 R |
 
 Das Beispiel vom 27.11. (02:00 Wien, LONG) wird erkannt. Auf M1 passen die Werte noch nicht.
+
+# Tests zur Planung von 1.6 (Stand 02.12.2026)
+
+Gold (PEPPERSTONE:XAUUSD), Standard-Einstellungen von 1.4.2 (Trend-Filter H1), **vor Kosten**. Die Zeiträume sind das, was TradingView an Historie liefert (M5 ≈ 101 Tage, M2 ≈ 45 Tage) – in beiden war Gold im **Abwärtstrend**. Das Zeitfenster verschiebt sich täglich, deshalb weichen die Werte leicht von früheren Tests ab.
+
+## Statistik, wie sie in die Tabelle kommt (nur Signale mit Trend)
+
+| | M5 (≈ 101 Tage) | M2 (≈ 45 Tage) |
+|---|---|---|
+| Signale mit Trend (Alarm) | 293 | 191 |
+| Aggressiv (Kerzenschluss) | 126 TP / 160 SL → 44 % → **+105 R** | 63 TP / 125 SL → 34 % → **+62 R** |
+| Limit gefüllt | 238 von 293 (81 %) | 167 von 191 (87 %) |
+| Limit-Ergebnis | 82 TP / 150 SL → 35 % → **+89 R** | 42 TP / 123 SL → 26 % → **+49 R** |
+| **Gesamt** | **+194 R** (0,66 R je Signal) | **+111 R** (0,58 R je Signal) |
+| Note A / B / C | +43 / +112 / +39 R | −6 / +68 / +49 R |
+
+Zum Vergleich alle Signale inklusive Gegen-Trend: M5 653 Signale, aggressiv +120 R, Limit +130 R, davon gegen den Trend +55 R · M2 436 Signale, aggressiv +12 R, Limit −16 R, davon gegen den Trend **−114 R**. Der Trend-Filter ist also vor allem auf M2 wichtig.
+
+## Long und Short getrennt (Filter H1, Signale mit Trend)
+
+| | Long | Short | zusammen |
+|---|---|---|---|
+| M5 | 105 Signale · **−38 R** | 189 Signale · **+232 R** | +194 R |
+| M2 | 71 Signale · +33 R | 120 Signale · +77 R | +111 R |
+
+Auf M5 trägt der Short-Teil das gesamte Ergebnis. Das war eine Abwärtsphase von Gold; ob die Longs in einem Aufwärtstrend besser laufen, ist **offen** (Erwartung: ja, noch nicht geprüft). Frühere Tests (Strategietester, Dez 2025 – Aug 2026) zeigten Longs auf M5 mit jedem Filter schwach (Profit-Faktor 0,57–0,64).
+
+## H2 als Trend-Filter
+
+| Chart | Filter | Signale mit Trend | Ergebnis | Long | Short |
+|---|---|---|---|---|---|
+| M5 | **H1** | 294 | **+194 R** | −38 | +232 |
+| M5 | H2 | 301 | +157 R | −73 | +230 |
+| M5 | H4 | 306 | +167 R | −54 | +222 |
+| M2 | **H1** | 191 | **+111 R** | +33 | +77 |
+| M2 | H2 | 182 | +25 R | −4 | +29 |
+| M2 | H4 | 188 | −23 R | −30 | +7 |
+
+→ H1 ist auf beiden Charts am besten, H2 liegt dazwischen, H4 auf M2 negativ. Die Shorts sind mit jedem Filter ähnlich gut, der Unterschied entsteht bei den Longs. H2 kommt als Auswahl-Option dazu, **Standard bleibt H1**. Kleine Stichprobe, nur eine Marktphase.

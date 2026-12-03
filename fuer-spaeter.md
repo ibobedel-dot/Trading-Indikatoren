@@ -25,6 +25,23 @@ Alles, was wir uns vorgemerkt haben, an einer Stelle. Erledigtes ist durchgestri
 - Silber und Indizes testen.
 
 ## Ibo IFVG-CISD (`ifvg-cisd/`)
+
+### Geplant: Version 1.6 (Basis 1.4.2, noch nicht gebaut – gebaut wird auf „bauen“)
+
+| Nr. | Idee | Entscheidung |
+|---|---|---|
+| 1 | **Trendstreifen am unteren Rand** (grün = aufwärts, rot = abwärts, neutral = leer), zeigt den Trend des eingestellten Trend-Filters, ein- und ausschaltbar | angenommen |
+| 2 | **H2 im Trend-Filter** (Auswahl: Aus, M5, M15, H1, **H2**, H4; Standard bleibt H1) und H2-Pfeil in der Trend-Zeile der Tabelle (eine Zeile: `M5 ▲ M15 ▼ H1 ▲ H2 ▲ H4 ▲ → nur Long`) | angenommen |
+| 3 | **Statistik in der Tabelle oben** wie bei FVG-Zone: nur Signale mit Trend (Alarm-Signale), vor Kosten, getrennt für aggressiv und Limit (Anzahl · Trefferquote · R) | angenommen |
+| 4 | **Tabelle ein- und ausschaltbar** (ganze Tabelle) | angenommen |
+| 5 | **Long / Short getrennt** in der Statistik-Zeile | angenommen |
+| – | Longs auf M5 optional grau und ohne Alarm | **nicht gemacht** – die Longs waren im Test nur im Abwärtstrend schwach; im Aufwärtstrend sollten sie funktionieren. Erst prüfen, wenn Gold wieder steigt. |
+
+Die Netto-Auswertung (Spread, Kommission, Drawdown) bleibt im Statistik-Werkzeug 1.5. Testzahlen dazu: [`ifvg-cisd/versionen.md`](ifvg-cisd/versionen.md), Abschnitt „Tests zur Planung von 1.6“.
+
+**Zu prüfen, sobald es einen Aufwärtstrend gibt:** Funktionieren die M5-Long-Signale dann so gut wie jetzt die Short-Signale? (Aktuell: Long −38 R, Short +232 R in einer Gold-Abwärtsphase.)
+
+### Weitere Ideen
 1. Stufe 2 (ICT): **SMT-Divergenz** (NAS100/US500/US30, Gold/Silber)
 2. Stufe 2 (ICT): **HTF-Bias / Draw on Liquidity** (HTF-Indikator)
 3. Stufe 2 (ICT): **Liquiditäts-Levels** als Sweep-Ziele (Asia-Range, Vortag, Midnight Open)

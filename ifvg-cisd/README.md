@@ -29,4 +29,4 @@ Profil „Auto“: M1–M3 → M2-Profil, sonst M5-Profil. Dazu: lila Rahmen um 
 - **Nur Gold** ist profitabel, alle anderen Märkte sind schon brutto negativ.
 - **M10 / M15** passen nicht (M10 +39 R, M15 −56 R); eigene Profile dafür sind offen.
 
-Offene Ideen: [`../fuer-spaeter.md`](../fuer-spaeter.md)
+Geplant: **Version 1.6** (Trendstreifen, H2 im Trend-Filter, Statistik und Long/Short in der Tabelle) – siehe [`../fuer-spaeter.md`](../fuer-spaeter.md).
