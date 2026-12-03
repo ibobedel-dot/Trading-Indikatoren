@@ -35,6 +35,7 @@ Alles, was wir uns vorgemerkt haben, an einer Stelle. Erledigtes ist durchgestri
 | 3 | **Statistik in der Tabelle oben** wie bei FVG-Zone: nur Signale mit Trend (Alarm-Signale), vor Kosten, getrennt für aggressiv und Limit (Anzahl · Trefferquote · R) | angenommen |
 | 4 | **Tabelle ein- und ausschaltbar** (ganze Tabelle) | angenommen |
 | 5 | **Long / Short getrennt** in der Statistik-Zeile | angenommen |
+| 6 | **Sweep sichtbar machen** (bisher gibt der Sweep nur einen ★, es gibt keine Markierung im Chart): **A** im Label steht, welche Bestätigungen den Stern gegeben haben (z. B. „B ★★ · Sweep · Disp“) und **B** der abgeholte Level als dünne gepunktete Linie mit „SSL“ (Long) bzw. „BSL“ (Short) an der Sweep-Kerze, nur bei Signalen mit Sweep. Ein- und ausschaltbar („Sweep markieren“, Standard an). Der alte Schalter „Sweep verlangen“ wird zu „Nur Signale mit Sweep“ umbenannt. Hinweis: Auf M2 gibt der Sweep keinen ★ (Test: dort schwächer), die Markierung soll trotzdem erscheinen. | angenommen (A + B) |
 | – | Longs auf M5 optional grau und ohne Alarm | **nicht gemacht** – die Longs waren im Test nur im Abwärtstrend schwach; im Aufwärtstrend sollten sie funktionieren. Erst prüfen, wenn Gold wieder steigt. |
 
 Die Netto-Auswertung (Spread, Kommission, Drawdown) bleibt im Statistik-Werkzeug 1.5. Testzahlen dazu: [`ifvg-cisd/versionen.md`](ifvg-cisd/versionen.md), Abschnitt „Tests zur Planung von 1.6“.
