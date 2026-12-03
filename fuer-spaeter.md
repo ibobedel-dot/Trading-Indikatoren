@@ -21,7 +21,7 @@ Alles, was wir uns vorgemerkt haben, an einer Stelle. Erledigtes ist durchgestri
 - **Fairer Vergleich H1 / H2 / H4:** alle drei über denselben Zeitraum (z. B. 2023 bis heute) rechnen, grob mit Kosten (Spread/Kommission). Frage: Ist H1 wirklich besser oder profitiert es nur von der starken Gold-Phase 2025/26?
 - **Idee: HTF-Signal sehen, auf kleiner Zeiteinheit einsteigen.** Signal/IFVG auf H1, H2 oder H4 erkennen (große Umkehrbewegung), den Einstieg aber auf M2, M5, M10 oder M15 nehmen → SL viel enger, TP (HTF-Ziel) bleibt → viel größeres RR. Umsetzung z. B.: HTF-IFVG-Zone + HTF-Ziel auf dem kleinen Chart anzeigen und LTF-Signale (wie 1.4.2) in Richtung der HTF-Umkehr innerhalb der Zone hervorheben. Vorher testen: Wie oft wird der enge SL ausgestoppt, bevor die große Bewegung startet? (Trefferquote sinkt, RR steigt – was bleibt unterm Strich?)
 - HTF-IFVG auch auf dem M5-Chart anzeigen (wo liegt die H1-/H4-Umkehrzone?) – Teil der Idee oben.
-- M15 als eigenes Profil testen (mit Killzone-★), nur wenn der Test gut ist.
+- M15 als eigenes Profil testen (mit Killzone-★), nur wenn der Test gut ist. **Teilergebnis 03.12.2026:** HTF 1.0 auf M15 mit FVG 0,2 × ATR statt 0,3 → 421 Signale mit Trend, +137 R (+0,33 R/Signal) statt +23,7 R; Details in `ifvg-cisd-htf/tests.md`. Als Profil „M15“ in HTF 1.1 aufnehmen (zusammen mit Issue #14).
 - Silber und Indizes testen.
 
 ## Ibo IFVG-CISD (`ifvg-cisd/`)
