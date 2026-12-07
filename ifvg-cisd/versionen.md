@@ -298,6 +298,36 @@ Auf M5 trägt der Short-Teil das gesamte Ergebnis. Das war eine Abwärtsphase vo
 
 → H1 ist auf beiden Charts am besten, H2 liegt dazwischen, H4 auf M2 negativ. Die Shorts sind mit jedem Filter ähnlich gut, der Unterschied entsteht bei den Longs. H2 kommt als Auswahl-Option dazu, **Standard bleibt H1**. Kleine Stichprobe, nur eine Marktphase.
 
+## CISD: unsere Definition gegen Lehrbuch (Stand 07.12.2026)
+
+Frage zu Punkt 7 (CISD-Linie): Wo genau liegt der CISD? Verglichen wurden drei Varianten, alles andere wie 1.4.2 (Standard-Einstellungen, Trend-Filter H1, nur Signale mit Trend, beide Einstiege, **vor Kosten**):
+
+- **Unsere (1.4.2):** Schluss über der Eröffnung der **mittleren FVG-Kerze** (Short spiegelverkehrt).
+- **Lehrbuch (ICT):** Schluss über der Eröffnung der **ersten Kerze der letzten bärischen Serie** vor der Signal-Kerze (Short: bullische Serie).
+- **Ohne CISD:** nur die Inversion (Schluss über der FVG-Kante).
+
+**M5 (ab 24.08.2026, ≈ 105 Tage)**
+
+| | Signale | Aggressiv | Limit | **Gesamt** | pro Signal | Long / Short |
+|---|---|---|---|---|---|---|
+| Unsere | 300 | 43 % · +99 R | 34 % · +87 R | **+187 R** | 0,62 | −35 / +221 |
+| Lehrbuch | 304 | 43 % · +108 R | 35 % · +99 R | **+207 R** | 0,68 | −20 / +227 |
+| Ohne CISD | 363 | 39 % · +121 R | 34 % · +119 R | **+240 R** | 0,66 | −10 / +250 |
+
+**M2 (ab 26.10.2026, ≈ 42 Tage)**
+
+| | Signale | Aggressiv | Limit | **Gesamt** | pro Signal | Long / Short |
+|---|---|---|---|---|---|---|
+| Unsere | 187 | 32 % · +54 R | 25 % · +54 R | **+108 R** | 0,58 | +34 / +74 |
+| Lehrbuch | 199 | 32 % · +50 R | 25 % · +51 R | **+100 R** | 0,50 | +23 / +78 |
+| Ohne CISD | 227 | 29 % · +55 R | 25 % · +57 R | **+112 R** | 0,49 | +21 / +91 |
+
+Kontrolle: „Unsere“ trifft die früheren Tests (+194 R auf M5, +111 R auf M2), die Testkopie rechnet also wie 1.4.2.
+
+→ **Lehrbuch gegen unsere:** kleiner Unterschied, der sich je nach Zeitrahmen dreht (M5 +20 R, M2 −8 R), also Zufallsbereich. Die Lehrbuch-Definition ist nicht automatisch strenger: Die letzte bärische Serie ist oft nur eine kleine Kerze kurz vor dem Signal, deren Eröffnung tiefer liegt. Das Beispiel 27.11., 02:00 würde sie **nicht** erkennen (Serie ab 01:35, Eröffnung 3570,57 > Schluss 3566,54).
+→ **Ohne CISD:** mehr Signale und auf M5 mehr R insgesamt, aber niedrigere Trefferquote beim aggressiven Einstieg (39 % statt 43 %) und pro Signal nicht besser; auf M2 bringt der CISD kaum etwas.
+→ **Entscheidung (07.12.2026, Ibo): unsere Definition bleibt.** Die CISD-Linie in 1.6 (Punkt 7) liegt auf der Eröffnung der mittleren FVG-Kerze (Testfall 27.11.: 3566,05) und läuft von dieser Kerze bis zur Signal-Kerze. Nur eine Marktphase (Gold im Abwärtstrend) – ein Hinweis, kein Beweis.
+
 # ICT-Ideen getestet (Stand 03.12.2026)
 
 Gold (PEPPERSTONE:XAUUSD), Standard-Einstellungen von 1.4.2 (Trend-Filter H1), nur Signale mit Trend, aggressiver und Limit-Einstieg zusammen, **vor Kosten**. Ergebnis: **keine der Ideen kommt in die 1.6.** Alle Zahlen sind ein Hinweis, kein Beweis (ca. 100 Tage M5, 45 Tage M2, eine Marktphase, teils sehr kleine Stichproben).
