@@ -30,7 +30,7 @@ Alles, was wir uns vorgemerkt haben, an einer Stelle. Erledigtes ist durchgestri
 
 | Nr. | Idee | Entscheidung |
 |---|---|---|
-| 1 | **Trendstreifen am unteren Rand** (grün = aufwärts, rot = abwärts, neutral = leer), zeigt den Trend des eingestellten Trend-Filters, ein- und ausschaltbar | angenommen |
+| 1 | **Trendstreifen am unteren Rand** (grün = aufwärts, rot = abwärts, neutral = leer), zeigt den Trend des eingestellten Trend-Filters, ein- und ausschaltbar (Schalter „Trendstreifen anzeigen“, **Standard an**) | angenommen |
 | 2 | **H2 im Trend-Filter** (Auswahl: Aus, M5, M15, H1, **H2**, H4; Standard bleibt H1) und H2-Pfeil in der Trend-Zeile der Tabelle (eine Zeile: `M5 ▲ M15 ▼ H1 ▲ H2 ▲ H4 ▲ → nur Long`) | angenommen |
 | 3 | **Statistik in der Tabelle oben** wie bei FVG-Zone: zählt die Alarm-Signale (folgt „Alarme ab Note“ und „Alarme nur in Killzones“; bei Ibos Einstellung – Note C, ohne Killzone-Haken – also alle Signale mit Trend), vor Kosten, getrennt für aggressiv und Limit (Anzahl · Trefferquote · R). Limit zählt nur, wenn gefüllt; Kerze mit SL und TP zählt als SL. Beispiel: `Aggressiv 296 · 43 % · +99 R \| Limit 241 · 34 % · +87 R` | angenommen (07.12.2026: Zählweise festgelegt) |
 | 4 | **Tabelle ein- und ausschaltbar** (ganze Tabelle) | angenommen |
