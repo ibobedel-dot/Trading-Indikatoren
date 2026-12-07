@@ -326,7 +326,7 @@ Kontrolle: „Unsere“ trifft die früheren Tests (+194 R auf M5, +111 R auf M2
 
 → **Lehrbuch gegen unsere:** kleiner Unterschied, der sich je nach Zeitrahmen dreht (M5 +20 R, M2 −8 R), also Zufallsbereich. Die Lehrbuch-Definition ist nicht automatisch strenger: Die letzte bärische Serie ist oft nur eine kleine Kerze kurz vor dem Signal, deren Eröffnung tiefer liegt. Das Beispiel 27.11., 02:00 würde sie **nicht** erkennen (Serie ab 01:35, Eröffnung 3570,57 > Schluss 3566,54).
 → **Ohne CISD:** mehr Signale und auf M5 mehr R insgesamt, aber niedrigere Trefferquote beim aggressiven Einstieg (39 % statt 43 %) und pro Signal nicht besser; auf M2 bringt der CISD kaum etwas.
-→ **Empfehlung: unsere Definition bleibt.** Die CISD-Linie in 1.6 (Punkt 7) liegt auf der Eröffnung der mittleren FVG-Kerze (Testfall 27.11.: 3566,05) und läuft von dieser Kerze bis zur Signal-Kerze. Nur eine Marktphase (Gold im Abwärtstrend) – ein Hinweis, kein Beweis.
+→ **Entscheidung (07.12.2026, Ibo): unsere Definition bleibt.** Die CISD-Linie in 1.6 (Punkt 7) liegt auf der Eröffnung der mittleren FVG-Kerze (Testfall 27.11.: 3566,05) und läuft von dieser Kerze bis zur Signal-Kerze. Nur eine Marktphase (Gold im Abwärtstrend) – ein Hinweis, kein Beweis.
 
 # ICT-Ideen getestet (Stand 03.12.2026)
 
