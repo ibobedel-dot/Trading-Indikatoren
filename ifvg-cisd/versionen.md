@@ -14,8 +14,34 @@
 | 1.4.2 | Limit 2 Std., eigener Alarm „aggressiv jetzt“, Lot-Rechner, Rahmen durchgehend 1–3, Killzones farbig. |
 | 1.4.3 | HTF-Zone (D/H4/H1: Swing-Hoch/-Tief, offene FVG) im Label, Plan-Alarm und Tabelle; Zonen-Filter „Trend + Zone“ zuschaltbar (Standard aus). |
 | 1.5 | Statistik (netto, Drawdown, Serien, Geld, Aufschlüsselung, Monate, Hälften), Kapitalkurve, Strategie-Version für den Strategietester. |
+| 1.6 | Trendstreifen, H2 im Trend-Filter, Statistik und Long/Short in der Tabelle (Aufteilung zuschaltbar), Tabelle schaltbar, ★-Gründe im Label, SSL-/BSL-Linie am Sweep, CISD-Linie. |
 
 # Details und Tests je Version
+
+## Ibo IFVG-CISD 1.6 (aktuell – Hauptversion)
+
+Datei: `ibo-ifvg-cisd-1.6.pine` · Basis 1.4.2 · Zeitrahmen M2 und M5 · gebaut 07.12.2026
+
+**Neu gegenüber 1.4.2** (Signale, SL, TP und Alarme unverändert)
+- **Trendstreifen** am unteren Rand: grün = Trend des Trend-Filters aufwärts, rot = abwärts, leer = neutral (Schalter „Trendstreifen anzeigen“, Standard an)
+- **H2 im Trend-Filter** (Aus, M5, M15, H1, H2, H4; Standard bleibt H1) und H2-Pfeil in der Trend-Zeile der Tabelle
+- **Statistik in der Tabelle** (Zeile „Statistik (… Tage, vor Kosten)“): `Aggressiv Anzahl · Trefferquote · R | Limit …` – zählt nur Alarm-Signale (folgt „Alarme ab Note“ und „Alarme nur in Killzones“), Limit nur wenn gefüllt, Kerze mit SL und TP zählt als SL
+- **Long / Short** in der Tabelle: Anzahl Signale und R je Richtung; mit „Long/Short nach Einstieg aufteilen“ (Standard aus) zwei Zeilen mehr mit aggressiv und Limit je Richtung
+- **Tabelle anzeigen** (ein/aus)
+- **Sweep sichtbar:** Label und Plan-Zeile nennen die ★-Gründe (Sweep, KZ, Disc/Prem, Disp, BPR), z. B. „iFVG LONG B ★★ · Sweep · Disp · RR 1.8“; bei Signalen mit Sweep gepunktete graue Linie am abgeholten Level mit „SSL“ (Long) bzw. „BSL“ (Short), auch auf M2 (Schalter „Sweep markieren“, Standard an); „Sweep verlangen“ heißt jetzt „Nur Signale mit Sweep“
+- **CISD sichtbar:** schwarze, durchgehende Linie auf der Eröffnung der mittleren FVG-Kerze, von dieser Kerze bis zur Signal-Kerze, rechts daneben „CISD“ (Schalter „CISD markieren“, Standard an); Testfall Gold M5 27.11., 02:00 → Linie auf 3566,05
+- Datenfenster: zusätzlich „Tabelle: aggressiv / Limit / Long / Short (R)“
+- 32 Einstellungen
+
+**Kontrolle (Gold, Standard-Einstellung, vor Kosten)** – die Tabellen-Statistik trifft die Werte aus dem CISD-Test:
+
+| | M5 (≈ 106 Tage) | M2 (≈ 43 Tage) |
+|---|---|---|
+| Aggressiv | +99,3 R | +53,3 R |
+| Limit | +87,3 R | +52,8 R |
+| Long / Short | −34,5 / +221,1 R | +33,7 / +72,3 R |
+
+Hinweis: Die CISD-Linie ist schwarz und auf einem dunklen Chart-Hintergrund kaum zu sehen.
 
 ## Ibo IFVG-CISD 1.4.3 (Alternative – nicht genutzt)
 
@@ -56,9 +82,9 @@ Zum Vergleich 1.4.2 mit Trend-Filter H1: M5 301 Signale, +178,4 R · M2 175 Sign
 
 → Auf M5 macht „Zone + Trend“ die Signale besser (0,83 statt 0,59 R pro Signal, 40 % weniger Alarme), aber das Gesamtergebnis ist kleiner. Auf M2 schadet der Zonen-Filter klar. Deshalb: Zonen-Filter als Schalter (Standard aus), Zone immer als Hinweis im Label.
 
-## Ibo IFVG-CISD 1.4.2 (aktuell – Hauptversion)
+## Ibo IFVG-CISD 1.4.2 (archiviert, Basis von 1.6)
 
-Datei: `ibo-ifvg-cisd-1.4.2.pine` · Basis 1.4 · Zeitrahmen M2 und M5
+Datei: `archiv/ibo-ifvg-cisd-1.4.2.pine` · Basis 1.4 · Zeitrahmen M2 und M5
 
 **Neu gegenüber 1.4**
 - **Limit gilt 2 Stunden** (vorher 100 Kerzen ≈ 8 Std. auf M5)
