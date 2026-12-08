@@ -29,9 +29,9 @@ Datei: `ibo-ifvg-cisd-1.6.pine` · Basis 1.4.2 · Zeitrahmen M2 und M5 · gebaut
 - **Long / Short** in der Tabelle: Anzahl Signale und R je Richtung; mit „Long/Short nach Einstieg aufteilen“ (Standard aus) zwei Zeilen mehr mit aggressiv und Limit je Richtung
 - **Tabelle anzeigen** (ein/aus)
 - **Sweep sichtbar:** Label und Plan-Zeile nennen die ★-Gründe (Sweep, KZ, Disc/Prem, Disp, BPR), z. B. „iFVG LONG B ★★ · Sweep · Disp · RR 1.8“; bei Signalen mit Sweep gepunktete graue Linie am abgeholten Level mit „SSL“ (Long) bzw. „BSL“ (Short), auch auf M2 (Schalter „Sweep markieren“, Standard an); „Sweep verlangen“ heißt jetzt „Nur Signale mit Sweep“
-- **CISD sichtbar:** schwarze, durchgehende Linie auf der Eröffnung der mittleren FVG-Kerze, von dieser Kerze bis zur Signal-Kerze, rechts daneben „CISD“ (Schalter „CISD markieren“, Standard an); Testfall Gold M5 27.11., 02:00 → Linie auf 3566,05
+- **CISD sichtbar:** schwarze, durchgehende Linie auf der Eröffnung der mittleren FVG-Kerze, von dieser Kerze bis zur Signal-Kerze, rechts daneben „CISD“ (Schalter „CISD markieren“, Standard an; „CISD-Linie Stärke“ 1–4, Standard 1); Testfall Gold M5 27.11., 02:00 → Linie auf 3566,05
 - Datenfenster: zusätzlich „Tabelle: aggressiv / Limit / Long / Short (R)“
-- 32 Einstellungen
+- 33 Einstellungen
 
 **Kontrolle (Gold, Standard-Einstellung, vor Kosten)** – die Tabellen-Statistik trifft die Werte aus dem CISD-Test:
 

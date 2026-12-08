@@ -33,7 +33,7 @@ indicator("Ibo IFVG-CISD 1.6", shorttitle = "Ibo IFVG 1.6", overlay = true, max_
 // Alle Signale nur auf Kerzenschluss.
 // =====================================================================
 
-// ---------- Eingaben (32) ----------
+// ---------- Eingaben (33) ----------
 string G_P = "Profil"
 string profIn = input.string("Auto", "Profil", options = ["Auto", "M2", "M5", "manuell"], group = G_P, tooltip = "Auto: M2-Werte auf M1–M3, sonst M5-Werte. M2: Mindest-RR 2,5, FVG 0,4 × ATR, Sweep ohne ★. M5: Mindest-RR 1,5 und FVG 0,3 × ATR. manuell: Werte aus 'Setup'.")
 
@@ -63,6 +63,7 @@ bool showAgg = input.bool(true, "Aggressiven Einstieg anzeigen", group = G_D, to
 bool showFrame = input.bool(true, "IFVG-Rahmen anzeigen", group = G_D, tooltip = "Durchgehender lila Rahmen genau um die invertierte FVG – ohne Füllung, damit FVG-Indikatoren (z. B. Nephew Sam) sichtbar bleiben. Stärke unter „Rahmen-Stärke“.")
 bool showSwMk = input.bool(true, "Sweep markieren", group = G_D, tooltip = "Gepunktete Linie am abgeholten Level mit SSL (Long) bzw. BSL (Short), nur bei Signalen mit Sweep – auch auf M2, wo der Sweep keinen ★ gibt.")
 bool showCisd = input.bool(true, "CISD markieren", group = G_D, tooltip = "Schwarze Linie auf der Eröffnung der mittleren FVG-Kerze (CISD-Level) bis zur Signal-Kerze, rechts daneben „CISD“.")
+int cisdW = input.int(1, "CISD-Linie Stärke", minval = 1, maxval = 4, group = G_D)
 bool showStrip = input.bool(true, "Trendstreifen anzeigen", group = G_D, tooltip = "Streifen am unteren Rand: grün = Trend aufwärts, rot = abwärts, leer = neutral. Zeigt den Trend des eingestellten Trend-Filters.")
 bool showKzBg = input.bool(false, "Killzones im Hintergrund", group = G_D, tooltip = "Asia rot, London hellblau, NY AM orange (inkl. Silver Bullet), NY PM dunkelblau.")
 int frameW = input.int(2, "Rahmen-Stärke", minval = 1, maxval = 3, group = G_D)
@@ -475,7 +476,7 @@ f_draw(Sig g) =>
         g.lnSw := line.new(g.swFrom, g.swLvl, g.swTo, g.swLvl, color = color.gray, style = line.style_dotted, width = 1)
         g.lbSw := label.new(g.swFrom, g.swLvl, isL ? "SSL" : "BSL", style = label.style_label_right, color = color.new(color.white, 100), textcolor = color.gray, size = size.tiny)
     if showCisd and not na(g.cisd)
-        g.lnCi := line.new(g.midBar, g.cisd, bar_index, g.cisd, color = color.black, style = line.style_solid, width = 1)
+        g.lnCi := line.new(g.midBar, g.cisd, bar_index, g.cisd, color = color.black, style = line.style_solid, width = cisdW)
         g.lbCi := label.new(bar_index, g.cisd, "CISD", style = label.style_label_left, color = color.new(color.white, 100), textcolor = color.black, size = size.tiny)
     0
 
