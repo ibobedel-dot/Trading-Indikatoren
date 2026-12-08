@@ -33,6 +33,12 @@ Gesammelt und gebaut 08.12.2026 (Ibo). Basis: [`sessions-indikator/archiv/tjr-st
 | 1 | **Day Open** (wie „Open Lines“ von Nephew Sam, eigener Code): waagerechte Linie auf der Eröffnung der Kerze um **00:00 Wiener Zeit** (wie Ibos Nephew-Sam-Einstellung GMT+1 / 0:00; mit Zeitzone Europe/Vienna stimmt es auch in der Sommerzeit), grün, Beschriftung „Day Open“ am rechten Ende. Einstellungen: ein/aus, Uhrzeit, **„Max. Linien“ (Standard 10)**, **„Linie verlängern (Stunden)“ (Standard 24)**, **„Linienstärke“ 1–4 (Standard 2 = so dick wie die Session-Linien)**, **„Schriftgröße“ winzig / klein / normal** (Standard winzig). | gebaut (1.1) |
 | 2 | **Session-Linien:** ein Regler für alle drei Sessions reicht – bleibt wie in 1.0 („Line Width“). | entschieden (08.12.2026), keine Änderung |
 
+### Sessions-Indikator 1.2 – Änderungen sammeln (noch nicht bauen)
+
+| Nr. | Änderung | Stand |
+|---|---|---|
+| 1 | **Session-Linien verlängerbar** (Ibo, 08.12.2026). Heute schon da: „Extend Asia / London / NY (mins)“ = Minuten nach Ende der Core-Session (Standard 360 / 360 / 240). Offen: Was genau soll anders werden – in Stunden statt Minuten wie beim Day Open, ein Regler für alle Sessions, länger (z. B. bis zum Ende des Tages) oder „bis zum rechten Rand“? | besprechen |
+
 ## Ibo IFVG-CISD (`ifvg-cisd/`)
 
 ### ~~Version 1.6~~ → gebaut 07.12.2026 (Basis 1.4.2), Datei [`ifvg-cisd/ibo-ifvg-cisd-1.6.pine`](ifvg-cisd/ibo-ifvg-cisd-1.6.pine), Details in [`ifvg-cisd/versionen.md`](ifvg-cisd/versionen.md)
