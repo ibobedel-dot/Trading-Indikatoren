@@ -14,8 +14,35 @@
 | 1.4.2 | Limit 2 Std., eigener Alarm „aggressiv jetzt“, Lot-Rechner, Rahmen durchgehend 1–3, Killzones farbig. |
 | 1.4.3 | HTF-Zone (D/H4/H1: Swing-Hoch/-Tief, offene FVG) im Label, Plan-Alarm und Tabelle; Zonen-Filter „Trend + Zone“ zuschaltbar (Standard aus). |
 | 1.5 | Statistik (netto, Drawdown, Serien, Geld, Aufschlüsselung, Monate, Hälften), Kapitalkurve, Strategie-Version für den Strategietester. |
+| 1.6 | Trendstreifen, H2 im Trend-Filter, Statistik und Long/Short in der Tabelle (Aufteilung zuschaltbar), Tabelle schaltbar, kurzes Label (★-Gründe im Tooltip, zuschaltbar im Label), SSL-/BSL-Linie am Sweep, CISD-Linie. |
 
 # Details und Tests je Version
+
+## Ibo IFVG-CISD 1.6 (aktuell – Hauptversion)
+
+Datei: `ibo-ifvg-cisd-1.6.pine` · Basis 1.4.2 · Zeitrahmen M2 und M5 · gebaut 07.12.2026
+
+**Neu gegenüber 1.4.2** (Signale, SL, TP und Alarme unverändert)
+- **Trendstreifen** am unteren Rand: grün = Trend des Trend-Filters aufwärts, rot = abwärts, leer = neutral (Schalter „Trendstreifen anzeigen“, Standard an)
+- **H2 im Trend-Filter** (Aus, M5, M15, H1, H2, H4; Standard bleibt H1) und H2-Pfeil in der Trend-Zeile der Tabelle
+- **Statistik in der Tabelle** (Zeile „Statistik (… Tage, vor Kosten)“): `Aggressiv Anzahl · Trefferquote · R | Limit …` – zählt nur Alarm-Signale (folgt „Alarme ab Note“ und „Alarme nur in Killzones“), Limit nur wenn gefüllt, Kerze mit SL und TP zählt als SL
+- **Long / Short** in der Tabelle: Anzahl Signale und R je Richtung; mit „Long/Short nach Einstieg aufteilen“ (Standard aus) zwei Zeilen mehr mit aggressiv und Limit je Richtung
+- **Tabelle anzeigen** (ein/aus)
+- **Kurzes Label:** nur Richtung, Note, ★ und RR, z. B. „LONG B ★★ 1.8“. Die ★-Gründe (Sweep, KZ, Disc/Prem, Disp, BPR) stehen im Tooltip (Maus über das Label) und in der Plan-Zeile der Tabelle; Schalter „★-Gründe im Label“ (Standard aus) zeigt sie zusätzlich im Label
+- **Sweep sichtbar:** bei Signalen mit Sweep gepunktete graue Linie am abgeholten Level mit „SSL“ (Long) bzw. „BSL“ (Short), auch auf M2 (Schalter „Sweep markieren“, Standard an); „Sweep verlangen“ heißt jetzt „Nur Signale mit Sweep“
+- **CISD sichtbar:** schwarze, durchgehende Linie auf der Eröffnung der mittleren FVG-Kerze, von dieser Kerze bis zur Signal-Kerze, rechts daneben „CISD“ (Schalter „CISD markieren“, Standard an; „CISD-Linie Stärke“ 1–4, Standard 1); Testfall Gold M5 27.11., 02:00 → Linie auf 3566,05
+- Datenfenster: zusätzlich „Tabelle: aggressiv / Limit / Long / Short (R)“
+- 34 Einstellungen
+
+**Kontrolle (Gold, Standard-Einstellung, vor Kosten)** – die Tabellen-Statistik trifft die Werte aus dem CISD-Test:
+
+| | M5 (≈ 106 Tage) | M2 (≈ 43 Tage) |
+|---|---|---|
+| Aggressiv | +99,3 R | +53,3 R |
+| Limit | +87,3 R | +52,8 R |
+| Long / Short | −34,5 / +221,1 R | +33,7 / +72,3 R |
+
+Hinweis: Die CISD-Linie ist schwarz und auf einem dunklen Chart-Hintergrund kaum zu sehen.
 
 ## Ibo IFVG-CISD 1.4.3 (Alternative – nicht genutzt)
 
@@ -56,9 +83,9 @@ Zum Vergleich 1.4.2 mit Trend-Filter H1: M5 301 Signale, +178,4 R · M2 175 Sign
 
 → Auf M5 macht „Zone + Trend“ die Signale besser (0,83 statt 0,59 R pro Signal, 40 % weniger Alarme), aber das Gesamtergebnis ist kleiner. Auf M2 schadet der Zonen-Filter klar. Deshalb: Zonen-Filter als Schalter (Standard aus), Zone immer als Hinweis im Label.
 
-## Ibo IFVG-CISD 1.4.2 (aktuell – Hauptversion)
+## Ibo IFVG-CISD 1.4.2 (archiviert, Basis von 1.6)
 
-Datei: `ibo-ifvg-cisd-1.4.2.pine` · Basis 1.4 · Zeitrahmen M2 und M5
+Datei: `archiv/ibo-ifvg-cisd-1.4.2.pine` · Basis 1.4 · Zeitrahmen M2 und M5
 
 **Neu gegenüber 1.4**
 - **Limit gilt 2 Stunden** (vorher 100 Kerzen ≈ 8 Std. auf M5)
@@ -327,6 +354,59 @@ Kontrolle: „Unsere“ trifft die früheren Tests (+194 R auf M5, +111 R auf M2
 → **Lehrbuch gegen unsere:** kleiner Unterschied, der sich je nach Zeitrahmen dreht (M5 +20 R, M2 −8 R), also Zufallsbereich. Die Lehrbuch-Definition ist nicht automatisch strenger: Die letzte bärische Serie ist oft nur eine kleine Kerze kurz vor dem Signal, deren Eröffnung tiefer liegt. Das Beispiel 27.11., 02:00 würde sie **nicht** erkennen (Serie ab 01:35, Eröffnung 3570,57 > Schluss 3566,54).
 → **Ohne CISD:** mehr Signale und auf M5 mehr R insgesamt, aber niedrigere Trefferquote beim aggressiven Einstieg (39 % statt 43 %) und pro Signal nicht besser; auf M2 bringt der CISD kaum etwas.
 → **Entscheidung (07.12.2026, Ibo): unsere Definition bleibt.** Die CISD-Linie in 1.6 (Punkt 7) liegt auf der Eröffnung der mittleren FVG-Kerze (Testfall 27.11.: 3566,05) und läuft von dieser Kerze bis zur Signal-Kerze. Nur eine Marktphase (Gold im Abwärtstrend) – ein Hinweis, kein Beweis.
+
+## Trend-Filter: „Auto“ oder H1 (Stand 08.12.2026)
+
+Frage: Der iFVG-HTF hat beim Trend-Filter „Auto“ (Filter-Zeitrahmen passt sich dem Chart an), 1.6 nicht. In 1.6 ist der Filter für M2 und M5 auf H1 abgestimmt und getestet (H1 schlägt H2 und H4, siehe „H2 als Trend-Filter“), ein „Auto“ würde auf beiden Zeitrahmen ohnehin H1 wählen.
+→ **Entscheidung (08.12.2026, Ibo): bei H1 bleiben, kein „Auto“.**
+
+## Nur Shorts bei H1 und H4 abwärts (Stand 08.12.2026)
+
+Frage: Wird man profitabler, wenn man im Abwärtstrend nur Shorts nimmt, und zwar nur, wenn H1 **und** H4 abwärts zeigen? Gold, 1.6 mit Standard-Einstellungen, vor Kosten, beide Einstiege einzeln gezählt. „Rückgang“ = größter Verlust vom letzten Hoch (R), „Serie“ = längste Folge von Verlust-Trades.
+
+**M5 (≈ 107 Tage)**
+
+| | Signale | Aggressiv | Limit | **Gesamt** | pro Signal | Rückgang | Serie |
+|---|---|---|---|---|---|---|---|
+| Alle wie 1.6 (H1) | 303 | 43 % · +98 R | 34 % · +86 R | **+185 R** | 0,61 | 35 R | 18 |
+| **Nur Short, H1 + H4 ▼** | 139 | **50 %** · +77 R | **44 %** · +84 R | **+161 R** | **1,16** | **16 R** | 15 |
+| H1 + H4 gleich, beide Richtungen | 179 | 43 % · +58 R | 36 % · +64 R | +122 R | 0,68 | 32 R | 30 |
+
+**M2 (≈ 44 Tage)**
+
+| | Signale | Aggressiv | Limit | **Gesamt** | pro Signal | Rückgang | Serie |
+|---|---|---|---|---|---|---|---|
+| Alle wie 1.6 (H1) | 194 | 31 % · +53 R | 25 % · +55 R | **+108 R** | 0,56 | 30 R | 30 |
+| **Nur Short, H1 + H4 ▼** | 74 | 37 % · +37 R | 32 % · +44 R | **+81 R** | **1,10** | **14 R** | 14 |
+| H1 + H4 gleich, beide Richtungen | 112 | 32 % · +41 R | 28 % · +50 R | +92 R | 0,82 | 22 R | 22 |
+
+→ „Nur Short“ bringt etwas weniger R insgesamt (M5 −24 R), aber etwa doppelt so viel pro Signal und nur halb so große Rückgänge (M5 16 statt 35 R, bei 0,5 % Risiko ≈ 8 % statt 17 % des Depots).
+→ Longs bleiben auf M5 schwach, auch bei H1 + H4 aufwärts (−39 R); auf M2 sind sie im Plus. „Beide Richtungen mit H1 + H4“ ist schlechter als die anderen beiden Varianten.
+→ Vorsicht: „nur Short“ wurde gewählt, *weil* Shorts in dieser Phase gewonnen haben (Blick im Nachhinein). Dreht Gold nach oben, gibt es keine Signale mehr.
+
+## Fester TP 2:1 statt Swing-TP (nur Short, H1 + H4 ▼, Stand 08.12.2026)
+
+Fester TP = doppelter eigener SL-Abstand je Einstieg (aggressiv und Limit haben dadurch verschiedene TPs). Sonst wie oben.
+
+**M5 (≈ 107 Tage)**
+
+| TP | Signale | Aggressiv | Limit | **Gesamt** | pro Signal | Rückgang | Serie |
+|---|---|---|---|---|---|---|---|
+| Swing (wie 1.6) | 139 | 50 % · +77 R | 44 % · +84 R | **+161 R** | 1,16 | 16 R | 15 |
+| **fest 2:1** | 167 | 49 % · +76 R | **50 %** · +70 R | **+146 R** | 0,87 | **15 R** | **10** |
+| fest 3:1 (Vergleich) | 167 | 38 % · +88 R | 41 % · +92 R | +180 R | 1,08 | 37 R | 29 |
+
+**M2 (≈ 44 Tage)**
+
+| TP | Signale | Aggressiv | Limit | **Gesamt** | pro Signal | Rückgang | Serie |
+|---|---|---|---|---|---|---|---|
+| Swing (wie 1.6) | 74 | 37 % · +37 R | 32 % · +44 R | **+81 R** | 1,10 | 14 R | 14 |
+| fest 2:1 | 92 | 40 % · +19 R | 39 % · +14 R | +33 R | 0,36 | 11 R | 10 |
+
+→ M5: 2:1 ist ruhiger (Serie 10 statt 15, jeder zweite Trade gewinnt), bringt aber 15 R weniger. Mehr Signale (167 statt 139), weil kein Swing-Ziel nötig ist – die zusätzlichen sind schwächer.
+→ M2: 2:1 deutlich schlechter (+33 statt +81 R); die Swing-Ziele liegen dort meist weiter als 2:1 (Profil verlangt RR 2,5).
+→ 3:1 auf M5 bringt am meisten, aber mit doppeltem Rückgang (37 R) und 29 Verlusten in Folge – kaum durchzuhalten.
+→ **Entscheidung (08.12.2026, Ibo): nicht in 1.6 eingebaut** – keine Einstellungen „TP: Swing / fest RR“ und „Nur Shorts bei H1 + H4 abwärts“. Nur eine Marktphase, vor Kosten.
 
 # ICT-Ideen getestet (Stand 03.12.2026)
 

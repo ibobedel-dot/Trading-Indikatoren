@@ -6,7 +6,7 @@ Eigene TradingView-Indikatoren (Pine Script v6) für Pepperstone-Märkte. Schwer
 
 | Indikator | Datei (zum Kopieren) | Chart | Märkte | Status |
 |---|---|---|---|---|
-| **Ibo IFVG-CISD** – Umkehr | [`ifvg-cisd/ibo-ifvg-cisd-1.4.2.pine`](ifvg-cisd/ibo-ifvg-cisd-1.4.2.pine) | M2, M5 | Gold | **in Nutzung** |
+| **Ibo IFVG-CISD** – Umkehr | [`ifvg-cisd/ibo-ifvg-cisd-1.6.pine`](ifvg-cisd/ibo-ifvg-cisd-1.6.pine) | M2, M5 | Gold | **in Nutzung** |
 | **Ibo IFVG-CISD HTF** – Umkehr, höhere Zeitrahmen | [`ifvg-cisd-htf/ibo-ifvg-cisd-htf-1.0.pine`](ifvg-cisd-htf/ibo-ifvg-cisd-htf-1.0.pine) | H1, H2, H4 | Gold | in Test |
 | **Ibo FVG-Zone** – Fortsetzung im Trend | [`fvg-zone/ibo-fvg-zone-1.0.pine`](fvg-zone/ibo-fvg-zone-1.0.pine) | M1 – H1 | Gold | in Test |
 | **Ibo LTF Entry System** | [`ltf-entry-system/ibo-ltf-entry-system-1.0.pine`](ltf-entry-system/ibo-ltf-entry-system-1.0.pine) | M1, M2, M5 | – | **in Nutzung** |
@@ -24,7 +24,7 @@ Eigene TradingView-Indikatoren (Pine Script v6) für Pepperstone-Märkte. Schwer
 
 | Nr. | Aufgabe | Art |
 |---|---|---|
-| [#8](https://github.com/ibobedel-dot/Trading-Indikatoren/issues/8) | IFVG-CISD 1.6 bauen (wartet auf „bauen“) | bauen |
+| [#8](https://github.com/ibobedel-dot/Trading-Indikatoren/issues/8) | IFVG-CISD 1.6 gebaut – im Chart prüfen (Linien, Tabelle) | prüfen |
 | [#10](https://github.com/ibobedel-dot/Trading-Indikatoren/issues/10) | M5-Long-Signale im Aufwärtstrend prüfen | später prüfen |
 | [#11](https://github.com/ibobedel-dot/Trading-Indikatoren/issues/11) | Fairer Vergleich aller Indikatoren (mit Kosten) | Test |
 | [#12](https://github.com/ibobedel-dot/Trading-Indikatoren/issues/12) | FVG-Zone: Mitte-Regel per Schlusskurs, Gegen-Trend grau | Test |

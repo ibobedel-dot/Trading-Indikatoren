@@ -26,7 +26,7 @@ Alles, was wir uns vorgemerkt haben, an einer Stelle. Erledigtes ist durchgestri
 
 ## Ibo IFVG-CISD (`ifvg-cisd/`)
 
-### Geplant: Version 1.6 (Basis 1.4.2, noch nicht gebaut – gebaut wird auf „bauen“)
+### ~~Version 1.6~~ → gebaut 07.12.2026 (Basis 1.4.2), Datei [`ifvg-cisd/ibo-ifvg-cisd-1.6.pine`](ifvg-cisd/ibo-ifvg-cisd-1.6.pine), Details in [`ifvg-cisd/versionen.md`](ifvg-cisd/versionen.md)
 
 | Nr. | Idee | Entscheidung |
 |---|---|---|
