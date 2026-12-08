@@ -48,3 +48,42 @@ Zahlen: Trades (gefüllt) · Trefferquote · R gesamt · R pro Trade. „tiefste
 - Trefferquote niedrig (≈ 25–32 %), weil der TP im Schnitt bei ≈ 3 R liegt – lange Verlustserien sind normal.
 - Kosten: bei Gold ≈ 0,3–0,4 $ Spread + Kommission je Trade. Auf M5 (SL ≈ 7 $) kostet das ≈ 0,05 R pro Trade, auf M15 (≈ 16 $) ≈ 0,02 R.
 - Vorsicht: vereinfachter Test (Lux löscht die FVG auch bei Gap-Kerzen – hier nicht), nur Gold, vor Kosten.
+
+## Test 2: M15-FVGs mit übergeordnetem Trend-Filter, **nach Kosten** (Stand 08.12.2026)
+
+Testskript „Lux-IBO Test 2 (M15 + HTF-Trend)“ (privat, danach löschen). Gold M15, ≈ 310 Tage. Limit an der Kante, SL unter der mittleren Kerze (K2) + 0,05 × ATR(14), sonst wie Test 1. **Kosten 0,30 $ je Trade abgezogen** (Spread + Kommission). „Rückgang“ = größter Verlust vom letzten Hoch (R), „Serie“ = längste Verlustserie.
+
+**Rund um die Uhr**
+
+| TP | Trend | Trades | Treffer | **R netto** | pro Trade | Rückgang | Serie |
+|---|---|---|---|---|---|---|---|
+| Swing ≥ 2:1 | aus | 686 | 24 % | +48,5 | +0,07 | 52,6 | 26 |
+| Swing ≥ 2:1 | H1 | 355 | 25 % | +14,0 | +0,04 | 40,0 | 19 |
+| Swing ≥ 2:1 | H4 | 339 | 27 % | +81,5 | +0,24 | 35,5 | 12 |
+| Swing ≥ 2:1 | Tag | 336 | 26 % | +68,2 | +0,20 | 26,4 | 17 |
+| **Swing ≥ 2:1** | **H4 + Tag** | **202** | **30 %** | **+88,2** | **+0,44** | **18,7** | **11** |
+| Swing ≥ 2:1 | H1 + H4 | 212 | 28 % | +32,6 | +0,15 | 32,4 | 16 |
+| fest 2:1 | aus | 649 | 34 % | −2,2 | 0,00 | 46,1 | 21 |
+| fest 2:1 | H4 | 320 | 39 % | +49,8 | +0,16 | 19,4 | 12 |
+| fest 2:1 | H4 + Tag | 192 | 41 % | +40,1 | +0,21 | 12,4 | 11 |
+| fest 3:1 | H4 | 342 | 29 % | +49,1 | +0,14 | 28,6 | 15 |
+| fest 3:1 | H4 + Tag | 204 | 32 % | +50,7 | +0,25 | 18,8 | 14 |
+
+(fest 2:1 / 3:1 mit H1, Tag, H1 + H4: zwischen −27 und +23 R, alle schlechter als H4 + Tag.)
+
+**Nur Signale 08:00–22:00 Wien**
+
+| TP | Trend | Trades | Treffer | **R netto** | pro Trade | Rückgang | Serie |
+|---|---|---|---|---|---|---|---|
+| Swing ≥ 2:1 | H4 | 208 | 28 % | +67,0 | +0,32 | 24,0 | 11 |
+| **Swing ≥ 2:1** | **H4 + Tag** | **121** | **31 %** | **+66,1** | **+0,55** | **12,5** | **10** |
+| fest 2:1 | H4 + Tag | 116 | 40 % | +19,1 | +0,16 | 10,2 | 10 |
+| fest 3:1 | H4 + Tag | 122 | 32 % | +30,9 | +0,25 | 10,7 | 8 |
+
+**Ergebnis**
+- **Bester Filter: H4 und Tag in dieselbe Richtung.** Gegenüber „ohne Filter“: knapp ein Drittel der Trades, fast doppelt so viel R netto, Rückgang 19 statt 53 R.
+- **TP am nächsten Swing (mindestens 2:1) schlägt festes 2:1 und 3:1** deutlich.
+- H1 als Filter ist auch hier schwach.
+- Nur 08–22 Uhr: pro Trade besser (+0,55 R), aber insgesamt weniger (+66 statt +88 R) – auch die Nacht-FVGs bringen Gewinn.
+- ≈ 0,65 Trades pro Tag (≈ 14 im Monat) mit H4 + Tag rund um die Uhr.
+- Vorsicht: H4 + Tag wurde aus 6 Filtern als bester gewählt – Blick im Nachhinein. Nur Gold, eine Phase von ≈ 10 Monaten. Prüfung auf zwei Hälften steht noch aus.
