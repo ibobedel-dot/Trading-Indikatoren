@@ -49,7 +49,7 @@ Erst sammeln, dann alles zusammen bauen (Ibo, 08.12.2026).
 
 | Nr. | Änderung | Stand |
 |---|---|---|
-| 1 | **CISD-Schrift wächst mit der Linie:** ein Regler für beide – „CISD-Linie Stärke“ (1–4) steuert auch die Schriftgröße: 1 = winzig, 2 = klein, 3 = normal, 4 = groß (Standard 1 wie bisher). Hinweis: Pine kann Label-Schrift nicht fett machen, nur größer. | entschieden (08.12.2026, Ibo: ein Regler) |
+| 1 | **CISD-Schrift wächst mit der Linie:** ein Regler für beide – „CISD-Linie Stärke“ steuert auch die Schriftgröße: 1 = winzig, 2 = klein, 3 = normal (Standard 1 wie bisher). Der Regler geht dafür nur noch bis 3 statt 4 (Ibo: „winzig, klein, normal reicht“). Hinweis: Pine kann Label-Schrift nicht fett machen, nur größer. | entschieden (08.12.2026, Ibo: ein Regler) |
 
 ### Weitere Ideen
 1. Stufe 2 (ICT): **SMT-Divergenz** (NAS100/US500/US30, Gold/Silber)
