@@ -10,6 +10,7 @@ Eigene TradingView-Indikatoren (Pine Script v6) für Pepperstone-Märkte. Schwer
 | **Ibo IFVG-CISD HTF** – Umkehr, höhere Zeitrahmen | [`ifvg-cisd-htf/ibo-ifvg-cisd-htf-1.0.pine`](ifvg-cisd-htf/ibo-ifvg-cisd-htf-1.0.pine) | H1, H2, H4 | Gold | in Test |
 | **Ibo FVG-Zone** – Fortsetzung im Trend | [`fvg-zone/ibo-fvg-zone-1.0.pine`](fvg-zone/ibo-fvg-zone-1.0.pine) | M1 – H1 | Gold | in Test |
 | **Ibo LTF Entry System** | [`ltf-entry-system/ibo-ltf-entry-system-1.0.pine`](ltf-entry-system/ibo-ltf-entry-system-1.0.pine) | M1, M2, M5 | – | **in Nutzung** |
+| **TJR-Style Sessions** – Session-Hoch/-Tief | [`sessions-indikator/tjr-style-sessions-1.0.pine`](sessions-indikator/tjr-style-sessions-1.0.pine) | M1 – H1 | alle | **in Nutzung** |
 
 *in Nutzung* = läuft bei dir auf dem Chart · *in Test* = gebaut und auf Gold geprüft, wird beobachtet.
 

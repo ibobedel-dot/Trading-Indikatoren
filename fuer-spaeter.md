@@ -24,13 +24,14 @@ Alles, was wir uns vorgemerkt haben, an einer Stelle. Erledigtes ist durchgestri
 - M15 als eigenes Profil testen (mit Killzone-★), nur wenn der Test gut ist. **Teilergebnis 03.12.2026:** HTF 1.0 auf M15 mit FVG 0,2 × ATR statt 0,3 → 421 Signale mit Trend, +137 R (+0,33 R/Signal) statt +23,7 R; Details in `ifvg-cisd-htf/tests.md`. Als Profil „M15“ in HTF 1.1 aufnehmen (zusammen mit Issue #14).
 - Silber und Indizes testen.
 
-## TJR-Style Sessions (Session-Linien Asia / London / New York) – noch nicht im Repo
+## Sessions-Indikator (`sessions-indikator/`) – Version 1.1 sammeln
 
-Gesammelt 08.12.2026 (Ibo), **noch nicht bauen**, erst alles besprechen.
+Gesammelt 08.12.2026 (Ibo), **noch nicht bauen**, erst alles besprechen. Basis: [`sessions-indikator/tjr-style-sessions-1.0.pine`](sessions-indikator/tjr-style-sessions-1.0.pine).
 
 | Nr. | Änderung | Stand |
 |---|---|---|
-| 1 | **Day Open** (wie bei „Open Lines“ von Nephew Sam): waagerechte Linie auf der Eröffnung der 00:00-Kerze, läuft 24 Stunden nach rechts, Beschriftung „Day Open“ am rechten Ende (wandert mit wie die Session-Labels), grün, ein-/ausschaltbar. Eigener Code, nicht aus dem Nephew-Sam-Skript übernommen. Offen: Uhrzeit (00:00 Wien oder 00:00 New York), wie viele Tage sichtbar, Linienstärke, Skript ins Repo legen? | besprechen |
+| 1 | **Day Open** (wie „Open Lines“ von Nephew Sam, eigener Code): waagerechte Linie auf der Eröffnung der Kerze um **00:00 Wiener Zeit** (wie Ibos Nephew-Sam-Einstellung GMT+1 / 0:00; mit Zeitzone Europe/Vienna stimmt es auch in der Sommerzeit), läuft **24 Stunden** nach rechts, grün, Beschriftung „Day Open“ am rechten Ende. Ein-/ausschaltbar, Uhrzeit einstellbar. **Anzahl Tage wählbar („Max. Linien“, Standard 10).** **Linienstärke eigens einstellbar.** | entschieden |
+| 2 | **Session-Linien einstellbar:** Stärke ist schon einstellbar („Line Width“ 1–5, gilt für alle drei Sessions). Offen: ein Regler für alle oder je Session einer? | besprechen |
 
 ## Ibo IFVG-CISD (`ifvg-cisd/`)
 
