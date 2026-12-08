@@ -40,6 +40,20 @@ Gesammelt und gebaut 08.12.2026 (Ibo), heute aktuell: 1.2. Basis: [`sessions-ind
 | 1 | ~~Session-Linien verlängerbar~~ – schon vorhanden („Extend Asia / London / NY (mins)“), bleibt wie es ist (Ibo, 08.12.2026). | erledigt, keine Änderung |
 | 2 | **Daily Time Lines einbauen** (aus Ibos Indikator „Ibrahim - Daily Time Lines“, Original in [`sessions-indikator/archiv/ibrahim-daily-time-lines.pine`](sessions-indikator/archiv/ibrahim-daily-time-lines.pine)): senkrechte Linien über den ganzen Chart zu 5 Uhrzeiten, nur für heute. Werte wie im Original: 08:00 blau, 11:00 rot, 14:30 orange, 17:00 rot, 19:30 orange, Transparenz 80, Linienstärke 4 (1–5), Uhrzeiten und Farben einstellbar. Eigene Gruppe „Zeitlinien“ mit Schalter ein/aus, Zeitzone = „Session Timezone“ des Sessions-Indikators (Ibo: passt). Entschieden 08.12.2026: **nur heute** (wie Original), **keine Beschriftung**. | gebaut (1.2) |
 
+## Lux-IBO FVG Entry (`lux-ibo-fvg-entry/`) – neu, noch nicht bauen
+
+Basis: LuxAlgo „Fair Value Gap Absorption Indicator“ (Code **unverändert**, Lizenz CC BY-NC-SA 4.0: nicht verkaufen, „© LuxAlgo“ bleibt, Erweiterung unter derselben Lizenz). Erweiterung: bei jeder neuen FVG ein Einstiegsplan. Zeiteinheit M5 bis M15. Tests: [`lux-ibo-fvg-entry/tests.md`](lux-ibo-fvg-entry/tests.md).
+
+| Nr. | Punkt | Stand |
+|---|---|---|
+| 1 | **Limit:** einstellbar Kante oder Mitte der FVG (Test: Kante besser) | entschieden (08.12.2026) |
+| 2 | **SL** unter der FVG-Kerze + 0,05 × ATR(14): mittlere Kerze (K2) oder erste Kerze (K1)? Test 1: mit Kante gleich (M5) oder K2 besser (M10, M15) | Test gemacht, Entscheidung offen |
+| 3 | **TP:** nächstes Hoch (Short: Tief), mindestens 2:1 | entschieden |
+| 4 | **Ungültig:** neue FVG, FVG ganz gefüllt / Schluss darunter, TP vor Füllung, 2 Stunden ohne Füllung | entschieden |
+| 5 | **Alarme:** Plan, Limit gefüllt, ungültig | entschieden |
+| 6 | **Trend-Filter:** Test 1: H4 klar am besten, M15/H1 schlechter als ohne Filter | Test gemacht, Entscheidung offen |
+| 7 | **Tabelle** mit Statistik und Lot-Rechner (wie IFVG) | entschieden |
+
 ## Ibo IFVG-CISD (`ifvg-cisd/`)
 
 ### ~~Version 1.6~~ → gebaut 07.12.2026 (Basis 1.4.2), Datei [`ifvg-cisd/ibo-ifvg-cisd-1.6.pine`](ifvg-cisd/ibo-ifvg-cisd-1.6.pine), Details in [`ifvg-cisd/versionen.md`](ifvg-cisd/versionen.md)
