@@ -24,6 +24,14 @@ Alles, was wir uns vorgemerkt haben, an einer Stelle. Erledigtes ist durchgestri
 - M15 als eigenes Profil testen (mit Killzone-★), nur wenn der Test gut ist. **Teilergebnis 03.12.2026:** HTF 1.0 auf M15 mit FVG 0,2 × ATR statt 0,3 → 421 Signale mit Trend, +137 R (+0,33 R/Signal) statt +23,7 R; Details in `ifvg-cisd-htf/tests.md`. Als Profil „M15“ in HTF 1.1 aufnehmen (zusammen mit Issue #14).
 - Silber und Indizes testen.
 
+## TJR-Style Sessions (Session-Linien Asia / London / New York) – noch nicht im Repo
+
+Gesammelt 08.12.2026 (Ibo), **noch nicht bauen**, erst alles besprechen.
+
+| Nr. | Änderung | Stand |
+|---|---|---|
+| 1 | **Day Open** (wie bei „Open Lines“ von Nephew Sam): waagerechte Linie auf der Eröffnung der 00:00-Kerze, läuft 24 Stunden nach rechts, Beschriftung „Day Open“ am rechten Ende (wandert mit wie die Session-Labels), grün, ein-/ausschaltbar. Eigener Code, nicht aus dem Nephew-Sam-Skript übernommen. Offen: Uhrzeit (00:00 Wien oder 00:00 New York), wie viele Tage sichtbar, Linienstärke, Skript ins Repo legen? | besprechen |
+
 ## Ibo IFVG-CISD (`ifvg-cisd/`)
 
 ### ~~Version 1.6~~ → gebaut 07.12.2026 (Basis 1.4.2), Datei [`ifvg-cisd/ibo-ifvg-cisd-1.6.pine`](ifvg-cisd/ibo-ifvg-cisd-1.6.pine), Details in [`ifvg-cisd/versionen.md`](ifvg-cisd/versionen.md)
