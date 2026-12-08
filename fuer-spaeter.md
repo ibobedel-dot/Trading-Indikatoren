@@ -24,22 +24,6 @@ Alles, was wir uns vorgemerkt haben, an einer Stelle. Erledigtes ist durchgestri
 - M15 als eigenes Profil testen (mit Killzone-★), nur wenn der Test gut ist. **Teilergebnis 03.12.2026:** HTF 1.0 auf M15 mit FVG 0,2 × ATR statt 0,3 → 421 Signale mit Trend, +137 R (+0,33 R/Signal) statt +23,7 R; Details in `ifvg-cisd-htf/tests.md`. Als Profil „M15“ in HTF 1.1 aufnehmen (zusammen mit Issue #14).
 - Silber und Indizes testen.
 
-## Sessions-Indikator (`sessions-indikator/`) – ~~Version 1.1~~ → gebaut 08.12.2026, Datei [`sessions-indikator/archiv/tjr-style-sessions-1.1.pine`](sessions-indikator/archiv/tjr-style-sessions-1.1.pine)
-
-Gesammelt und gebaut 08.12.2026 (Ibo), heute aktuell: 1.2. Basis: [`sessions-indikator/archiv/tjr-style-sessions-1.0.pine`](sessions-indikator/archiv/tjr-style-sessions-1.0.pine).
-
-| Nr. | Änderung | Stand |
-|---|---|---|
-| 1 | **Day Open** (wie „Open Lines“ von Nephew Sam, eigener Code): waagerechte Linie auf der Eröffnung der Kerze um **00:00 Wiener Zeit** (wie Ibos Nephew-Sam-Einstellung GMT+1 / 0:00; mit Zeitzone Europe/Vienna stimmt es auch in der Sommerzeit), grün, Beschriftung „Day Open“ am rechten Ende. Einstellungen: ein/aus, Uhrzeit, **„Max. Linien“ (Standard 10)**, **„Linie verlängern (Stunden)“ (Standard 24)**, **„Linienstärke“ 1–4 (Standard 2 = so dick wie die Session-Linien)**, **„Schriftgröße“ winzig / klein / normal** (Standard winzig). | gebaut (1.1) |
-| 2 | **Session-Linien:** ein Regler für alle drei Sessions reicht – bleibt wie in 1.0 („Line Width“). | entschieden (08.12.2026), keine Änderung |
-
-### ~~Sessions-Indikator 1.2~~ → gebaut 08.12.2026, Datei [`sessions-indikator/tjr-style-sessions-1.2.pine`](sessions-indikator/tjr-style-sessions-1.2.pine)
-
-| Nr. | Änderung | Stand |
-|---|---|---|
-| 1 | ~~Session-Linien verlängerbar~~ – schon vorhanden („Extend Asia / London / NY (mins)“), bleibt wie es ist (Ibo, 08.12.2026). | erledigt, keine Änderung |
-| 2 | **Daily Time Lines einbauen** (aus Ibos Indikator „Ibrahim - Daily Time Lines“, Original in [`sessions-indikator/archiv/ibrahim-daily-time-lines.pine`](sessions-indikator/archiv/ibrahim-daily-time-lines.pine)): senkrechte Linien über den ganzen Chart zu 5 Uhrzeiten, nur für heute. Werte wie im Original: 08:00 blau, 11:00 rot, 14:30 orange, 17:00 rot, 19:30 orange, Transparenz 80, Linienstärke 4 (1–5), Uhrzeiten und Farben einstellbar. Eigene Gruppe „Zeitlinien“ mit Schalter ein/aus, Zeitzone = „Session Timezone“ des Sessions-Indikators (Ibo: passt). Entschieden 08.12.2026: **nur heute** (wie Original), **keine Beschriftung**. | gebaut (1.2) |
-
 ## Ibo IFVG-CISD (`ifvg-cisd/`)
 
 ### ~~Version 1.6~~ → gebaut 07.12.2026 (Basis 1.4.2), Datei [`ifvg-cisd/ibo-ifvg-cisd-1.6.pine`](ifvg-cisd/ibo-ifvg-cisd-1.6.pine), Details in [`ifvg-cisd/versionen.md`](ifvg-cisd/versionen.md)
