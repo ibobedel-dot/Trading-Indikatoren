@@ -24,13 +24,13 @@ Alles, was wir uns vorgemerkt haben, an einer Stelle. Erledigtes ist durchgestri
 - M15 als eigenes Profil testen (mit Killzone-★), nur wenn der Test gut ist. **Teilergebnis 03.12.2026:** HTF 1.0 auf M15 mit FVG 0,2 × ATR statt 0,3 → 421 Signale mit Trend, +137 R (+0,33 R/Signal) statt +23,7 R; Details in `ifvg-cisd-htf/tests.md`. Als Profil „M15“ in HTF 1.1 aufnehmen (zusammen mit Issue #14).
 - Silber und Indizes testen.
 
-## Sessions-Indikator (`sessions-indikator/`) – Version 1.1 sammeln
+## Sessions-Indikator (`sessions-indikator/`) – ~~Version 1.1~~ → gebaut 08.12.2026, Datei [`sessions-indikator/tjr-style-sessions-1.1.pine`](sessions-indikator/tjr-style-sessions-1.1.pine)
 
-Gesammelt 08.12.2026 (Ibo), **noch nicht bauen**, erst alles besprechen. Basis: [`sessions-indikator/tjr-style-sessions-1.0.pine`](sessions-indikator/tjr-style-sessions-1.0.pine).
+Gesammelt und gebaut 08.12.2026 (Ibo). Basis: [`sessions-indikator/archiv/tjr-style-sessions-1.0.pine`](sessions-indikator/archiv/tjr-style-sessions-1.0.pine).
 
 | Nr. | Änderung | Stand |
 |---|---|---|
-| 1 | **Day Open** (wie „Open Lines“ von Nephew Sam, eigener Code): waagerechte Linie auf der Eröffnung der Kerze um **00:00 Wiener Zeit** (wie Ibos Nephew-Sam-Einstellung GMT+1 / 0:00; mit Zeitzone Europe/Vienna stimmt es auch in der Sommerzeit), grün, Beschriftung „Day Open“ am rechten Ende. Einstellungen: ein/aus, Uhrzeit, **„Max. Linien“ (Standard 10)**, **„Linie verlängern (Stunden)“ (Standard 24)**, **„Linienstärke“ 1–4 (Standard 2 = so dick wie die Session-Linien)**, **„Schriftgröße“ winzig / klein / normal** (Standard winzig). | entschieden (08.12.2026) |
+| 1 | **Day Open** (wie „Open Lines“ von Nephew Sam, eigener Code): waagerechte Linie auf der Eröffnung der Kerze um **00:00 Wiener Zeit** (wie Ibos Nephew-Sam-Einstellung GMT+1 / 0:00; mit Zeitzone Europe/Vienna stimmt es auch in der Sommerzeit), grün, Beschriftung „Day Open“ am rechten Ende. Einstellungen: ein/aus, Uhrzeit, **„Max. Linien“ (Standard 10)**, **„Linie verlängern (Stunden)“ (Standard 24)**, **„Linienstärke“ 1–4 (Standard 2 = so dick wie die Session-Linien)**, **„Schriftgröße“ winzig / klein / normal** (Standard winzig). | gebaut (1.1) |
 | 2 | **Session-Linien:** ein Regler für alle drei Sessions reicht – bleibt wie in 1.0 („Line Width“). | entschieden (08.12.2026), keine Änderung |
 
 ## Ibo IFVG-CISD (`ifvg-cisd/`)
