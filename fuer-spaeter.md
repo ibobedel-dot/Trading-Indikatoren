@@ -43,6 +43,14 @@ Die Netto-Auswertung (Spread, Kommission, Drawdown) bleibt im Statistik-Werkzeug
 
 **Zu prüfen, sobald es einen Aufwärtstrend gibt:** Funktionieren die M5-Long-Signale dann so gut wie jetzt die Short-Signale? (Aktuell: Long −38 R, Short +232 R in einer Gold-Abwärtsphase.)
 
+### Version 1.6.1 – Änderungen sammeln (noch nicht bauen)
+
+Erst sammeln, dann alles zusammen bauen (Ibo, 08.12.2026).
+
+| Nr. | Änderung | Stand |
+|---|---|---|
+| 1 | **CISD-Schrift einstellbar wie die Linie:** neue Einstellung „CISD-Schrift Größe“ (winzig / klein / normal / groß, Standard winzig wie bisher). Hinweis: Pine kann Label-Schrift nicht fett machen, nur größer. Ein Schalter für beide (Linie + Schrift) wäre auch möglich – beim Bauen entscheiden. | gesammelt |
+
 ### Weitere Ideen
 1. Stufe 2 (ICT): **SMT-Divergenz** (NAS100/US500/US30, Gold/Silber)
 2. Stufe 2 (ICT): **HTF-Bias / Draw on Liquidity** (HTF-Indikator)
