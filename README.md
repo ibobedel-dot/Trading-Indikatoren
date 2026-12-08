@@ -11,8 +11,9 @@ Eigene TradingView-Indikatoren (Pine Script v6) für Pepperstone-Märkte. Schwer
 | **Ibo FVG-Zone** – Fortsetzung im Trend | [`fvg-zone/ibo-fvg-zone-1.0.pine`](fvg-zone/ibo-fvg-zone-1.0.pine) | M1 – H1 | Gold | in Test |
 | **Ibo LTF Entry System** | [`ltf-entry-system/ibo-ltf-entry-system-1.0.pine`](ltf-entry-system/ibo-ltf-entry-system-1.0.pine) | M1, M2, M5 | – | **in Nutzung** |
 | **TJR-Style Sessions** – Session-Hoch/-Tief | [`sessions-indikator/tjr-style-sessions-1.2.pine`](sessions-indikator/tjr-style-sessions-1.2.pine) | M1 – H1 | alle | **in Nutzung** |
+| **Lux-IBO FVG Entry** – Einstiegsplan an jeder FVG (Basis LuxAlgo) | [`lux-ibo-fvg-entry/`](lux-ibo-fvg-entry/) – noch keine Datei | M5 – M15 | Gold | in Planung |
 
-*in Nutzung* = läuft bei dir auf dem Chart · *in Test* = gebaut und auf Gold geprüft, wird beobachtet.
+*in Nutzung* = läuft bei dir auf dem Chart · *in Test* = gebaut und auf Gold geprüft, wird beobachtet · *in Planung* = besprochen und getestet, noch nicht gebaut.
 
 ## Aufbau des Repositories
 
