@@ -109,3 +109,28 @@ Wie Test 2 (M15, nach Kosten, rund um die Uhr), Zeitraum geteilt am **06.07.2026
 - H1 und H1 + H4 drehen von Plus auf Minus → nicht stabil.
 - H4 allein und Tag allein sind in beiden Hälften im Plus, aber schwächer als H4 + Tag.
 - → **Vorschlag für den Indikator:** M15, Trend-Filter H4 + Tag (beide in dieselbe Richtung), TP am nächsten Swing (mindestens 2:1), Limit an der Kante, SL unter der mittleren Kerze.
+
+## Test 4: Ideen gegen zu viele Verluste (Stand 08.12.2026)
+
+Basis = Test 3 (M15, H4 + Tag, Limit Kante, SL mittlere Kerze, TP Swing ≥ 2:1, nach Kosten 0,30 $). Je Idee eine Änderung, beide Hälften getrennt (Teilung 06.07.2026). „Treffer“ = Trade mit Gewinn nach Kosten (ein Break-even-Ausstieg zählt wegen der Kosten als kleiner Verlust).
+
+| Idee | 1. Hälfte | 2. Hälfte | **gesamt** | Treffer | längste Verlustserie | Rückgang |
+|---|---|---|---|---|---|---|
+| Basis | 102 · +50,1 R | 100 · +38,1 R | **+88,2 R** | 30 % | 11 / 9 | 11 / 19 R |
+| TP fest 1:1 | 80 · +8,3 R | 79 · +14,8 R | +23,1 R | **58 %** | **3 / 3** | 6 / 4 R |
+| TP fest 1,5:1 | 95 · +13,0 R | 91 · +21,3 R | +34,3 R | 48 % | 7 / 4 | 11 / 5 R |
+| Break-even ab 1R | 102 · +26,1 R | 100 · +31,8 R | +57,9 R | 22 % | 13 / 15 | 9 / 14 R |
+| **50 % bei 1R, Rest Break-even** | 102 · +19,0 R | 100 · +19,8 R | **+38,8 R** | **55 %** | **4 / 3** | **6 / 10 R** |
+| FVG ≥ 1,0 × ATR | 36 · −0,6 R | 20 · −2,3 R | −2,9 R | 30 % | 6 / 6 | – |
+| Sweep davor (10 Kerzen) | 34 · +35,2 R | 37 · +10,9 R | +46,1 R | 31 % | 9 / 7 | 9 / 7 R |
+| nur Killzone London / NY AM | 24 · +13,1 R | 31 · +7,0 R | +20,1 R | 36 % | 6 / 6 | 6 / 8 R |
+| Discount / Premium (≈ 1 Tag) | 32 · +14,1 R | 22 · +25,5 R | +39,6 R | 26 % | 9 / 8 | 9 / 8 R |
+| Displacement (mittlere Kerze ≥ 1 ATR) | 82 · +24,7 R | 71 · +22,2 R | +46,9 R | 29 % | 9 / 7 | 9 / 11 R |
+| Sweep + Discount/Premium | 16 · +20,9 R | 15 · +8,2 R | +29,2 R | 29 % | 5 / 7 | 5 / 7 R |
+
+**Ergebnis**
+- **Weniger Verluste geht nur über einen näheren Gewinn.** „50 % bei 1R, Rest auf Break-even“ hebt die Trefferquote von 30 % auf 55 %, die längste Verlustserie sinkt von 11 auf 4, der Rückgang auf 6–10 R – dafür etwa die Hälfte des Gewinns (+39 statt +88 R). In beiden Hälften fast gleich (+19 / +20 R).
+- TP fest 1:1: 58 % Treffer, nie mehr als 3 Verluste in Folge, aber nur +23 R.
+- Reiner Break-even ohne Teilgewinn macht es schlechter (mehr kleine Verluste, weniger Gewinn).
+- Zusatz-Filter (Sweep, Killzone, Discount/Premium) verbessern R pro Trade, lassen aber zu wenige Trades übrig (15–37 je Hälfte) und schwanken zwischen den Hälften. Größere FVGs (≥ 1 ATR) sind schlechter.
+- Displacement: gleich gut pro Trade, ein Viertel weniger Trades – kein klarer Vorteil.
