@@ -38,7 +38,7 @@ Gesammelt und gebaut 08.12.2026 (Ibo). Basis: [`sessions-indikator/archiv/tjr-st
 | Nr. | Änderung | Stand |
 |---|---|---|
 | 1 | ~~Session-Linien verlängerbar~~ – schon vorhanden („Extend Asia / London / NY (mins)“), bleibt wie es ist (Ibo, 08.12.2026). | erledigt, keine Änderung |
-| 2 | **Daily Time Lines einbauen** (aus Ibos Indikator „Ibrahim - Daily Time Lines“, Original in [`sessions-indikator/archiv/ibrahim-daily-time-lines.pine`](sessions-indikator/archiv/ibrahim-daily-time-lines.pine)): senkrechte Linien über den ganzen Chart zu 5 Uhrzeiten, nur für heute. Werte wie im Original: 08:00 blau, 11:00 rot, 14:30 orange, 17:00 rot, 19:30 orange, Transparenz 80, Linienstärke 4 (1–5), Uhrzeiten und Farben einstellbar. Vorschlag: eigene Gruppe „Zeitlinien“ mit Schalter ein/aus, Zeitzone = „Session Timezone“ des Sessions-Indikators. | besprechen |
+| 2 | **Daily Time Lines einbauen** (aus Ibos Indikator „Ibrahim - Daily Time Lines“, Original in [`sessions-indikator/archiv/ibrahim-daily-time-lines.pine`](sessions-indikator/archiv/ibrahim-daily-time-lines.pine)): senkrechte Linien über den ganzen Chart zu 5 Uhrzeiten, nur für heute. Werte wie im Original: 08:00 blau, 11:00 rot, 14:30 orange, 17:00 rot, 19:30 orange, Transparenz 80, Linienstärke 4 (1–5), Uhrzeiten und Farben einstellbar. Eigene Gruppe „Zeitlinien“ mit Schalter ein/aus, Zeitzone = „Session Timezone“ des Sessions-Indikators (Vorschlag, ohne Einwand). Entschieden 08.12.2026: **nur heute** (wie Original), **keine Beschriftung**. | entschieden |
 
 ## Ibo IFVG-CISD (`ifvg-cisd/`)
 
