@@ -14,7 +14,7 @@
 | 1.4.2 | Limit 2 Std., eigener Alarm „aggressiv jetzt“, Lot-Rechner, Rahmen durchgehend 1–3, Killzones farbig. |
 | 1.4.3 | HTF-Zone (D/H4/H1: Swing-Hoch/-Tief, offene FVG) im Label, Plan-Alarm und Tabelle; Zonen-Filter „Trend + Zone“ zuschaltbar (Standard aus). |
 | 1.5 | Statistik (netto, Drawdown, Serien, Geld, Aufschlüsselung, Monate, Hälften), Kapitalkurve, Strategie-Version für den Strategietester. |
-| 1.6 | Trendstreifen, H2 im Trend-Filter, Statistik und Long/Short in der Tabelle (Aufteilung zuschaltbar), Tabelle schaltbar, ★-Gründe im Label, SSL-/BSL-Linie am Sweep, CISD-Linie. |
+| 1.6 | Trendstreifen, H2 im Trend-Filter, Statistik und Long/Short in der Tabelle (Aufteilung zuschaltbar), Tabelle schaltbar, kurzes Label (★-Gründe im Tooltip, zuschaltbar im Label), SSL-/BSL-Linie am Sweep, CISD-Linie. |
 
 # Details und Tests je Version
 
@@ -28,10 +28,11 @@ Datei: `ibo-ifvg-cisd-1.6.pine` · Basis 1.4.2 · Zeitrahmen M2 und M5 · gebaut
 - **Statistik in der Tabelle** (Zeile „Statistik (… Tage, vor Kosten)“): `Aggressiv Anzahl · Trefferquote · R | Limit …` – zählt nur Alarm-Signale (folgt „Alarme ab Note“ und „Alarme nur in Killzones“), Limit nur wenn gefüllt, Kerze mit SL und TP zählt als SL
 - **Long / Short** in der Tabelle: Anzahl Signale und R je Richtung; mit „Long/Short nach Einstieg aufteilen“ (Standard aus) zwei Zeilen mehr mit aggressiv und Limit je Richtung
 - **Tabelle anzeigen** (ein/aus)
-- **Sweep sichtbar:** Label und Plan-Zeile nennen die ★-Gründe (Sweep, KZ, Disc/Prem, Disp, BPR), z. B. „iFVG LONG B ★★ · Sweep · Disp · RR 1.8“; bei Signalen mit Sweep gepunktete graue Linie am abgeholten Level mit „SSL“ (Long) bzw. „BSL“ (Short), auch auf M2 (Schalter „Sweep markieren“, Standard an); „Sweep verlangen“ heißt jetzt „Nur Signale mit Sweep“
+- **Kurzes Label:** nur Richtung, Note, ★ und RR, z. B. „LONG B ★★ 1.8“. Die ★-Gründe (Sweep, KZ, Disc/Prem, Disp, BPR) stehen im Tooltip (Maus über das Label) und in der Plan-Zeile der Tabelle; Schalter „★-Gründe im Label“ (Standard aus) zeigt sie zusätzlich im Label
+- **Sweep sichtbar:** bei Signalen mit Sweep gepunktete graue Linie am abgeholten Level mit „SSL“ (Long) bzw. „BSL“ (Short), auch auf M2 (Schalter „Sweep markieren“, Standard an); „Sweep verlangen“ heißt jetzt „Nur Signale mit Sweep“
 - **CISD sichtbar:** schwarze, durchgehende Linie auf der Eröffnung der mittleren FVG-Kerze, von dieser Kerze bis zur Signal-Kerze, rechts daneben „CISD“ (Schalter „CISD markieren“, Standard an; „CISD-Linie Stärke“ 1–4, Standard 1); Testfall Gold M5 27.11., 02:00 → Linie auf 3566,05
 - Datenfenster: zusätzlich „Tabelle: aggressiv / Limit / Long / Short (R)“
-- 33 Einstellungen
+- 34 Einstellungen
 
 **Kontrolle (Gold, Standard-Einstellung, vor Kosten)** – die Tabellen-Statistik trifft die Werte aus dem CISD-Test:
 

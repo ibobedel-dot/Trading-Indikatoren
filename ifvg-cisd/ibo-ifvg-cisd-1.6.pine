@@ -33,7 +33,7 @@ indicator("Ibo IFVG-CISD 1.6", shorttitle = "Ibo IFVG 1.6", overlay = true, max_
 // Alle Signale nur auf Kerzenschluss.
 // =====================================================================
 
-// ---------- Eingaben (33) ----------
+// ---------- Eingaben (34) ----------
 string G_P = "Profil"
 string profIn = input.string("Auto", "Profil", options = ["Auto", "M2", "M5", "manuell"], group = G_P, tooltip = "Auto: M2-Werte auf M1–M3, sonst M5-Werte. M2: Mindest-RR 2,5, FVG 0,4 × ATR, Sweep ohne ★. M5: Mindest-RR 1,5 und FVG 0,3 × ATR. manuell: Werte aus 'Setup'.")
 
@@ -61,6 +61,7 @@ bool alAgg = input.bool(true, "Alarm: aggressiver Einstieg", group = G_A, toolti
 string G_D = "Anzeige"
 bool showAgg = input.bool(true, "Aggressiven Einstieg anzeigen", group = G_D, tooltip = "Dreieck auf der Signal-Kerze und Zusatz im Alarm. Die Auswertung im Datenfenster läuft immer.")
 bool showFrame = input.bool(true, "IFVG-Rahmen anzeigen", group = G_D, tooltip = "Durchgehender lila Rahmen genau um die invertierte FVG – ohne Füllung, damit FVG-Indikatoren (z. B. Nephew Sam) sichtbar bleiben. Stärke unter „Rahmen-Stärke“.")
+bool lblWhy = input.bool(false, "★-Gründe im Label", group = G_D, tooltip = "Aus: kurzes Label (z. B. „LONG B ★★ 1.8“), die Gründe stehen im Tooltip (Maus über das Label) und in der Plan-Zeile der Tabelle. An: Gründe zusätzlich direkt im Label.")
 bool showSwMk = input.bool(true, "Sweep markieren", group = G_D, tooltip = "Gepunktete Linie am abgeholten Level mit SSL (Long) bzw. BSL (Short), nur bei Signalen mit Sweep – auch auf M2, wo der Sweep keinen ★ gibt.")
 bool showCisd = input.bool(true, "CISD markieren", group = G_D, tooltip = "Schwarze Linie auf der Eröffnung der mittleren FVG-Kerze (CISD-Level) bis zur Signal-Kerze, rechts daneben „CISD“.")
 int cisdW = input.int(1, "CISD-Linie Stärke", minval = 1, maxval = 4, group = G_D)
@@ -231,8 +232,12 @@ f_why(Sig g) =>
         w += " · BPR"
     w
 
+f_tip(Sig g) =>
+    string w = f_why(g)
+    "iFVG " + (g.dir == 1 ? "LONG" : "SHORT") + " · Note " + f_grade(g.stars) + (g.stars > 0 ? " " + str.repeat("★", g.stars) : "") + (g.wt ? "" : " · gegen den Trend") + "\n★-Gründe: " + (w == "" ? "keine" : str.substring(w, 3)) + "\nLimit " + f_px(g.consE) + " · SL " + f_px(g.sl) + " · TP " + f_px(g.tp) + " · RR " + str.tostring(g.rrC, "#.#") + "\nSweep = Liquidität abgeholt · KZ = Killzone · Disc/Prem = Discount/Premium · Disp = große Signal-Kerze · BPR = überlappende FVG"
+
 f_lbl(Sig g) =>
-    string t = (g.wt ? "" : "⚠ ") + "iFVG " + (g.dir == 1 ? "LONG " : "SHORT ") + f_grade(g.stars) + (g.stars > 0 ? " " + str.repeat("★", g.stars) : "") + f_why(g) + " · RR " + str.tostring(g.rrC, "#.#")
+    string t = (g.wt ? "" : "⚠ ") + (g.dir == 1 ? "LONG " : "SHORT ") + f_grade(g.stars) + (g.stars > 0 ? " " + str.repeat("★", g.stars) : "") + (lblWhy ? f_why(g) : "") + " " + str.tostring(g.rrC, "#.#")
     if g.aState == 2 or g.cState >= 2
         string kTxt = "K " + (g.cState == 3 ? "–" : g.cState == 2 ? f_res(g.cRes) : "…")
         t := t + "\n" + (showAgg ? "A " + (g.aState == 2 ? f_res(g.aRes) : "…") + "  " : "") + kTxt
@@ -471,7 +476,7 @@ f_draw(Sig g) =>
     g.lnT := line.new(bar_index, g.tp, bar_index + 1, g.tp, color = color.green)
     g.lnC := line.new(bar_index, g.consE, bar_index + 1, g.consE, color = color.gray, style = line.style_dashed)
     g.nearArmed := (isL ? close - g.consE : g.consE - close) > NEARATR * atr
-    g.lb := label.new(bar_index, isL ? low : high, f_lbl(g), style = isL ? label.style_label_up : label.style_label_down, color = g.wt ? color.new(color.blue, 30) : color.new(color.gray, 40), textcolor = color.white, size = size.tiny)
+    g.lb := label.new(bar_index, isL ? low : high, f_lbl(g), style = isL ? label.style_label_up : label.style_label_down, color = g.wt ? color.new(color.blue, 30) : color.new(color.gray, 40), textcolor = color.white, size = size.tiny, tooltip = f_tip(g))
     if showSwMk and g.sweep and not na(g.swLvl) and g.swFrom < g.swTo
         g.lnSw := line.new(g.swFrom, g.swLvl, g.swTo, g.swLvl, color = color.gray, style = line.style_dotted, width = 1)
         g.lbSw := label.new(g.swFrom, g.swLvl, isL ? "SSL" : "BSL", style = label.style_label_right, color = color.new(color.white, 100), textcolor = color.gray, size = size.tiny)
@@ -613,6 +618,7 @@ if newBull or newBear
             g.bpr := true
             g.stars += 1
             label.set_text(g.lb, f_lbl(g))
+            label.set_tooltip(g.lb, f_tip(g))
         m -= 1
 
 // =====================================================================
