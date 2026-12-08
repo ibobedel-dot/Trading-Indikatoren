@@ -357,7 +357,7 @@ Kontrolle: „Unsere“ trifft die früheren Tests (+194 R auf M5, +111 R auf M2
 
 ## Trend-Filter: „Auto“ oder H1 (Stand 08.12.2026)
 
-Frage: Der iFVG-HTF hat beim Trend-Filter „Auto“ (Filter-Zeitrahmen passt sich dem Chart an), 1.6 nicht. In 1.6 ist der Filter für M2 und M5 auf H1 abgestimmt und getestet (H1 schlägt M15, H2 und H4, siehe oben), ein „Auto“ würde auf beiden Zeitrahmen ohnehin H1 wählen.
+Frage: Der iFVG-HTF hat beim Trend-Filter „Auto“ (Filter-Zeitrahmen passt sich dem Chart an), 1.6 nicht. In 1.6 ist der Filter für M2 und M5 auf H1 abgestimmt und getestet (H1 schlägt H2 und H4, siehe „H2 als Trend-Filter“), ein „Auto“ würde auf beiden Zeitrahmen ohnehin H1 wählen.
 → **Entscheidung (08.12.2026, Ibo): bei H1 bleiben, kein „Auto“.**
 
 ## Nur Shorts bei H1 und H4 abwärts (Stand 08.12.2026)
