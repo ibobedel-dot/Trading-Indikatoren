@@ -86,4 +86,26 @@ Testskript „Lux-IBO Test 2 (M15 + HTF-Trend)“ (privat, danach löschen). Gol
 - H1 als Filter ist auch hier schwach.
 - Nur 08–22 Uhr: pro Trade besser (+0,55 R), aber insgesamt weniger (+66 statt +88 R) – auch die Nacht-FVGs bringen Gewinn.
 - ≈ 0,65 Trades pro Tag (≈ 14 im Monat) mit H4 + Tag rund um die Uhr.
-- Vorsicht: H4 + Tag wurde aus 6 Filtern als bester gewählt – Blick im Nachhinein. Nur Gold, eine Phase von ≈ 10 Monaten. Prüfung auf zwei Hälften steht noch aus.
+- Vorsicht: H4 + Tag wurde aus 6 Filtern als bester gewählt – Blick im Nachhinein. Nur Gold, eine Phase von ≈ 10 Monaten. Prüfung auf zwei Hälften: siehe Test 3.
+
+## Test 3: zwei Hälften (Stand 08.12.2026)
+
+Wie Test 2 (M15, nach Kosten, rund um die Uhr), Zeitraum geteilt am **06.07.2026**: 1. Hälfte ≈ Februar bis Anfang Juli, 2. Hälfte ≈ Juli bis Dezember.
+
+| TP | Trend | 1. Hälfte | 2. Hälfte |
+|---|---|---|---|
+| Swing ≥ 2:1 | aus | 344 · 23 % · −0,3 R · 0,00 · Rückgang 39 R | 342 · 25 % · +48,8 R · +0,14 · Rückgang 53 R |
+| Swing ≥ 2:1 | H1 | 174 · +19,2 R · +0,11 | 181 · −5,2 R · −0,03 |
+| Swing ≥ 2:1 | H4 | 166 · 28 % · +50,7 R · +0,31 · Rückgang 19 R | 173 · 27 % · +30,8 R · +0,18 · Rückgang 36 R |
+| Swing ≥ 2:1 | Tag | 165 · +25,2 R · +0,15 | 171 · +43,0 R · +0,25 |
+| **Swing ≥ 2:1** | **H4 + Tag** | **102 · 30 % · +50,1 R · +0,49 · Rückgang 11 R · Serie 11** | **100 · 30 % · +38,1 R · +0,38 · Rückgang 19 R · Serie 9** |
+| Swing ≥ 2:1 | H1 + H4 | 99 · +37,1 R · +0,37 | 113 · −4,5 R · −0,04 |
+| fest 2:1 | H4 + Tag | 98 · 40 % · +16,9 R · +0,17 | 94 · 43 % · +23,2 R · +0,25 |
+| fest 3:1 | H4 + Tag | 102 · 30 % · +19,8 R · +0,19 | 102 · 33 % · +30,9 R · +0,30 |
+
+**Ergebnis**
+- **H4 + Tag mit Swing-TP hält in beiden Hälften:** +50 R und +38 R, je etwa 100 Trades, Trefferquote beide 30 %, Rückgang 11 bzw. 19 R. Die beste Variante in der 1. Hälfte und die zweitbeste in der 2. Hälfte.
+- Ohne Filter: 1. Hälfte ±0, 2. Hälfte +49 R – der Gewinn ohne Filter hängt an einer Phase.
+- H1 und H1 + H4 drehen von Plus auf Minus → nicht stabil.
+- H4 allein und Tag allein sind in beiden Hälften im Plus, aber schwächer als H4 + Tag.
+- → **Vorschlag für den Indikator:** M15, Trend-Filter H4 + Tag (beide in dieselbe Richtung), TP am nächsten Swing (mindestens 2:1), Limit an der Kante, SL unter der mittleren Kerze.
