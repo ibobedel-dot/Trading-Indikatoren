@@ -21,3 +21,13 @@ Basis ist der LuxAlgo-Indikator „Fair Value Gap Absorption Indicator“. Sein 
 | 7 | **Tabelle** mit Statistik und Lot-Rechner (wie IFVG) | entschieden |
 
 **Vorschlag nach Test 1–3** (noch zu bestätigen): Chart **M15**, Trend-Filter **H4 + Tag in dieselbe Richtung** (in beiden Hälften stabil, nach Kosten +88 R in ≈ 310 Tagen, 0,44 R pro Trade, Rückgang 19 R), TP am nächsten Swing (mindestens 2:1), Limit an der Kante (Mitte wählbar), SL unter der mittleren Kerze (K1 wählbar).
+
+## Nächster Test (in Besprechung, noch nicht testen): HTF-FVG + Einstieg auf M2–M5
+
+Idee (Ibo, 08.12.2026): FVG vom höheren Zeitrahmen (**M15 oder H1**) als Zone, Einstieg auf **M2 bis M5**, Trend-Filter **M15 / H1 / H2 / H4** – beste Kombination finden. Einstieg in der Zone, drei Auslöser:
+
+1. **Strukturbruch** auf M2/M5 (Schluss über dem Hoch der letzten Kerzen, Short spiegelverkehrt)
+2. **IFVG + CISD** auf M2/M5 wie in Ibo IFVG-CISD 1.6 (gegenläufige LTF-FVG wird invertiert, Schluss über der Eröffnung der mittleren Kerze)
+3. **Neue LTF-FVG** in Trendrichtung bildet sich innerhalb der HTF-FVG
+
+Rahmenbedingungen: offen, siehe Fragen im Chat. Erst testen, wenn Ibo „testen“ sagt.
