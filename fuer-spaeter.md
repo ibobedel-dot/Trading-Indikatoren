@@ -30,7 +30,7 @@ Gesammelt 08.12.2026 (Ibo), **noch nicht bauen**, erst alles besprechen. Basis: 
 
 | Nr. | Änderung | Stand |
 |---|---|---|
-| 1 | **Day Open** (wie „Open Lines“ von Nephew Sam, eigener Code): waagerechte Linie auf der Eröffnung der Kerze um **00:00 Wiener Zeit** (wie Ibos Nephew-Sam-Einstellung GMT+1 / 0:00; mit Zeitzone Europe/Vienna stimmt es auch in der Sommerzeit), grün, Beschriftung „Day Open“ am rechten Ende. Einstellungen: ein/aus, Uhrzeit, **„Max. Linien“ (Standard 10)**, **„Linie verlängern (Stunden)“ (Standard 24)**, **„Linienstärke“ 1–4**, **„Schriftgröße“ winzig / klein / normal** (Standard winzig). | entschieden (08.12.2026) |
+| 1 | **Day Open** (wie „Open Lines“ von Nephew Sam, eigener Code): waagerechte Linie auf der Eröffnung der Kerze um **00:00 Wiener Zeit** (wie Ibos Nephew-Sam-Einstellung GMT+1 / 0:00; mit Zeitzone Europe/Vienna stimmt es auch in der Sommerzeit), grün, Beschriftung „Day Open“ am rechten Ende. Einstellungen: ein/aus, Uhrzeit, **„Max. Linien“ (Standard 10)**, **„Linie verlängern (Stunden)“ (Standard 24)**, **„Linienstärke“ 1–4 (Standard 2 = so dick wie die Session-Linien)**, **„Schriftgröße“ winzig / klein / normal** (Standard winzig). | entschieden (08.12.2026) |
 | 2 | **Session-Linien:** ein Regler für alle drei Sessions reicht – bleibt wie in 1.0 („Line Width“). | entschieden (08.12.2026), keine Änderung |
 
 ## Ibo IFVG-CISD (`ifvg-cisd/`)
