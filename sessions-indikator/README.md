@@ -1,14 +1,27 @@
 # Sessions-Indikator (TJR-Style Sessions)
 
-Zeichnet Hoch und Tief der Sessions **Asia** (rot), **London** (hellblau) und **New York AM** (orange) als Linien, die Beschriftung („Asia High“, „London Low“ …) wandert mit dem rechten Linienende. Zeiten in Wiener Zeit, mit „Carry“-Fenster nach jeder Session. Ab 1.1 zusätzlich der **Day Open**, ab 1.2 die **Zeitlinien**, ab 1.3 der **Weekly Open**.
+Zeichnet Hoch und Tief der Sessions **Asia** (rot), **London** (hellblau) und **New York AM** (orange) als Linien, die Beschriftung („Asia High“, „London Low“ …) wandert mit dem rechten Linienende. Zeiten in Wiener Zeit, mit „Carry“-Fenster nach jeder Session. Ab 1.1 zusätzlich der **Day Open**, ab 1.2 die **Zeitlinien**, ab 1.3 der **Weekly Open**, ab 1.4 sind die Session-Linien schaltbar.
 
 | Datei | Version | Status |
 |---|---|---|
-| [`tjr-style-sessions-1.3.pine`](tjr-style-sessions-1.3.pine) | 1.3 – Weekly Open, Pine v6 | **aktuell** |
+| [`tjr-style-sessions-1.4.pine`](tjr-style-sessions-1.4.pine) | 1.4 – Session-Linien an/aus | **aktuell** |
+| [`archiv/tjr-style-sessions-1.3.pine`](archiv/tjr-style-sessions-1.3.pine) | 1.3 – Weekly Open, Pine v6 | archiviert |
 | [`archiv/tjr-style-sessions-1.2.pine`](archiv/tjr-style-sessions-1.2.pine) | 1.2 – Zeitlinien | archiviert |
 | [`archiv/tjr-style-sessions-1.1.pine`](archiv/tjr-style-sessions-1.1.pine) | 1.1 – Day Open | archiviert |
 | [`archiv/tjr-style-sessions-1.0.pine`](archiv/tjr-style-sessions-1.0.pine) | 1.0 – Ibos Stand vom 08.12.2026, unverändert übernommen (Pine v5) | archiviert |
 | [`archiv/ibrahim-daily-time-lines.pine`](archiv/ibrahim-daily-time-lines.pine) | Ibos Indikator „Ibrahim - Daily Time Lines“ (Original, Pine v6), in 1.2 aufgegangen | archiviert |
+
+## 1.4 (12.12.2026)
+
+**Session Highs/Lows schaltbar**, neue Gruppe „Sessions“ ganz oben. Day Open, Weekly Open und Zeitlinien sind davon unabhängig.
+
+| Einstellung (Gruppe „Sessions“) | Standard |
+|---|---|
+| Session Highs/Lows anzeigen | an |
+| Asia / London / New York (einzeln) | alle an |
+| Nur bis Timeframe (Minuten), 0 = immer | 60 (bis H1 sichtbar, ab H4 aus) |
+
+In TradingView gespeichert als „TJR-Style Sessions 1.4“.
 
 ## 1.3 (12.12.2026)
 
