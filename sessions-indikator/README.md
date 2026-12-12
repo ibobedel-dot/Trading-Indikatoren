@@ -1,13 +1,29 @@
 # Sessions-Indikator (TJR-Style Sessions)
 
-Zeichnet Hoch und Tief der Sessions **Asia** (rot), **London** (hellblau) und **New York AM** (orange) als Linien, die Beschriftung („Asia High“, „London Low“ …) wandert mit dem rechten Linienende. Zeiten in Wiener Zeit, mit „Carry“-Fenster nach jeder Session. Ab 1.1 zusätzlich der **Day Open**, ab 1.2 die **Zeitlinien**.
+Zeichnet Hoch und Tief der Sessions **Asia** (rot), **London** (hellblau) und **New York AM** (orange) als Linien, die Beschriftung („Asia High“, „London Low“ …) wandert mit dem rechten Linienende. Zeiten in Wiener Zeit, mit „Carry“-Fenster nach jeder Session. Ab 1.1 zusätzlich der **Day Open**, ab 1.2 die **Zeitlinien**, ab 1.3 der **Weekly Open**.
 
 | Datei | Version | Status |
 |---|---|---|
-| [`tjr-style-sessions-1.2.pine`](tjr-style-sessions-1.2.pine) | 1.2 – Zeitlinien | **aktuell** |
+| [`tjr-style-sessions-1.3.pine`](tjr-style-sessions-1.3.pine) | 1.3 – Weekly Open, Pine v6 | **aktuell** |
+| [`archiv/tjr-style-sessions-1.2.pine`](archiv/tjr-style-sessions-1.2.pine) | 1.2 – Zeitlinien | archiviert |
 | [`archiv/tjr-style-sessions-1.1.pine`](archiv/tjr-style-sessions-1.1.pine) | 1.1 – Day Open | archiviert |
 | [`archiv/tjr-style-sessions-1.0.pine`](archiv/tjr-style-sessions-1.0.pine) | 1.0 – Ibos Stand vom 08.12.2026, unverändert übernommen (Pine v5) | archiviert |
 | [`archiv/ibrahim-daily-time-lines.pine`](archiv/ibrahim-daily-time-lines.pine) | Ibos Indikator „Ibrahim - Daily Time Lines“ (Original, Pine v6), in 1.2 aufgegangen | archiviert |
+
+## 1.3 (12.12.2026)
+
+**Weekly Open**, gebaut wie der Day Open: gelbe Linie auf der Eröffnung der ersten Kerze der Woche in der „Session Timezone“ (bei Gold Montag 00:00 Wien; nach Feiertagen die erste Kerze der Woche, z. B. Dienstag), läuft nach rechts, Beschriftung „Weekly Open“ am Linienende.
+
+| Einstellung (Gruppe „Weekly Open“) | Auswahl | Standard |
+|---|---|---|
+| Weekly Open anzeigen | an / aus | an |
+| Max. Linien | 1–52 | 8 (Wochen) |
+| Linie verlängern (Stunden) | 1–336 | 120 (Mo–Fr) |
+| Linienstärke | 1–6 | 2 |
+| Schriftgröße | winzig / klein / normal | winzig |
+| Farbe | frei | gelb |
+
+Außerdem von Pine v5 auf **Pine v6** gehoben (keine Änderung am Verhalten nötig). Test Gold H1 (Pepperstone): Weekly Open jede Woche Montag 00:00 Wien, z. B. 07.12.2026 auf 3789,87.
 
 ## 1.2 (08.12.2026)
 
