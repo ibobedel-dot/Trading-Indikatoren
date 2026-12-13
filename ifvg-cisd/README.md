@@ -1,28 +1,30 @@
 # Ibo IFVG-CISD
 
 ICT-Modell **Inversion Fair Value Gap + CISD** (Umkehrsignal) für **M2 und M5** auf Gold (Pine Script v6).
-**Status: in Nutzung** · aktuelle Version **1.6**
+**Status:** 1.6 in Nutzung, **1.6.1 in Test** · aktuelle Version **1.6.1**
 
 | Datei | Wofür |
 |---|---|
-| [`ibo-ifvg-cisd-1.6.pine`](ibo-ifvg-cisd-1.6.pine) | **Der Indikator** (in TradingView „Ibo IFVG-CISD 1.6“) |
+| [`ibo-ifvg-cisd-1.6.1.pine`](ibo-ifvg-cisd-1.6.1.pine) | **Der Indikator** (in TradingView „Ibo IFVG-CISD 1.6.1“) |
 | [`ibo-ifvg-cisd-1.5.pine`](ibo-ifvg-cisd-1.5.pine) | Statistik / Prüfwerkzeug (gleiche Signale, netto nach Kosten) |
 | [`ibo-ifvg-cisd-1.5-strategie.pine`](ibo-ifvg-cisd-1.5-strategie.pine) | Strategietester (gleiche Signale als Orders) |
 | [`trade-journal-vorlage.csv`](trade-journal-vorlage.csv) | Vorlage für deine Trade-Notizen (Excel, Semikolon) |
-| [`archiv/`](archiv/) | ältere Versionen 1.0 – 1.4.2 und 1.4.3 (Alternative mit HTF-Zone, nicht genutzt) |
+| [`archiv/`](archiv/) | ältere Versionen 1.0 – 1.6 und 1.4.3 (Alternative mit HTF-Zone, nicht genutzt) |
 | [`versionen.md`](versionen.md) | alle Änderungen und Tests je Version |
 
 ## So funktioniert es (Long, Short spiegelverkehrt)
 1. Eine bärische FVG wird gemerkt (ab Mindestgröße).
-2. **Signal:** Eine Kerze schließt über der FVG-Oberkante und über der Eröffnung ihrer mittleren Kerze (CISD), innerhalb von 10 Kerzen. Das ist der **aggressive Einstieg** (eigener Alarm).
+2. **Signal:** Eine Kerze schließt über der FVG-Oberkante und über der Eröffnung ihrer mittleren Kerze (CISD; auf M5 mit 0,2 × ATR Toleranz), innerhalb von 10 Kerzen. Das ist der **aggressive Einstieg** (eigener Alarm).
 3. **Plan:** Limit an der IFVG beim Rücklauf (gilt 2 Stunden), mit Alarmen „Plan“ · „nahe“ · „gefüllt / ungültig“.
 4. **SL** unter dem Tief der Bewegung, **TP** am nächsten Swing (Mindest-RR).
-5. **★ Bestätigungen** (keine Hürden): Sweep, Killzone, Premium/Discount, Displacement, BPR → Note A / B / C.
-6. **Trend-Filter** (Standard H1): Signale gegen den Trend sind grau und lösen keinen Alarm aus.
+5. **Setup-Stufe:** A+ (2–3 Bestätigungen), A (1), B (0). M5: Killzone, neue FVG, Displacement. M2: Disc/Prem, Displacement, neue FVG. Alarme Standard ab A.
+6. **Trend-Filter** (Standard H1) **und M15-FVG:** Ein Signal braucht den Trend und eine offene M15-FVG in Signalrichtung, die das Extrem der Bewegung erreicht hat. Sonst grau ohne Alarm.
 
 Profil „Auto“: M1–M3 → M2-Profil, sonst M5-Profil. Trend-Filter M5, M15, H1, H2 oder H4. Dazu: lila Rahmen um die IFVG (Linienart/Stärke einstellbar), Lot-Rechner in der Tabelle, farbige Killzones (zuschaltbar).
 
-**Neu in 1.6 (Anzeige, Signale unverändert):** Trendstreifen am unteren Rand · Statistik und Long/Short in der Tabelle (nur Alarm-Signale, vor Kosten; Aufteilung nach Einstieg zuschaltbar) · Tabelle ein-/ausschaltbar · Label nennt die ★-Gründe (z. B. „B ★★ · Sweep · Disp“) · gepunktete SSL-/BSL-Linie am abgeholten Level · schwarze CISD-Linie auf der Eröffnung der mittleren FVG-Kerze.
+**Neu in 1.6.1:** M15-FVG-Regel (Zone zuschaltbar) · Stufen A+/A/B statt Sterne · FVG-Bestätigung statt BPR · CISD-Toleranz auf M5 · CISD-Schrift wächst mit der Linie. Ergebnis im Test: etwa ein Drittel der Alarme, gleich viel R (siehe `versionen.md`).
+
+**Neu in 1.6 (Anzeige):** Trendstreifen am unteren Rand · Statistik und Long/Short in der Tabelle (nur Alarm-Signale, vor Kosten; Aufteilung nach Einstieg zuschaltbar) · Tabelle ein-/ausschaltbar · Label nennt die ★-Gründe (z. B. „B ★★ · Sweep · Disp“) · gepunktete SSL-/BSL-Linie am abgeholten Level · schwarze CISD-Linie auf der Eröffnung der mittleren FVG-Kerze.
 
 ## Ergebnisse (Gold, vor Kosten, nur Signale mit Trend)
 - **M5** (≈ 106 Tage): +178 R · **M2** (≈ 43 Tage): +113 R – das war eine Abwärtsphase von Gold.
