@@ -36,7 +36,7 @@ Gesammelt und gebaut 08.12.2026 (Ibo), heute aktuell: 1.2. Basis: [`sessions-ind
 
 ## Ibo IFVG-CISD (`ifvg-cisd/`)
 
-### ~~Version 1.6~~ → gebaut 07.12.2026 (Basis 1.4.2), Datei [`ifvg-cisd/ibo-ifvg-cisd-1.6.pine`](ifvg-cisd/ibo-ifvg-cisd-1.6.pine), Details in [`ifvg-cisd/versionen.md`](ifvg-cisd/versionen.md)
+### ~~Version 1.6~~ → gebaut 07.12.2026 (Basis 1.4.2), Datei [`ifvg-cisd/archiv/ibo-ifvg-cisd-1.6.pine`](ifvg-cisd/archiv/ibo-ifvg-cisd-1.6.pine), Details in [`ifvg-cisd/versionen.md`](ifvg-cisd/versionen.md)
 
 | Nr. | Idee | Entscheidung |
 |---|---|---|
@@ -53,6 +53,17 @@ Die Netto-Auswertung (Spread, Kommission, Drawdown) bleibt im Statistik-Werkzeug
 
 **Zu prüfen, sobald es einen Aufwärtstrend gibt:** Funktionieren die M5-Long-Signale dann so gut wie jetzt die Short-Signale? (Aktuell: Long −38 R, Short +232 R in einer Gold-Abwärtsphase.)
 
+### ~~Version 1.6.1~~ → gebaut 13.12.2026 (Basis 1.6), Datei [`ifvg-cisd/ibo-ifvg-cisd-1.6.1.pine`](ifvg-cisd/ibo-ifvg-cisd-1.6.1.pine), Details in [`ifvg-cisd/versionen.md`](ifvg-cisd/versionen.md) und Issue #25
+
+| Nr. | Änderung | Stand |
+|---|---|---|
+| 1 | **CISD-Schrift wächst mit der Linie:** „CISD-Linie Stärke“ 1–3 steuert Linie und Schrift (1 = winzig, 2 = klein, 3 = normal). | gebaut |
+| 2 | **FVG-Bestätigung** auf M5 und M2: neue FVG in Signalrichtung auf der Signal-Kerze oder den 2 Kerzen danach (mit oder ohne Überlappung), ersetzt BPR. | gebaut |
+| 3 | ~~RSI-Stern~~ – im Test innerhalb M15-FVG ohne Nutzen. | gestrichen (13.12.2026) |
+| 4 | **M15-FVG-Regel fest** (M5 und M2): Signal zählt nur, wenn das 20-Kerzen-Extrem eine offene M15-FVG in Signalrichtung erreicht hat (überrannt zählt). Sonst grau ohne Alarm. Auslösende Zone zuschaltbar (Standard aus). | gebaut |
+| 5 | **CISD-Toleranz 0,2 × ATR** fest, nur M5-Profil. | gebaut |
+| 6 | **Stufen statt Sterne:** A+ (2–3 Bestätigungen), A (1), B (0). M5: Killzone, FVG, Displacement. M2: Disc/Prem, Displacement, FVG. Sweep nur noch als Linie. Alarme Standard ab A. | gebaut |
+
 ### Weitere Ideen
 1. Stufe 2 (ICT): **SMT-Divergenz** (NAS100/US500/US30, Gold/Silber)
 2. Stufe 2 (ICT): **HTF-Bias / Draw on Liquidity** (HTF-Indikator)
@@ -60,7 +71,7 @@ Die Netto-Auswertung (Spread, Kommission, Drawdown) bleibt im Statistik-Werkzeug
 4. ~~Lot-Rechner~~ → erledigt in 1.4.2
 5. IFVG-CISD auf **M1** abstimmen (aktuell negativ)
 6. IFVG-CISD in den **LTF-Indikator** einbauen, wenn bewährt
-7. **News-Filter**
+7. ~~**News-Filter**~~ → nicht nötig, Ibo prüft News-Zeiten im Wirtschaftskalender (13.12.2026)
 8. ~~Strategie-Version~~ → erledigt in 1.5
 9. ~~ICT-Killzones farbig~~ → erledigt in 1.4.2 (Asia rot, London hellblau, NY AM orange, NY PM dunkelblau)
 10. ~~Drawdown-Zähler~~ → erledigt in 1.5: im IFVG-CISD: größter Rückgang zwischendurch (in R) und längste Verlustserie (Anzahl Trades) im Datenfenster
