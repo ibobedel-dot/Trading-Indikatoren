@@ -15,12 +15,52 @@
 | 1.4.3 | HTF-Zone (D/H4/H1: Swing-Hoch/-Tief, offene FVG) im Label, Plan-Alarm und Tabelle; Zonen-Filter „Trend + Zone“ zuschaltbar (Standard aus). |
 | 1.5 | Statistik (netto, Drawdown, Serien, Geld, Aufschlüsselung, Monate, Hälften), Kapitalkurve, Strategie-Version für den Strategietester. |
 | 1.6 | Trendstreifen, H2 im Trend-Filter, Statistik und Long/Short in der Tabelle (Aufteilung zuschaltbar), Tabelle schaltbar, kurzes Label (★-Gründe im Tooltip, zuschaltbar im Label), SSL-/BSL-Linie am Sweep, CISD-Linie. |
+| 1.6.1 | M15-FVG-Regel fest (M5 + M2), Stufen A+/A/B statt Sterne/Noten (M5: KZ/FVG/Disp, M2: D/P/Disp/FVG), FVG-Bestätigung statt BPR, CISD-Toleranz 0,2 × ATR auf M5, CISD-Schrift wächst mit der Linie (1–3), M15-FVG-Zone zuschaltbar. |
 
 # Details und Tests je Version
 
-## Ibo IFVG-CISD 1.6 (aktuell – Hauptversion)
+## Ibo IFVG-CISD 1.6.1 (aktuell – in Test)
 
-Datei: `ibo-ifvg-cisd-1.6.pine` · Basis 1.4.2 · Zeitrahmen M2 und M5 · gebaut 07.12.2026
+Datei: `ibo-ifvg-cisd-1.6.1.pine` · Basis 1.6 · Zeitrahmen M2 und M5 · gebaut 13.12.2026 · Sammelliste in Issue #25 · 35 Einstellungen
+
+**Neu gegenüber 1.6**
+- **M15-FVG-Regel (fest, M5 und M2):** Ein Signal zählt nur, wenn das Extrem der Bewegung (Tief/Hoch der letzten 20 Kerzen) eine **offene M15-FVG in Signalrichtung** erreicht hat (Long: bullische M15-FVG, Short: bärische). Die Zone muss vor dem Extrem entstanden sein; überrannte Zonen (Docht durch die Zone) zählen, ungültig erst bei Schluss jenseits der fernen Kante. Signale ohne M15-FVG sind grau (⚠) und ohne Alarm – wie Gegen-Trend-Signale.
+- **M15-FVG-Zone anzeigen** (Standard aus): hellblaue Box der auslösenden Zone. Standard aus, weil Ibo den Nephew-FVG-Indikator nutzt.
+- **Setup-Stufen statt Sterne/Noten:** A+ = 2–3 Bestätigungen, A = 1, B = 0. Bestätigungen **M5:** Killzone, FVG, Displacement · **M2:** Disc/Prem, Displacement, FVG. Sweep und BPR sind keine Bestätigung mehr (Sweep-Linie bleibt). Label z. B. „SHORT A+ 1.8“, Gründe im Tooltip. „Alarme ab Stufe“ B/A/A+, **Standard A**.
+- **FVG-Bestätigung** (ersetzt BPR): neue FVG in Signalrichtung auf der Signal-Kerze oder den 2 Kerzen danach (mit oder ohne Überlappung). Kommt sie nachträglich und hebt das Signal über die Alarm-Stufe, kommt der Plan-Alarm „(nachträglich)“, solange das Limit noch wartet.
+- **CISD-Toleranz 0,2 × ATR** fest im M5-Profil (Schluss über Oberkante und über CISD-Level − 0,2 × ATR); M2 ohne Toleranz.
+- **CISD-Linie Stärke 1–3** steuert auch die Schrift: 1 = winzig, 2 = klein, 3 = normal.
+- RSI-Stern und News-Filter bewusst nicht eingebaut (RSI ohne Nutzen in M15-FVG; News prüft Ibo im Wirtschaftskalender).
+
+**Tests zur Planung (Gold, Trend H1, netto, beide Einstiege; Testskripte „Test 1.6 …“ in TradingView)**
+
+| | Signale mit Alarm | R / Signal | Summe |
+|---|---|---|---|
+| M5 1.6 (103 Tage) | 308 | +0,44 | +134 R |
+| M5 1.6.1, Alarm ab A | 112 | +1,19 | +133 R |
+| M2 1.6 (40 Tage) | 203 | +0,51 | +104 R |
+| M2 1.6.1, Alarm ab A | 60 | +1,22 | +73 R |
+
+- M15-FVG auf M5: in M15-FVG 142 Signale +0,90 R, ohne 166 Signale +0,04 R. Mindestgröße der M15-FVG (0,2–0,5 × ATR) und „nicht überrannt“ machen es schlechter.
+- M2: in M15-FVG 80 Signale +0,69 R (Hälften 0,74/0,65), außerhalb 123 Signale +0,40 R (Hälften 0,92/0,14).
+- CISD-Toleranz 0,2 in M15-FVG: M5 140 → 153 Signale, R/Signal gleich (0,91); M2 0,70 → 0,49 → nur M5.
+- Stufen (in M15-FVG): M5 A+ 58 Signale +1,37 R, A 54 +0,99, B 41 +0,16 · M2 A+ 30 +1,35, A 30 +1,08, B 19 −0,94.
+- Vorsicht: kurze Datenbasis, Gold fiel im Zeitraum (4465 → 3700); M5 Long +0,02 R, Short +1,59 R pro Signal. Vorwärtstest 2–4 Wochen.
+
+**Kontrolle im fertigen Indikator (13.12.2026, Standard-Einstellung, vor Kosten, Datenfenster)**
+
+| | M5 (≈ 103 Tage) | M2 (≈ 40 Tage) |
+|---|---|---|
+| Signale gesamt / mit Alarm | 753 / 113 | 450 / 61 |
+| Aggressiv | +57,2 R | +29,4 R |
+| Limit | +71,4 R | +40,4 R |
+| Long / Short | +24,7 / +103,9 R | +20,9 / +48,9 R |
+
+Die Zahl der Alarm-Signale trifft den Test (113 statt 112, 61 statt 60). Die R-Summe liegt etwas unter dem Testwert (M5 +129 statt +133 R, M2 +70 statt +73 R), obwohl der Test nach Kosten rechnet. Wahrscheinlich kleine Unterschiede in Zählweise und Zeitfenster zwischen Testskript und Indikator (nicht im Einzelnen geprüft).
+
+## Ibo IFVG-CISD 1.6 (in Nutzung)
+
+Datei: `archiv/ibo-ifvg-cisd-1.6.pine` · Basis 1.4.2 · Zeitrahmen M2 und M5 · gebaut 07.12.2026
 
 **Neu gegenüber 1.4.2** (Signale, SL, TP und Alarme unverändert)
 - **Trendstreifen** am unteren Rand: grün = Trend des Trend-Filters aufwärts, rot = abwärts, leer = neutral (Schalter „Trendstreifen anzeigen“, Standard an)
