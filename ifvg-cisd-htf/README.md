@@ -1,41 +1,42 @@
 # Ibo IFVG-CISD HTF
 
-Gleiches Umkehrsignal wie **IFVG-CISD 1.4.2** (Inversion Fair Value Gap + CISD), angepasst für die höheren Zeitrahmen **H1, H2 und H4** (Pine Script v6).
-**Status: in Test** (Gold) · aktuelle Version **1.0**
+Gleiches Umkehrsignal wie **IFVG-CISD 1.4.2** (Inversion Fair Value Gap + CISD), angepasst für die höheren Zeitrahmen **M15, H1, H2 und H4** (Pine Script v6).
+**Status:** 1.0 in Nutzung, **1.1 in Test** (Gold) · aktuelle Version **1.1**
 
 | Datei | Wofür |
 |---|---|
-| [`ibo-ifvg-cisd-htf-1.0.pine`](ibo-ifvg-cisd-htf-1.0.pine) | **Der Indikator** (in TradingView „Ibo IFVG-CISD HTF 1.0“) |
-| [`tests.md`](tests.md) | alle Tests auf Gold (Trend-Filter, Limit-Dauer, RR, Long/Short) |
-| [`versionen.md`](versionen.md) | alle Einstellungen und Unterschiede zu 1.4.2 im Detail |
+| [`ibo-ifvg-cisd-htf-1.1.pine`](ibo-ifvg-cisd-htf-1.1.pine) | **Der Indikator** (in TradingView „Ibo IFVG-CISD HTF 1.1“) |
+| [`archiv/`](archiv/) | ältere Version 1.0 |
+| [`tests.md`](tests.md) | Tests auf Gold für 1.0 (Trend-Filter, Limit-Dauer, RR, Long/Short) |
+| [`versionen.md`](versionen.md) | alle Einstellungen, Änderungen und Tests je Version |
 
-## Was gleich bleibt wie 1.4.2
-Signal (IFVG + CISD), aggressiver und konservativer Einstieg, SL/TP, Alarme, Label, Tabelle, Preisschilder.
+## So funktioniert es (Long, Short spiegelverkehrt)
+1. Eine bärische FVG wird gemerkt (ab Mindestgröße, nicht über die Wochenend-Lücke).
+2. **Signal:** Eine Kerze schließt über der FVG-Oberkante und über der Eröffnung ihrer mittleren Kerze (CISD), innerhalb von 10 Kerzen. Das ist der **aggressive Einstieg** (eigener Alarm).
+3. **Plan:** Limit an der IFVG beim Rücklauf, mit Alarmen „Plan“ · „nahe“ · „gefüllt / ungültig“. **Empfohlen ist der Limit-Einstieg** – er war im Test auf allen Charts besser als der aggressive.
+4. **SL** unter dem Tief der Bewegung (20 Kerzen), **TP** am nächsten Swing (Mindest-RR 1,5).
+5. **Trend-Filter und HTF-FVG:** Ein Signal braucht den Trend (Auto: M15/H1/H2 → Tag, H4 → Woche) und – je nach Profil – eine offene FVG des höheren Zeitrahmens, die das Extrem der Bewegung erreicht hat. Sonst grau ohne Alarm.
+6. **Setup-Stufe:** A+ (2 oder mehr Bestätigungen), A (1), B (0). Alarme Standard ab A (wählbar B / A / A+).
 
-## Was anders ist
-| Punkt | HTF 1.0 |
-|---|---|
-| Profile | Auto: H1, H2, H4 (oder manuell) |
-| Trend-Filter (Auto) | **H1-Chart → Tag · H2-Chart → Tag · H4-Chart → Woche** (Auswahl: H2, H4, Tag, Woche); Pivot 5 |
-| **Struktur BOS / CHoCH** | Strukturbrüche des Chart-Zeitrahmens als dünne gestrichelte Linien (grün nach oben, rot nach unten), **an/aus schaltbar** – nur zum Anschauen |
-| Limit gültig | nach Kerzen: H1 12 · H2 8 · H4 6 |
-| Wochenend-Lücke | FVGs über die Lücke zählen nicht |
-| Laufzeit der Trades | höchstens 2 Wochen |
-| Lila Rahmen | durchgehend / gestrichelt / **gepunktet** (Standard), Stärke 1–3 |
-| Weggelassen | Killzones, Lot-Rechner |
+| Profil (Auto) | FVG-Mindestgröße | Limit gültig | HTF-FVG-Regel | Bestätigungen |
+|---|---|---|---|---|
+| **M15** (bis M15) | 0,2 × ATR | 12 Kerzen | H4-FVG | Disc/Prem, neue FVG |
+| **H1** | 0,15 × ATR | 12 Kerzen | keine | neue FVG |
+| **H2** | 0,3 × ATR | 8 Kerzen | Tages-FVG | Sweep, Disc/Prem, RSI |
+| **H4** (ab H3) | 0,3 × ATR | 6 Kerzen | H4-FVG | Sweep, Disc/Prem, RSI |
 
-## Ergebnisse (Gold, vor Kosten, Trend-Signale)
-| Chart | Zeitraum | Signale | Ergebnis |
-|---|---|---|---|
-| H1 (Tagestrend) | ≈ 3,9 Jahre | 280 | +91 R |
-| H2 (Tagestrend) | ≈ 6,9 Jahre | 256 | +87 R |
-| H4 (Wochentrend) | ≈ 14 Jahre | 267 | +92 R |
+*Neue FVG* = neue FVG in Signalrichtung auf der Signal-Kerze oder den 2 Kerzen danach (kommt sie später, wird der Plan-Alarm nachgeholt, solange das Limit noch wartet). *RSI* = RSI(14) war in den letzten 10 Kerzen unter 35 (Long) bzw. über 65 (Short).
 
-Pro Signal ≈ +0,3 R. Der Gewinn kommt vor allem aus der starken Gold-Phase 2025/26, die erste Hälfte ist schwach (H1 leicht negativ). Nur auf Gold getestet.
+**Anzeige:** lila Rahmen um die IFVG (Linienart, Stärke) · kurzes Label („LONG A+ 1.8“), Gründe im Tooltip oder zuschaltbar im Label · SSL-/BSL-Linie beim Sweep · schwarze CISD-Linie · HTF-FVG-Zone (zuschaltbar) · Trendstreifen · Struktur BOS/CHoCH · HH/HL/LH/LL und ZigZag (zuschaltbar, Standard aus) · Tabelle mit Plan, Lot-Rechner, Statistik und Long/Short (ein-/ausschaltbar).
 
-## Versionen
-| Version | Änderung |
-|---|---|
-| 1.0 | Erste Version: Signal wie 1.4.2, Profile H1/H2/H4, Trend-Filter H2/H4/Tag/Woche (Auto), Struktur BOS/CHoCH schaltbar, Limit nach Kerzen, Wochenend-Lücke, Laufzeit 2 Wochen, Rahmen gepunktet, ohne Killzones und Lot-Rechner. |
+## Ergebnisse 1.1 (Gold, netto mit Kosten, Alarm-Signale ab A)
+| Chart | Zeitraum | Signale | Ergebnis | zum Vergleich 1.0 |
+|---|---|---|---|---|
+| M15 | ≈ 313 Tage | 95 | +126 R | 400 Signale, +110 R |
+| H1 | ≈ 3,9 Jahre | 212 | ≈ +68 R (vor Kosten) | 283 Signale, +79 R |
+| H2 | ≈ 6,9 Jahre | 96 | +68 R | 257 Signale, +81 R |
+| H4 | ≈ 14 Jahre | 144 | +106 R | 268 Signale, +83 R |
 
-Offene Ideen (u. a. H1-Profil mit FVG 0,15 × ATR): [`../fuer-spaeter.md`](../fuer-spaeter.md)
+Gleicher Zeitraum 2023–2026: H4 hat die saubersten Signale (kleinster Rückgang), H1 die meisten R, aber auch den größten Rückgang (Details in `versionen.md`). Die Regeln wurden auf denselben Daten ausgesucht, die Werte sind eher optimistisch. Nur auf Gold getestet.
+
+Offene Ideen (u. a. Silber/Indizes): [`../fuer-spaeter.md`](../fuer-spaeter.md)
