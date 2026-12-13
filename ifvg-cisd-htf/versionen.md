@@ -2,9 +2,69 @@
 
 [← zurück zur Übersicht](README.md)
 
+## Ibo IFVG-CISD HTF 1.1
+
+Datei: `ibo-ifvg-cisd-htf-1.1.pine` · Basis HTF 1.0 · Charts M15, H1, H2, H4 · 39 Einstellungen · gebaut 13.12.2026 (Issue #14)
+
+**Was neu ist (Nummern wie in der Sammelliste in Issue #14)**
+
+| Punkt | HTF 1.1 |
+|---|---|
+| 1 · H1-Profil | FVG-Mindestgröße 0,15 statt 0,3 × ATR |
+| 2 · M15-Profil | eigenes Profil (Auto bis M15): FVG 0,2 × ATR, Limit 12 Kerzen, Trend Tag |
+| 17 · HTF-FVG-Regel (fest) | Signal nur, wenn das Extrem der Bewegung (20 Kerzen) eine offene FVG in Signalrichtung erreicht hat (Docht darf durchstechen; ungültig erst bei Schluss jenseits der fernen Kante). **M15 → H4-FVG · H1 → keine · H2 → Tages-FVG · H4 → H4-FVG**. Sonst grau ohne Alarm. Auslösende Zone zuschaltbar (hellblau). Profil „manuell“: Regel wählbar (Aus / H4 / Tag). |
+| 18 · Stufen statt Sterne | A+ = 2 oder mehr Bestätigungen, A = 1, B = 0. **M15:** Disc/Prem, neue FVG · **H1:** neue FVG · **H2, H4, manuell:** Sweep, Disc/Prem, RSI (35/65 in 10 Kerzen). Displacement und BPR keine Bestätigung mehr. |
+| 19 · Alarme | „Alarme ab Stufe“ B / **A** / A+ (A+ ≈ ein Drittel weniger Alarme). Kommt die neue FVG erst nach dem Signal, wird der Plan-Alarm nachgeholt, solange das Limit noch wartet. |
+| 20 · Einstieg | Limit-Einstieg in der Anleitung als empfohlener Einstieg (im Test auf M15, H2, H4 besser). |
+| 7 – 9 · Tabelle | Statistik (Anzahl, Trefferquote, R je Einstieg; nur Alarm-Signale, vor Kosten), Long/Short (Aufteilung nach Einstieg zuschaltbar), Tabelle ein-/ausschaltbar |
+| 10 · Trendstreifen | am unteren Rand (grün / rot / leer) |
+| 11 · Label | kurz („LONG A+ 1.8“), Gründe im Tooltip und in der Plan-Zeile, zuschaltbar im Label |
+| 12 · Sweep | gepunktete SSL-/BSL-Linie am abgeholten Level |
+| 13 · CISD | schwarze Linie auf der Eröffnung der mittleren FVG-Kerze, Stärke 1–3 (Schrift wächst mit) |
+| 14 · Lot-Rechner | in der Plan-Zeile (Depot, Risiko %, Kontraktgröße Auto) |
+| 15 · Struktur | HH / HL / LH / LL an den Pivots (Pivot 5) und ZigZag-Linie, beide zuschaltbar (Standard aus) |
+| Trend-Filter | zusätzlich „H1“ wählbar; Auto: M15/H1/H2 → Tag, H4 → Woche |
+| Weggelassen | Killzones (bewusst), News-Filter (Wirtschaftskalender) |
+
+**Tests 13.12.2026 (Gold, netto: Spread 0,15 $, Schlupf aggressiv 0,075 $; nur Signale mit Trend; TV „Test HTF HTF-FVG“)**
+
+R pro Signal in HTF-FVG / außerhalb:
+
+| Chart | H1-FVG | H2-FVG | H4-FVG | Tages-FVG |
+|---|---|---|---|---|
+| M15 (313 T., FVG 0,2) | 0,55 / 0,11 | −0,13 / 0,46 | **1,29 / −0,11** (110 Sig., Hälften 1,98 / 0,78) | 0,24 / 0,28 |
+| H1 (3,9 J., FVG 0,15) | – | 0,23 / 0,31 | 0,16 / 0,36 | 0,18 / 0,30 → **keine Regel** |
+| H2 (6,9 J.) | – | – | 0,31 / 0,32 | **0,64 / 0,10** (100 Sig., 0,70 / 0,57) |
+| H4 (14 J.) | – | – | **0,65 / −0,29** (170 Sig., 0,24 / 1,12) | 0,44 / 0,20 |
+
+Stufen (in der Zone, R pro Signal A+ / A / B): M15 1,86 / 0,70 / 1,10 · H2 0,90 / 0,18 / −1,0 · H4 0,76 / 0,70 / 0,17. Auf H1 wirken Sweep, Disc/Prem, RSI und Displacement umgekehrt, nur „neue FVG“ hilft (0,46 / 0,05).
+
+Weitere Ideen getestet und **verworfen**: Tag und Woche gleicher Trend (schadet auf M15/H2/H4), Killzone-Filter (M15 0,07 / 2,36 R pro Signal), RR 2,0 statt 1,5 (M15 +7 R, H2 −12 R, H4 −14 R). Frische Zone (erste Berührung) nur auf M15 besser – beobachten.
+
+Fairer Vergleich (gleicher Zeitraum 01.02.2023 – 11.12.2026, netto, Alarm ab A, H1 im Test gerechnet):
+
+| Chart | Signale/Jahr | R/Jahr | R/Signal | max. Rückgang | 2023–24 / 2025–26 |
+|---|---|---|---|---|---|
+| H1 1.0 / 1.1 | 73 / 61 | 21 / 27 | 0,29 / 0,45 | 57 R / 54 R | −23 / +106 · −5 / +109 |
+| H2 1.0 / 1.1 | 37 / 14 | 26 / 8 | 0,70 / 0,59 | 20 R / 12 R | +43 / +57 · +10 / +23 |
+| H4 1.0 / 1.1 | 15 / 8 | 18 / 12 | 1,18 / 1,55 | 10 R / 5 R | +37 / +33 · +26 / +20 |
+
+H2 über 6,9 Jahre: 1.0 +81 R (Rückgang 50 R) · ohne FVG-Regel +93 R (Rückgang 32 R, 2020–22 ±0) · mit Tages-FVG +68 R (Rückgang 13 R, beide Phasen ≈ +35 R) → Tages-FVG bleibt.
+
+**Kontrolle des fertigen Indikators** (Alarm-Signale ab A, Tabelle vor Kosten, Stand 11.12.2026):
+
+| Chart | Alarm-Signale | aggressiv | Limit | Test (netto) |
+|---|---|---|---|---|
+| M15 | 95 | +58,8 R | +68,4 R | 95 Sig., +125,6 R |
+| H1 | 212 | +47,8 R | +19,8 R | 237 Sig., +109 R |
+| H2 | 96 | +33,1 R | +36,7 R | 96 Sig., +68,2 R |
+| H4 | 144 | +45,0 R | +64,1 R | 144 Sig., +106,1 R |
+
+M15, H2 und H4 stimmen mit dem Test überein. **H1 weicht ab:** Der Test hat die Bestätigung „neue FVG“ auch dann gezählt, wenn sie erst kam, nachdem das Limit schon gefüllt war. Der Indikator kann den Plan-Alarm dann nicht mehr senden (das Limit wäre schon vorbei). Realistisch bringt die Stufe auf H1 deshalb nur etwa halb so viele Alarme bei ähnlichem R pro Signal: ab A 212 Signale ≈ +68 R, ab B (alle mit Trend) 454 Signale ≈ +131 R (beides vor Kosten).
+
 ## Ibo IFVG-CISD HTF 1.0
 
-Datei: `ibo-ifvg-cisd-htf-1.0.pine` · Basis 1.4.2 · Charts H1, H2, H4 · 24 Einstellungen
+Datei: `archiv/ibo-ifvg-cisd-htf-1.0.pine` · Basis 1.4.2 · Charts H1, H2, H4 · 24 Einstellungen
 
 **Was gleich bleibt wie 1.4.2**
 - Signal: Inversion einer FVG + CISD, aggressiver Einstieg auf Schluss der Signal-Kerze (zuschaltbar), konservativer Einstieg per Limit an der IFVG.
