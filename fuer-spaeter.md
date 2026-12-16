@@ -53,7 +53,7 @@ Die Netto-Auswertung (Spread, Kommission, Drawdown) bleibt im Statistik-Werkzeug
 
 **Zu prüfen, sobald es einen Aufwärtstrend gibt:** Funktionieren die M5-Long-Signale dann so gut wie jetzt die Short-Signale? (Aktuell: Long −38 R, Short +232 R in einer Gold-Abwärtsphase.)
 
-### ~~Version 1.6.1~~ → gebaut 13.12.2026 (Basis 1.6), Datei [`ifvg-cisd/ibo-ifvg-cisd-1.6.1.pine`](ifvg-cisd/ibo-ifvg-cisd-1.6.1.pine), Details in [`ifvg-cisd/versionen.md`](ifvg-cisd/versionen.md) und Issue #25
+### ~~Version 1.6.1~~ → gebaut 13.12.2026 (Basis 1.6), Datei [`ifvg-cisd/archiv/ibo-ifvg-cisd-1.6.1.pine`](ifvg-cisd/archiv/ibo-ifvg-cisd-1.6.1.pine), Details in [`ifvg-cisd/versionen.md`](ifvg-cisd/versionen.md) und Issue #25
 
 | Nr. | Änderung | Stand |
 |---|---|---|
