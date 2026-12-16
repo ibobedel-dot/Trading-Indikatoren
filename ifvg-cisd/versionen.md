@@ -49,6 +49,19 @@ Datei: `ibo-ifvg-cisd-1.7.pine` · Basis 1.6.1 · Zeitrahmen M2 und M5 · gebaut
 
 M5 trifft den Test (108 Signale, netto +48 / +61 R). M2 trifft die Frisch-Regel (Test 27 Signale, netto +44,6 R). Zusätzlich geprüft: TP „RR 2,0“ auf M5 109 Signale +40 / +47 R; Handelszeiten an (08–12, 14–22) M5 63 Signale +23 / +36 R – die Fenster kosten hier R, deshalb Standard aus.
 
+**Nach Kosten (16.12.2026, Pepperstone Razor, Testkopie „Test 1.7 netto“)** – Annahme 0,25 $ je Unze all-in (Rohspread ≈ 0,18 $ + Kommission 3,50 $ je Lot und Seite = 0,07 $), dazu 0,125 $ Slippage auf Markt-Einstieg und SL. Hälften nach Zeit geteilt.
+
+| | M5 1.7 (= 1.6.1) | M2 1.6.1 | M2 1.7 |
+|---|---|---|---|
+| Signale mit Alarm | 109 | 66 | 28 |
+| Aggressiv (1. / 2. Hälfte) | +48,3 R (23,2 / 25,1) | +19,4 R (8,8 / 10,6) | +20,3 R (8,2 / 12,0) |
+| Limit (1. / 2. Hälfte) | +61,0 R (32,0 / 29,0) | +31,6 R (15,5 / 16,2) | +24,4 R (16,0 / 8,4) |
+| Summe · R je Signal | +109,3 R · 1,00 | +51,0 R · 0,77 | +44,6 R · 1,59 |
+| Long / Short | +21,6 / +87,8 R | +11,3 / +39,7 R | +1,7 / +43,0 R |
+| max. Drawdown | 23,7 R | – | 10,9 R |
+
+Doppelte Kosten (0,50 $ + 0,25 $ Slippage): M5 +44,2 / +57,7 R, M2 +18,8 / +23,1 R. Auf M5 sind 1.7 und 1.6.1 gleich (gleiche Signale). Auf M2 bringt 1.7 weniger als die Hälfte der Alarme bei etwa gleichem Ergebnis; das Limit verliert dabei gut 7 R, der aggressive Einstieg ist gleich.
+
 ## Ibo IFVG-CISD 1.6.1
 
 Datei: `archiv/ibo-ifvg-cisd-1.6.1.pine` · Basis 1.6 · Zeitrahmen M2 und M5 · gebaut 13.12.2026 · Sammelliste in Issue #25 · 35 Einstellungen
