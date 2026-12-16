@@ -16,12 +16,42 @@
 | 1.5 | Statistik (netto, Drawdown, Serien, Geld, Aufschlüsselung, Monate, Hälften), Kapitalkurve, Strategie-Version für den Strategietester. |
 | 1.6 | Trendstreifen, H2 im Trend-Filter, Statistik und Long/Short in der Tabelle (Aufteilung zuschaltbar), Tabelle schaltbar, kurzes Label (★-Gründe im Tooltip, zuschaltbar im Label), SSL-/BSL-Linie am Sweep, CISD-Linie. |
 | 1.6.1 | M15-FVG-Regel fest (M5 + M2), Stufen A+/A/B statt Sterne/Noten (M5: KZ/FVG/Disp, M2: D/P/Disp/FVG), FVG-Bestätigung statt BPR, CISD-Toleranz 0,2 × ATR auf M5, CISD-Schrift wächst mit der Linie (1–3), M15-FVG-Zone zuschaltbar. |
+| 1.7 | Handelszeiten (2 Fenster, dt. Zeit, zuschaltbar), TP wählbar (Swing/RR 2,0/2,5/3,0), M2 nur frische M15-FVG, Stufe B auf M2 ausgeblendet, ein Plan-Alarm statt vieler Alarme, Rahmen und CISD-Linie verlängerbar, Statistik-Zeilen schaltbar, 27 statt 35 Einstellungen, RE10026 vorgebeugt. |
 
 # Details und Tests je Version
 
-## Ibo IFVG-CISD 1.6.1 (aktuell – in Test)
+## Ibo IFVG-CISD 1.7 (aktuell – in Test)
 
-Datei: `ibo-ifvg-cisd-1.6.1.pine` · Basis 1.6 · Zeitrahmen M2 und M5 · gebaut 13.12.2026 · Sammelliste in Issue #25 · 35 Einstellungen
+Datei: `ibo-ifvg-cisd-1.7.pine` · Basis 1.6.1 · Zeitrahmen M2 und M5 · gebaut 16.12.2026 · Sammelliste in Issue #35 (Punkte 3–14) · 27 Einstellungen
+
+**Neu gegenüber 1.6.1**
+- **Handelszeiten** (Gruppe „Handelszeiten“, Standard aus): zwei Fenster in deutscher Zeit (Standard 08–12 und 14–22 Uhr). Signale außerhalb sind grau und ohne Alarm.
+- **Take Profit wählbar:** Swing (Standard, wie 1.6.1) oder fester RR 2,0 / 2,5 / 3,0 je Einstieg (aggressiv ab Schlusskurs, Limit ab IFVG-Kante). Bei festem RR stehen beide TPs im Alarm, der aggressive TP als gepunktete Linie.
+- **M2: nur frische M15-FVG** – die M15-FVG darf erst in den letzten 20 Kerzen zum ersten Mal berührt worden sein, sonst grau ohne Alarm. M5 unverändert.
+- **Stufe B auf M2 ausgeblendet** (kein Label, kein Alarm, keine Statistik). Hebt die FVG-Bestätigung das Signal nachträglich auf A, erscheint es.
+- **Weniger Alarme:** ein Plan-Alarm je Signal (Limit-Plan, dazu „aggressiv jetzt“ im selben Text), danach höchstens „gefüllt“ oder „ungültig“. „Nahe am Limit“ Standard aus. Keine alertcondition()-Einträge mehr: im TradingView-Alarm „Any alert() function call“ wählen.
+- **Limit-Empfehlung:** Limit-Einstieg ist im Test besser als aggressiv; Hinweis im Tooltip „Aggressiven Einstieg anzeigen“.
+- **IFVG-Rahmen und CISD-Linie verlängerbar** (je 0–200 Kerzen, Standard +10).
+- **Statistik in der Tabelle** schaltbar (Zeilen „Statistik“ und „Long / Short“, Standard an).
+- **Weniger Einstellungen (35 → 27):** Profil „manuell“ gestrichen; Sweep-Pflicht, Kerzen bis Inversion (10), Entry an der Kante, Mindest-SL, Historie fest; Killzone-Alarm, Plan-Schalter, Sweep-Markierung, Gründe im Label, Killzone-Hintergrund und Long/Short-Aufteilung entfernt.
+- **Fehler RE10026 vorgebeugt:** linke Kante von Rahmen, CISD-Linie und M15-Zone höchstens 4900 Kerzen zurück (nur Zeichnung).
+
+**Tests zur Planung (16.12.2026, Gold, netto, Alarm ab A):** Break-even ab +1 R schadet (M5 +109 → +42 R) → nicht eingebaut. Kerzen bis Inversion 10/12/15/20: M5 +109/+102/+95/+92 R, M2 +51/+51/+43/+43 → bleibt 10. Frische M15-FVG auf M2: 27 Signale +44,6 R gegenüber 39 alten +6,4 R (beide Hälften positiv); auf M5 kein klarer Vorteil → nur M2.
+
+**Kontrolle im fertigen Indikator (16.12.2026, Standard-Einstellung, vor Kosten, Datenfenster)**
+
+| | M5 (≈ 101 Tage) | M2 (≈ 45 Tage) |
+|---|---|---|
+| Signale gesamt / mit Alarm | 732 / 109 | 415 / 28 |
+| Aggressiv | +52,4 R | +21,7 R |
+| Limit | +64,4 R | +25,7 R |
+| Long / Short | +24,7 / +92,0 R | +2,5 / +44,8 R |
+
+M5 trifft den Test (108 Signale, netto +48 / +61 R). M2 trifft die Frisch-Regel (Test 27 Signale, netto +44,6 R). Zusätzlich geprüft: TP „RR 2,0“ auf M5 109 Signale +40 / +47 R; Handelszeiten an (08–12, 14–22) M5 63 Signale +23 / +36 R – die Fenster kosten hier R, deshalb Standard aus.
+
+## Ibo IFVG-CISD 1.6.1
+
+Datei: `archiv/ibo-ifvg-cisd-1.6.1.pine` · Basis 1.6 · Zeitrahmen M2 und M5 · gebaut 13.12.2026 · Sammelliste in Issue #25 · 35 Einstellungen
 
 **Neu gegenüber 1.6**
 - **M15-FVG-Regel (fest, M5 und M2):** Ein Signal zählt nur, wenn das Extrem der Bewegung (Tief/Hoch der letzten 20 Kerzen) eine **offene M15-FVG in Signalrichtung** erreicht hat (Long: bullische M15-FVG, Short: bärische). Die Zone muss vor dem Extrem entstanden sein; überrannte Zonen (Docht durch die Zone) zählen, ungültig erst bei Schluss jenseits der fernen Kante. Signale ohne M15-FVG sind grau (⚠) und ohne Alarm – wie Gegen-Trend-Signale.
