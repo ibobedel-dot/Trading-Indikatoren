@@ -1,15 +1,15 @@
 # Ibo IFVG-CISD
 
 ICT-Modell **Inversion Fair Value Gap + CISD** (Umkehrsignal) für **M2 und M5** auf Gold (Pine Script v6).
-**Status:** 1.6 in Nutzung, **1.7 in Test** · aktuelle Version **1.7**
+**Status:** 1.6 in Nutzung, **1.7.1 in Test** · aktuelle Version **1.7.1**
 
 | Datei | Wofür |
 |---|---|
-| [`ibo-ifvg-cisd-1.7.pine`](ibo-ifvg-cisd-1.7.pine) | **Der Indikator** (in TradingView „Ibo IFVG-CISD 1.7“) |
+| [`ibo-ifvg-cisd-1.7.1.pine`](ibo-ifvg-cisd-1.7.1.pine) | **Der Indikator** (in TradingView „Ibo IFVG-CISD 1.7.1“) |
 | [`ibo-ifvg-cisd-1.5.pine`](ibo-ifvg-cisd-1.5.pine) | Statistik / Prüfwerkzeug (gleiche Signale, netto nach Kosten) |
 | [`ibo-ifvg-cisd-1.5-strategie.pine`](ibo-ifvg-cisd-1.5-strategie.pine) | Strategietester (gleiche Signale als Orders) |
 | [`trade-journal-vorlage.csv`](trade-journal-vorlage.csv) | Vorlage für deine Trade-Notizen (Excel, Semikolon) |
-| [`archiv/`](archiv/) | ältere Versionen 1.0 – 1.6.1 und 1.4.3 (Alternative mit HTF-Zone, nicht genutzt) |
+| [`archiv/`](archiv/) | ältere Versionen 1.0 – 1.7 und 1.4.3 (Alternative mit HTF-Zone, nicht genutzt) |
 | [`versionen.md`](versionen.md) | alle Änderungen und Tests je Version |
 
 ## So funktioniert es (Long, Short spiegelverkehrt)
@@ -22,6 +22,8 @@ ICT-Modell **Inversion Fair Value Gap + CISD** (Umkehrsignal) für **M2 und M5**
 7. **Handelszeiten** (zuschaltbar): zwei Fenster in deutscher Zeit, außerhalb grau ohne Alarm.
 
 Profil „Auto“: M1–M3 → M2-Profil, sonst M5-Profil. Trend-Filter M5, M15, H1, H2 oder H4. Dazu: lila Rahmen um die IFVG (Linienart/Stärke einstellbar), Rahmen und CISD-Linie verlängerbar, Lot-Rechner in der Tabelle, Statistik-Zeilen zuschaltbar.
+
+**Neu in 1.7.1:** Schalter „Einstiegs-FVG ohne Ablehnung“ (Gruppe Setup, Standard aus): ist die 3. Kerze der FVG, die invertiert wird, eine Gegenkerze mit Schluss im Körper der 2. Kerze, wird das Signal grau ohne Alarm. Das Label zeigt immer die Art der 3. Kerze (Kons / Exp / Abl). Im Test gleich viel R mit etwa einem Viertel weniger Alarmen (siehe `versionen.md`).
 
 **Neu in 1.7:** Handelszeiten · TP wählbar · M2 nur frische M15-FVG, Stufe B auf M2 aus · ein Plan-Alarm statt vieler · Rahmen/CISD-Linie verlängerbar · Statistik schaltbar · 27 statt 35 Einstellungen.
 

@@ -17,12 +17,47 @@
 | 1.6 | Trendstreifen, H2 im Trend-Filter, Statistik und Long/Short in der Tabelle (Aufteilung zuschaltbar), Tabelle schaltbar, kurzes Label (★-Gründe im Tooltip, zuschaltbar im Label), SSL-/BSL-Linie am Sweep, CISD-Linie. |
 | 1.6.1 | M15-FVG-Regel fest (M5 + M2), Stufen A+/A/B statt Sterne/Noten (M5: KZ/FVG/Disp, M2: D/P/Disp/FVG), FVG-Bestätigung statt BPR, CISD-Toleranz 0,2 × ATR auf M5, CISD-Schrift wächst mit der Linie (1–3), M15-FVG-Zone zuschaltbar. |
 | 1.7 | Handelszeiten (2 Fenster, dt. Zeit, zuschaltbar), TP wählbar (Swing/RR 2,0/2,5/3,0), M2 nur frische M15-FVG, Stufe B auf M2 ausgeblendet, ein Plan-Alarm statt vieler Alarme, Rahmen und CISD-Linie verlängerbar, Statistik-Zeilen schaltbar, 27 statt 35 Einstellungen, RE10026 vorgebeugt. |
+| 1.7.1 | Schalter „Einstiegs-FVG ohne Ablehnung“ (Standard aus, M5 + M2), Art der 3. Kerze der Einstiegs-FVG im Label (Kons/Exp/Abl). |
 
 # Details und Tests je Version
 
-## Ibo IFVG-CISD 1.7 (aktuell – in Test)
+## Ibo IFVG-CISD 1.7.1 (aktuell – in Test)
 
-Datei: `ibo-ifvg-cisd-1.7.pine` · Basis 1.6.1 · Zeitrahmen M2 und M5 · gebaut 16.12.2026 · Sammelliste in Issue #35 (Punkte 3–14) · 27 Einstellungen
+Datei: `ibo-ifvg-cisd-1.7.1.pine` · Basis 1.7 · Zeitrahmen M2 und M5 · gebaut 17.12.2026 · Issue #38 Punkt 3 · 28 Einstellungen
+
+**Neu gegenüber 1.7**
+- **Schalter „Einstiegs-FVG ohne Ablehnung“** (Gruppe „Setup“, Standard aus, M5 und M2). Einstiegs-FVG = die FVG, die invertiert wird. Ihre 3. Kerze wird nach dem Schlusskurs eingeteilt (Long-Fall, also bärische FVG; Short gespiegelt):
+  - **Konsolidierung:** Schluss im Docht der 2. Kerze (unter dem Körper-Tief, nicht unter dem Tief).
+  - **Expansion:** Schluss unter dem Tief der 2. Kerze.
+  - **Ablehnung:** Gegenkerze (grün), die im Körper der 2. Kerze schließt.
+  - Sonst „–“.
+  Ist der Schalter an, werden Signale mit Ablehnungs-Kerze grau und ohne Alarm (Hinweis „Ablehnungs-Kerze“ im Tooltip und in der Tabelle).
+- **Label und Tabelle** zeigen immer die Art der 3. Kerze (Kons / Exp / Abl), der Tooltip ausgeschrieben.
+- Sonst unverändert: mit Schalter aus gibt 1.7.1 genau die Signale von 1.7.
+
+**Test (17.12.2026, Gold, netto wie 1.7, beide Einstiege, Testkopie „Test 1.7 3. Kerze“)**
+
+| | M5 (≈ 101 Tage) | M2 (≈ 45 Tage) |
+|---|---|---|
+| ohne Filter | 109 Signale · +108 R · DD 24 R | 28 Signale · +44 R · DD 11 R |
+| nur Ablehnung | 28 Signale · +3 R | 8 Signale · −2 R |
+| ohne Ablehnung | 81 Signale · +105 R (Hälften 54 / 52) · DD 20 R | 20 Signale · +45 R · DD 6,5 R |
+
+Auf HTF 1.1 schadet derselbe Filter (dort sind Ablehnungs-Signale positiv) → nur LTF.
+
+**Kontrolle im fertigen Indikator (17.12.2026, vor Kosten, Datenfenster)**
+
+| | M5 aus | M5 an | M2 aus | M2 an |
+|---|---|---|---|---|
+| Signale mit Alarm | 109 | 81 | 28 | 20 |
+| Aggressiv | +51,4 R | +49,9 R | +20,7 R | +22,8 R |
+| Limit | +64,4 R | +60,8 R | +25,7 R | +24,6 R |
+
+Schalter aus = 1.7 (gleiche Signale und R). Schalter an trifft den Test.
+
+## Ibo IFVG-CISD 1.7
+
+Datei: `archiv/ibo-ifvg-cisd-1.7.pine` · Basis 1.6.1 · Zeitrahmen M2 und M5 · gebaut 16.12.2026 · Sammelliste in Issue #35 (Punkte 3–14) · 27 Einstellungen
 
 **Neu gegenüber 1.6.1**
 - **Handelszeiten** (Gruppe „Handelszeiten“, Standard aus): zwei Fenster in deutscher Zeit (Standard 08–12 und 14–22 Uhr). Signale außerhalb sind grau und ohne Alarm.
