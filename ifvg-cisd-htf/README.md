@@ -1,12 +1,12 @@
 # Ibo IFVG-CISD HTF
 
 Gleiches Umkehrsignal wie **IFVG-CISD 1.4.2** (Inversion Fair Value Gap + CISD), angepasst für die höheren Zeitrahmen **M15, H1, H2 und H4** (Pine Script v6).
-**Status:** 1.0 in Nutzung, **1.1 in Test** (Gold) · aktuelle Version **1.1**
+**Status:** 1.0 in Nutzung, **1.1.1 in Test** (Gold) · aktuelle Version **1.1.1**
 
 | Datei | Wofür |
 |---|---|
-| [`ibo-ifvg-cisd-htf-1.1.pine`](ibo-ifvg-cisd-htf-1.1.pine) | **Der Indikator** (in TradingView „Ibo IFVG-CISD HTF 1.1“) |
-| [`archiv/`](archiv/) | ältere Version 1.0 |
+| [`ibo-ifvg-cisd-htf-1.1.1.pine`](ibo-ifvg-cisd-htf-1.1.1.pine) | **Der Indikator** (in TradingView „Ibo IFVG-CISD HTF 1.1.1“) |
+| [`archiv/`](archiv/) | ältere Versionen 1.0 und 1.1 |
 | [`tests.md`](tests.md) | Tests auf Gold für 1.0 (Trend-Filter, Limit-Dauer, RR, Long/Short) |
 | [`versionen.md`](versionen.md) | alle Einstellungen, Änderungen und Tests je Version |
 
@@ -16,7 +16,8 @@ Gleiches Umkehrsignal wie **IFVG-CISD 1.4.2** (Inversion Fair Value Gap + CISD),
 3. **Plan:** Limit an der IFVG beim Rücklauf, mit Alarmen „Plan“ · „nahe“ · „gefüllt / ungültig“. **Empfohlen ist der Limit-Einstieg** – er war im Test auf allen Charts besser als der aggressive.
 4. **SL** unter dem Tief der Bewegung (20 Kerzen), **TP** am nächsten Swing (Mindest-RR 1,5).
 5. **Trend-Filter und HTF-FVG:** Ein Signal braucht den Trend (Auto: M15/H1/H2 → Tag, H4 → Woche) und – je nach Profil – eine offene FVG des höheren Zeitrahmens, die das Extrem der Bewegung erreicht hat. Sonst grau ohne Alarm.
-6. **Setup-Stufe:** A+ (2 oder mehr Bestätigungen), A (1), B (0). Alarme Standard ab A (wählbar B / A / A+).
+6. **USDX-Bestätigung** (neu in 1.1.1, Standard an, für Gold gedacht): Ein Gold-Signal zählt nur, wenn der Trend von PEPPERSTONE:USDX in die Gegenrichtung zeigt (Gold Long → USDX abwärts), sonst grau ohne Alarm („gegen USDX“). USDX-Zeitrahmen automatisch je Profil: **M15 Tag · H1 Woche · H2 Tag · H4 aus** (manuell: Tag). Die Tabelle zeigt den USDX-Trend.
+7. **Setup-Stufe:** A+ (2 oder mehr Bestätigungen), A (1), B (0). Alarme Standard ab A (wählbar B / A / A+).
 
 | Profil (Auto) | FVG-Mindestgröße | Limit gültig | HTF-FVG-Regel | Bestätigungen |
 |---|---|---|---|---|

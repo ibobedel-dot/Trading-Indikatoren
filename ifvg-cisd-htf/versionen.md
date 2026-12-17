@@ -2,6 +2,31 @@
 
 [← zurück zur Übersicht](README.md)
 
+## Ibo IFVG-CISD HTF 1.1.1
+
+Datei: `ibo-ifvg-cisd-htf-1.1.1.pine` · Basis HTF 1.1 · Charts M15, H1, H2, H4 · 40 Einstellungen · gebaut 17.12.2026 (Issue #34 Punkt 15) · TradingView „Ibo IFVG-CISD HTF 1.1.1“
+
+**Neu gegenüber 1.1**
+- **USDX-Bestätigung** (Gruppe Trend-Filter, Standard an): Ein Gold-Signal zählt nur, wenn der Trend von PEPPERSTONE:USDX (gleiche Trend-Logik, abgeschlossene Kerze) in die Gegenrichtung zeigt. Gold Long → USDX abwärts, Gold Short → USDX aufwärts. Sonst grau ohne Alarm, Hinweis „gegen USDX“ im Tooltip und in der Tabelle.
+- **USDX-Zeitrahmen je Profil** (aus dem Test): M15 → Tag · H1 → Woche · H2 → Tag · H4 → aus (dort war jede USDX-Variante schlechter) · manuell → Tag (meine Wahl).
+- **Tabelle:** Trend-Zeile zeigt zusätzlich den USDX-Trend und „→ Gold nur Long / nur Short“.
+- Mit Schalter aus (und im H4-Profil) gibt 1.1.1 genau die Signale von 1.1.
+
+**Test (17.12.2026, Gold, netto Razor, Alarme ab A, Testkopie „Test HTF 1.1 USDX-Filter“), Hälften in Klammern**
+
+| Profil | Zeitraum | ohne USDX | mit USDX-Bestätigung |
+|---|---|---|---|
+| M15 (USDX Tag) | 319 Tage | 97 Sig +123 R, DD 15 | **80 Sig +132 R (+90/+42), DD 9** |
+| H1 (USDX Woche) | 4 Jahre | 212 Sig +66 R, DD 60 | **121 Sig +102 R (+30/+72), DD 13** |
+| H2 (USDX Tag) | 7 Jahre | 96 Sig +68 R | 68 Sig +61 R (+39/+22), DD 14 |
+| H4 | 13 Jahre | 129 Sig +93 R | aus (alle USDX-Varianten schlechter) |
+
+- Vorsicht H1: beste von vier Varianten und mit der alten H1-Auswertung gerechnet (bekannter Look-ahead, #34 Punkt 14) → nach Punkt 14 neu prüfen.
+- Gegenprobe M15 mit TVC:DXY statt USDX: 76 Sig +110 R (+68/+42), DD 18, die aussortierten Signale +13 R.
+- Verworfen: ab Stufe B mit USDX (M15 nur +7 R mehr, H1 1. Hälfte negativ), USDX direkt traden (M15 −23 R).
+
+**Kontrolllauf 1.1.1 (17.12.2026, Gold, vor Kosten, Datenfenster):** M15 80 Alarm-Signale (aggressiv +61,9 R, Limit +72,0 R; Schalter aus 97 Signale) · H1 121 Signale (+69,3 / +35,4 R) · H2 68 Signale (+30,0 / +32,5 R) · H4 129 Signale (unverändert). Signalzahlen genau wie im Test.
+
 ## Ibo IFVG-CISD HTF 1.1
 
 Datei: `ibo-ifvg-cisd-htf-1.1.pine` · Basis HTF 1.0 · Charts M15, H1, H2, H4 · 39 Einstellungen · gebaut 13.12.2026 (Issue #14)
