@@ -1,0 +1,906 @@
+//@version=6
+indicator("Ibo IFVG-CISD 1.7.2", shorttitle = "Ibo IFVG 1.7.2", overlay = true, max_boxes_count = 200, max_lines_count = 500, max_labels_count = 500)
+
+// =====================================================================
+// IBO IFVG-CISD 1.7.2 — für M2 und M5 mit eigenem Profil je Zeitrahmen (ICT: Inversion Fair Value Gap + Change in State of Delivery)
+// LONG (Short spiegelverkehrt):
+// 1 Bärische FVG merken (ab Mindestgröße).
+// 2 Signal: innerhalb von 10 Kerzen schließt eine Kerze über der Oberkante der bärischen FVG (Inversion)
+//           und über der Eröffnung ihrer mittleren Kerze (CISD; M5-Profil mit Toleranz 0,2 × ATR).
+//    → AGGRESSIVER Einstieg auf Schluss dieser Kerze (zuschaltbar).
+// 3 PLAN = KONSERVATIVER Einstieg: Limit an der Kante der IFVG beim Rücklauf (empfohlen: in allen Tests besser).
+//   Alarme: Plan (mit aggressivem Einstieg in derselben Nachricht) → gefüllt / ungültig (Limit löschen), nahe Limit zuschaltbar.
+// 4 SL unter dem Tief der Bewegung (letzte 20 Kerzen). TP: Swing (nächstes Swing-Hoch mit Mindest-RR, Standard)
+//   oder fester RR 2,0 / 2,5 / 3,0 je Einstieg.
+// 5 M15-FVG (fest): Signal nur, wenn das Tief der Bewegung (20 Kerzen) eine offene bullische M15-FVG erreicht hat
+//   (auch wenn der Docht durchsticht). M2 zusätzlich: nur frische M15-FVG (in der Bewegung zum ersten Mal berührt).
+//   Sonst grau ohne Alarm.
+// 6 Bestätigungen → Stufe A+ (2–3), A (1), B (0):
+//   M5-Profil: Killzone (London 08–11 Wien, NY AM 08:30–11, Silver Bullet 10–11, NY PM 13:30–16 NY),
+//              FVG (neue bullische FVG auf der Signal-Kerze oder den 2 Kerzen danach), Displacement (Körper ≥ 1 × ATR).
+//   M2-Profil: Discount/Premium (Entry auf der richtigen Seite der 50-%-Linie der letzten ≈ 250 Min.), Displacement, FVG.
+//              Stufe B wird auf M2 nicht angezeigt (im Test klar negativ).
+// Handelszeiten (zuschaltbar, deutsche Zeit, 2 Fenster): Signale außerhalb grau ohne Alarm.
+// Trend-Filter (M5/M15/H1/H2/H4): mit dem Trend = normale Signale; gegen den Trend oder neutral = grau (⚠, ohne Alarm)
+//   oder ausgeblendet.
+// Profil (Auto/M2/M5): M2 = Mindest-RR 2,5 + FVG 0,4 × ATR, M5 = Mindest-RR 1,5 + FVG 0,3 × ATR + CISD-Toleranz 0,2 × ATR.
+//   Auto: M1–M3 → M2-Profil, sonst M5-Profil.
+// Anzeige: lila Rahmen genau um die invertierte FVG, Label an der Signal-Kerze: blau = läuft, grün = Gewinn,
+//   rot = Verlust, grau = kein Trade (Summe in R).
+// 1.7: Handelszeiten · TP wählbar · nur frische M15-FVG auf M2 · Stufe B auf M2 aus · weniger Alarme (Plan + aggressiv
+//   in einer Nachricht, nahe Limit Standard aus, nur noch „Any alert() function call“) · CISD-Linie und IFVG-Rahmen
+//   verlängerbar · Rahmen-Linie wählbar · Statistik-Zeilen schaltbar · Einstellungen gekürzt und wie HTF geordnet ·
+//   M15-Box links begrenzt (Laufzeitfehler RE10026).
+// 1.7.1: Schalter „Einstiegs-FVG ohne Ablehnung“ (Standard aus) · Art der 3. Kerze der Einstiegs-FVG im Label
+//   (Kons = Schluss im Docht von Kerze 2, Exp = Schluss über Hoch/unter Tief, Abl = Gegenkerze schließt im Körper).
+// 1.7.2: USDX-Bestätigung (Standard an): Gold-Signal nur, wenn der H4-Trend von PEPPERSTONE:USDX in die Gegenrichtung
+//   zeigt (Gold Long → USDX abwärts), sonst grau ohne Alarm · M5: mit USDX-Bestätigung Alarm schon ab Stufe B
+//   (Standard an) · Hinweis „USDX ✓“ im Label, wenn der USDX in den letzten 3 Kerzen eine große Kerze
+//   (Körper ≥ 1 × USDX-ATR) gegen das Gold-Signal hatte (nur Anzeige).
+// Limit ungültig: Schluss unter der IFVG, TP vor Füllung oder 2 Stunden ohne Rücklauf.
+// Alle Signale nur auf Kerzenschluss.
+// =====================================================================
+
+// ---------- Eingaben (30) ----------
+string G_P = "Profil"
+string profIn = input.string("Auto", "Profil", options = ["Auto", "M2", "M5"], group = G_P, tooltip = "Auto: M2-Werte auf M1–M3, sonst M5-Werte. M2: Mindest-RR 2,5, FVG 0,4 × ATR, Bestätigungen Disc/Prem, Displacement, FVG, nur frische M15-FVG, Stufe B ausgeblendet. M5: Mindest-RR 1,5, FVG 0,3 × ATR, CISD-Toleranz 0,2 × ATR, Bestätigungen Killzone, FVG, Displacement.")
+
+string G_S = "Setup"
+string tpMode = input.string("Swing", "Take Profit", options = ["Swing", "RR 2,0", "RR 2,5", "RR 3,0"], group = G_S, tooltip = "Swing: nächstes Swing-Hoch/-Tief mit Mindest-RR (im Test klar am besten). RR: fester TP je Einstieg (aggressiv ab Schlusskurs, Limit ab IFVG-Kante).")
+bool noRej = input.bool(false, "Einstiegs-FVG ohne Ablehnung", group = G_S, tooltip = "3. Kerze der Einstiegs-FVG (der FVG, die invertiert wird): Ablehnung = Gegenkerze, die im Körper der 2. Kerze schließt. An: solche Signale grau ohne Alarm. Test netto (Gold): M5 81 statt 109 Signale bei gleichem R und kleinerem Drawdown, M2 20 statt 28 Signale.")
+
+string G_T = "Trend-Filter"
+string trendTf = input.string("H1", "Trend-Filter (übergeordneter Zeitrahmen)", options = ["Aus", "M5", "M15", "H1", "H2", "H4"], group = G_T, tooltip = "Trend aufwärts = nur LONG-Signale, abwärts = nur SHORT-Signale. Neutral = kein Signal mit Trend. Trend = Strukturbruch (wie in der Tabelle).")
+string ctMode = input.string("grau markieren", "Gegen-Trend-Signale", options = ["grau markieren", "ausblenden"], group = G_T, tooltip = "grau markieren: Signal sichtbar (⚠), aber ohne Alarm. ausblenden: Signal erscheint gar nicht.")
+bool usdOn = input.bool(true, "USDX-Bestätigung (H4)", group = G_T, tooltip = "Gold-Signal zählt nur, wenn der H4-Trend des USDX (PEPPERSTONE:USDX, gleiche Trend-Logik) in die Gegenrichtung zeigt: Gold Long → USDX abwärts, Gold Short → USDX aufwärts. Sonst grau ohne Alarm (⚠ gegen USDX). Test netto Gold M5: 73 statt 109 Signale, +104 statt +108 R, Drawdown 17 statt 24 R. Für Gold gedacht.")
+
+string G_H = "Handelszeiten"
+bool hzOn = input.bool(false, "Nur in meinen Handelszeiten", group = G_H, tooltip = "Deutsche Zeit. Signale außerhalb der Fenster sind grau und ohne Alarm.")
+string hz1 = input.session("0800-1200", "Fenster 1", group = G_H)
+string hz2 = input.session("1400-2200", "Fenster 2", group = G_H)
+
+string G_A = "Alarme"
+string minGrade = input.string("A", "Alarme ab Stufe", options = ["B", "A", "A+"], group = G_A, tooltip = "A+ = 2–3 Bestätigungen, A = 1, B = keine. Im TradingView-Alarm die Bedingung 'Any alert() function call' wählen. Der Plan-Alarm enthält den aggressiven Einstieg, wenn er angezeigt wird.")
+bool usdB = input.bool(true, "M5: mit USDX-Bestätigung Alarm schon ab B", group = G_A, tooltip = "Nur M5-Profil, nur wenn USDX-Bestätigung an ist und „Alarme ab Stufe“ auf A steht: dann gibt auch Stufe B einen Alarm. Test netto Gold M5: 94 Signale +136 R (Hälften +66/+70) statt 73 Signale +104 R, aber Drawdown 28 statt 17 R.")
+bool nearOn = input.bool(false, "Alarm: Preis nahe am Limit", group = G_A)
+bool alLim = input.bool(true, "Alarm: Limit gefüllt / ungültig", group = G_A)
+
+string G_D = "Anzeige"
+bool showAgg = input.bool(true, "Aggressiven Einstieg anzeigen", group = G_D, tooltip = "Dreieck auf der Signal-Kerze und Zusatz im Plan-Alarm. Empfohlen ist der Limit-Einstieg.")
+bool showFrame = input.bool(true, "IFVG-Rahmen anzeigen", group = G_D, tooltip = "Lila Rahmen genau um die invertierte FVG – ohne Füllung, damit FVG-Indikatoren (z. B. Nephew Sam) sichtbar bleiben.")
+string frameSt = input.string("durchgehend", "Rahmen-Linie", options = ["durchgehend", "gestrichelt", "gepunktet"], group = G_D)
+int frameW = input.int(2, "Rahmen-Stärke", minval = 1, maxval = 3, group = G_D)
+int boxExt = input.int(10, "IFVG-Rahmen verlängern (Kerzen)", minval = 0, maxval = 200, group = G_D, tooltip = "So viele Kerzen reicht der Rahmen nach rechts über die Signal-Kerze hinaus.")
+bool showCisd = input.bool(true, "CISD markieren", group = G_D, tooltip = "Schwarze Linie auf der Eröffnung der mittleren FVG-Kerze (CISD-Level), rechts daneben „CISD“.")
+int cisdW = input.int(1, "CISD-Linie Stärke", minval = 1, maxval = 3, group = G_D, tooltip = "Steuert Linie und Schrift: 1 = winzig, 2 = klein, 3 = normal.")
+int cisdExt = input.int(10, "CISD-Linie verlängern (Kerzen)", minval = 0, maxval = 200, group = G_D, tooltip = "So viele Kerzen reicht die Linie nach rechts über die Signal-Kerze hinaus.")
+bool showM15 = input.bool(false, "M15-FVG-Zone anzeigen", group = G_D, tooltip = "Zeichnet die M15-FVG, die das Signal ausgelöst hat (hellblau).")
+bool showStrip = input.bool(true, "Trendstreifen anzeigen", group = G_D, tooltip = "Streifen am unteren Rand: grün = Trend aufwärts, rot = abwärts, leer = neutral.")
+bool showTbl = input.bool(true, "Tabelle anzeigen", group = G_D)
+bool showStat = input.bool(true, "Statistik in der Tabelle", group = G_D, tooltip = "Die Zeilen „Statistik“ und „Long / Short“ (nur Alarm-Signale, vor Kosten).")
+string tblSizeIn = input.string("small", "Tabellengröße", options = ["tiny", "small", "normal", "large"], group = G_D)
+
+string G_L = "Lot-Rechner"
+bool lotOn = input.bool(true, "Lot in der Tabelle anzeigen", group = G_L)
+float depot = input.float(3300.0, "Depot (€)", minval = 100.0, step = 100.0, group = G_L)
+float riskPct = input.float(0.5, "Risiko pro Einstieg (%)", minval = 0.1, step = 0.1, group = G_L)
+float ctIn = input.float(0.0, "Kontraktgröße pro Lot (0 = Auto)", minval = 0.0, group = G_L, tooltip = "Auto: XAUUSD 100, XAGUSD 5000, Indizes 1, SPOTCRUDE 100, Krypto 1. Bitte im MetaTrader unter Symbol → Spezifikation (Kontraktgröße) prüfen.")
+
+// ---------- Profil + feste Werte ----------
+int tfSec = timeframe.in_seconds()
+string prof = profIn == "Auto" ? (tfSec <= 180 ? "M2" : "M5") : profIn
+float minRR = prof == "M2" ? 2.5 : 1.5
+float fvgMinAtr = prof == "M2" ? 0.4 : 0.3
+float fixRR = tpMode == "RR 2,0" ? 2.0 : tpMode == "RR 2,5" ? 2.5 : tpMode == "RR 3,0" ? 3.0 : 0.0   // 0 = Swing-TP
+float tfMin = math.max(1.0, tfSec / 60.0)
+int LOOKT = math.max(5, math.round(100.0 / tfMin))
+int PDT = math.max(10, math.round(250.0 / tfMin))
+bool confM2 = prof == "M2"             // Bestätigungen: M2 = Disc/Prem, Displacement, FVG · sonst Killzone, FVG, Displacement
+float CISDTOL = prof == "M5" ? 0.2 : 0.0   // CISD zählt schon bis 0,2 × ATR vor dem Level (nur M5-Profil)
+int LOOK = 20                          // Bewegung für den SL (Kerzen)
+int LOOKSW = LOOKT                     // Sweep: ≈ 100 Min.
+int PDLEN = PDT                        // Premium/Discount: ≈ 250 Min.
+float SLBUF = 0.05
+float DISP = 1.0
+int MAXAGE = math.max(1, math.round(120.0 / tfMin))   // Limit gilt 2 Stunden (M5 = 24 Kerzen, M2 = 60 Kerzen)
+int TRACK = 300
+int MAXF = 10
+int MAXSW = 20
+float NEARATR = 0.5
+int SWLEN = 20                         // Swing-Stärke für den TP (Kerzen je Seite)
+int MAXINV = 10                        // max. Kerzen bis zur Inversion (Test 16.12.: 10 besser als 12/15/20)
+float MINSL = 0.5                      // Mindest-SL (× ATR)
+int HISTN = 50                         // Historie: Anzahl Signale
+int MAXBACK = 4900                     // Zeichnungen höchstens so weit zurück (Laufzeitfehler RE10026)
+string TK = syminfo.ticker
+string USYM = "PEPPERSTONE:USDX"         // USDX für die Bestätigung (Pepperstone, wie im Test)
+int UDSPN = 3                          // „USDX ✓“: große USDX-Kerze in den letzten 3 Kerzen
+float ctAuto = TK == "XAUUSD" ? 100.0 : TK == "XAGUSD" ? 5000.0 : TK == "SPOTCRUDE" ? 100.0 : 1.0
+float CT = ctIn > 0 ? ctIn : ctAuto
+float fxQ2E = nz(request.currency_rate(syminfo.currency, "EUR"), 1.0)
+string tblSize = tblSizeIn == "tiny" ? size.tiny : tblSizeIn == "normal" ? size.normal : tblSizeIn == "large" ? size.large : size.small
+string frStyle = frameSt == "durchgehend" ? line.style_solid : frameSt == "gestrichelt" ? line.style_dashed : line.style_dotted
+
+// ---------- Typ ----------
+type Sig
+    int dir
+    float top
+    float bot
+    int bar
+    int fBar
+    float aggE
+    float consE
+    float sl
+    float tp                            // TP Limit (bei Swing auch aggressiv)
+    float tpA                           // TP aggressiv
+    float rrA
+    float rrC
+    int stars                           // Anzahl Bestätigungen (0–3)
+    bool sweep
+    bool kz
+    bool pd
+    bool disp
+    bool fvg = false
+    bool m15 = false
+    bool ok = false                     // mit Trend, in (frischer) M15-FVG, in Handelszeit → normale Farbe, Alarm möglich
+    bool fresh = true                   // M15-FVG in dieser Bewegung zum ersten Mal berührt
+    bool inHz = true
+    bool uOk = true                     // USDX-H4 zeigt gegen das Gold-Signal
+    bool uDsp = false                   // „USDX ✓“: große USDX-Kerze gegen das Gold-Signal (letzte 3 Kerzen)
+    bool hid = false                    // M2 Stufe B: nicht anzeigen
+    int k3 = 3                          // 3. Kerze der Einstiegs-FVG: 0 Kons, 1 Exp, 2 Abl, 3 sonstige
+    float lbY
+    float mTop
+    float mBot
+    int mBar
+    bool alerted = false
+    int aState = 1
+    int aRes = 0
+    int cState = 0
+    int cRes = 0
+    int cBar
+    bool fin = false
+    bool nearArmed = false
+    bool nearSent = false
+    float rA = 0.0
+    float rC = 0.0
+    bool wt = true
+    float cisd
+    int midBar
+    float swLvl
+    box bx
+    line lnS
+    line lnT
+    line lnTA
+    line lnC
+    label lb
+    line lnCi
+    label lbCi
+    box bxM
+
+// ---------- Basiswerte ----------
+bool bc = barstate.isconfirmed
+float atr = nz(ta.atr(14), syminfo.mintick)
+string tfName = tfSec < 3600 ? "M" + str.tostring(math.round(tfSec / 60)) : "H" + str.tostring(math.round(tfSec / 3600))
+int minGradeV = minGrade == "A+" ? 3 : minGrade == "A" ? 2 : 1
+
+// Bewegung, Sweep, Premium/Discount
+float lowL = ta.lowest(low, LOOK)
+float highL = ta.highest(high, LOOK)
+float rngMid = (ta.highest(high, PDLEN) + ta.lowest(low, PDLEN)) / 2.0
+float swLowL = ta.lowest(low, LOOKSW)
+float swHighL = ta.highest(high, LOOKSW)
+int swLOff = -ta.lowestbars(low, LOOKSW)
+int swHOff = -ta.highestbars(high, LOOKSW)
+float prevLowS = swLowL[swLOff + 1]
+float prevHighS = swHighL[swHOff + 1]
+
+// Killzones
+bool kzLon = not na(time(timeframe.period, "0800-1100", "Europe/Vienna"))
+bool kzNy = not na(time(timeframe.period, "0830-1100", "America/New_York"))
+bool kzSb = not na(time(timeframe.period, "1000-1100", "America/New_York"))
+bool kzPm = not na(time(timeframe.period, "1330-1600", "America/New_York"))
+bool kzNow = kzLon or kzNy or kzSb or kzPm
+
+// Handelszeiten (deutsche Zeit)
+bool inHzNow = not hzOn or not na(time(timeframe.period, hz1, "Europe/Berlin")) or not na(time(timeframe.period, hz2, "Europe/Berlin"))
+
+// Trend (Strukturbruch, zuletzt abgeschlossene Kerze des Zeitrahmens) – Tabelle und Trend-Filter
+f_bos(int len) =>
+    float bph = ta.pivothigh(high, len, len)
+    float bpl = ta.pivotlow(low, len, len)
+    var float lastH = na
+    var float lastL = na
+    var int bt = 0
+    if not na(bph)
+        lastH := bph
+    if not na(bpl)
+        lastL := bpl
+    if not na(lastH) and close > lastH
+        bt := 1
+    else if not na(lastL) and close < lastL
+        bt := -1
+    bt
+int trH4 = nz(request.security(syminfo.tickerid, "240", f_bos(5)[1], lookahead = barmerge.lookahead_on))
+int trH2 = nz(request.security(syminfo.tickerid, "120", f_bos(5)[1], lookahead = barmerge.lookahead_on))
+int trH1 = nz(request.security(syminfo.tickerid, "60", f_bos(5)[1], lookahead = barmerge.lookahead_on))
+int trM15 = nz(request.security(syminfo.tickerid, "15", f_bos(5)[1], lookahead = barmerge.lookahead_on))
+int trM5 = nz(request.security(syminfo.tickerid, "5", f_bos(5)[1], lookahead = barmerge.lookahead_on))
+
+int trSel = trendTf == "M5" ? trM5 : trendTf == "M15" ? trM15 : trendTf == "H1" ? trH1 : trendTf == "H2" ? trH2 : trendTf == "H4" ? trH4 : 0
+
+// USDX: H4-Trend (gleiche Logik, abgeschlossene H4-Kerze) und große Kerzen (Körper ≥ 1 × USDX-ATR) im Chart-Zeitrahmen
+int uH4 = nz(request.security(USYM, "240", f_bos(5)[1], lookahead = barmerge.lookahead_on))
+f_udsp() =>
+    float ua = ta.atr(14)
+    [ta.barssince(close < open and open - close >= ua), ta.barssince(close > open and close - open >= ua)]
+[uDnB, uUpB] = request.security(USYM, timeframe.period, f_udsp())
+
+f_arrow(int b) =>
+    b == 1 ? "▲" : b == -1 ? "▼" : "–"
+
+f_px(float v) =>
+    str.tostring(v, format.mintick)
+
+f_grade(int s) =>
+    s >= 2 ? "A+" : s == 1 ? "A" : "B"
+
+f_gv(string g) =>
+    g == "A+" ? 3 : g == "A" ? 2 : 1
+
+// Alarm-Stufe erreicht? M5 mit USDX-Bestätigung schon ab B (nur wenn „Alarme ab Stufe“ = A)
+f_alOk(Sig g) =>
+    f_gv(f_grade(g.stars)) >= (usdOn and usdB and not confM2 and minGrade == "A" and g.uOk ? 1 : minGradeV)
+
+// Bestätigungen je Profil zählen
+f_conf(Sig g) =>
+    confM2 ? (g.pd ? 1 : 0) + (g.disp ? 1 : 0) + (g.fvg ? 1 : 0) : (g.kz ? 1 : 0) + (g.fvg ? 1 : 0) + (g.disp ? 1 : 0)
+
+f_res(int r) =>
+    r == 1 ? "✓" : r == -1 ? "✗" : "–"
+
+f_why(Sig g) =>
+    string w = ""
+    if g.kz and not confM2
+        w += " · KZ"
+    if g.pd and confM2
+        w += g.dir == 1 ? " · Disc" : " · Prem"
+    if g.disp
+        w += " · Disp"
+    if g.fvg
+        w += " · FVG"
+    w
+
+f_k3txt(int k) =>
+    k == 0 ? "Kons" : k == 1 ? "Exp" : k == 2 ? "Abl" : "–"
+
+f_tip(Sig g) =>
+    string w = f_why(g)
+    string warn = (g.wt ? "" : " · gegen den Trend") + (usdOn and not g.uOk ? " · gegen USDX" : "") + (g.m15 ? (g.fresh ? "" : " · M15-FVG schon berührt") : " · nicht in M15-FVG") + (g.inHz ? "" : " · außerhalb Handelszeit") + (noRej and g.k3 == 2 ? " · Ablehnungs-Kerze" : "")
+    "iFVG " + (g.dir == 1 ? "LONG" : "SHORT") + " · Stufe " + f_grade(g.stars) + warn + "\nBestätigungen: " + (w == "" ? "keine" : str.substring(w, 3)) + (g.m15 ? "\nM15-FVG " + f_px(g.mBot) + " – " + f_px(g.mTop) : "") + "\n3. Kerze Einstiegs-FVG: " + (g.k3 == 0 ? "Konsolidierung" : g.k3 == 1 ? "Expansion" : g.k3 == 2 ? "Ablehnung" : "sonstige") + "\nUSDX-H4 " + (g.uOk ? (g.dir == 1 ? "▼" : "▲") : "nicht gegenläufig") + (g.uDsp ? " · USDX ✓ (große USDX-Kerze gegen Gold)" : "") + (g.sweep ? "\nSweep: " + (g.dir == 1 ? "SSL" : "BSL") + " " + f_px(g.swLvl) : "") + "\nLimit " + f_px(g.consE) + " · SL " + f_px(g.sl) + " · TP " + f_px(g.tp) + " · RR " + str.tostring(g.rrC, "#.#") + (showAgg ? "\nAggressiv " + f_px(g.aggE) + " · TP " + f_px(g.tpA) + " · RR " + str.tostring(g.rrA, "#.#") : "") + "\n" + (confM2 ? "Disc/Prem = Discount/Premium · " : "KZ = Killzone · ") + "Disp = große Signal-Kerze · FVG = neue FVG in Signalrichtung (Signal-Kerze + 2)"
+
+f_lbl(Sig g) =>
+    string t = (g.ok ? "" : "⚠ ") + (g.dir == 1 ? "LONG " : "SHORT ") + f_grade(g.stars) + " " + str.tostring(g.rrC, "#.#") + " · " + f_k3txt(g.k3) + (g.uDsp ? " · USDX ✓" : "")
+    if g.aState == 2 or g.cState >= 2
+        string kTxt = "K " + (g.cState == 3 ? "–" : g.cState == 2 ? f_res(g.cRes) : "…")
+        t := t + "\n" + (showAgg ? "A " + (g.aState == 2 ? f_res(g.aRes) : "…") + "  " : "") + kTxt
+    t
+
+f_head(Sig g) =>
+    syminfo.ticker + " " + tfName + " " + (g.dir == 1 ? "LONG" : "SHORT")
+
+// Plan-Alarm: Limit, bei angezeigtem aggressivem Einstieg in derselben Nachricht
+f_planMsg(Sig g, bool late) =>
+    string m = f_head(g) + " " + f_grade(g.stars) + f_why(g) + (g.uDsp ? " · USDX ✓" : "") + (late ? " (nachträglich)" : "") + " · Plan: Limit " + f_px(g.consE) + " · SL " + f_px(g.sl) + " · TP " + f_px(g.tp) + " · RR " + str.tostring(g.rrC, "#.#")
+    if showAgg and not late
+        m += " | aggressiv jetzt " + f_px(g.aggE) + (g.tpA != g.tp ? " · TP " + f_px(g.tpA) : "") + " · RR " + str.tostring(g.rrA, "#.#")
+    m
+
+f_al(string msg, bool on) =>
+    if on
+        alert(msg, alert.freq_all)
+    0
+
+// ---------- Swings (für den TP) ----------
+float ph = ta.pivothigh(high, SWLEN, SWLEN)
+float pl = ta.pivotlow(low, SWLEN, SWLEN)
+var array<float> hP = array.new<float>()
+var array<float> lP = array.new<float>()
+if bc
+    int i = array.size(hP) - 1
+    while i >= 0
+        if high > array.get(hP, i)
+            array.remove(hP, i)
+        i -= 1
+    int j = array.size(lP) - 1
+    while j >= 0
+        if low < array.get(lP, j)
+            array.remove(lP, j)
+        j -= 1
+    if not na(ph)
+        array.push(hP, ph)
+        if array.size(hP) > MAXSW
+            array.shift(hP)
+    if not na(pl)
+        array.push(lP, pl)
+        if array.size(lP) > MAXSW
+            array.shift(lP)
+
+f_tp(bool isL, float entry, float risk) =>
+    float res = na
+    array<float> arr = isL ? hP : lP
+    int q = 0
+    while q < array.size(arr)
+        float v = array.get(arr, q)
+        if isL ? (v > entry and (v - entry) / risk >= minRR) : (v < entry and (entry - v) / risk >= minRR)
+            res := na(res) ? v : isL ? math.min(res, v) : math.max(res, v)
+        q += 1
+    res
+
+// ---------- Zähler ----------
+// st: 0 Signale, 1 aggr. TP, 2 aggr. SL, 3 Limit gefüllt, 4 kons. TP, 5 kons. SL, 6 Signale mit Sweep, 7 Signale mit Alarm
+var array<int> st = array.new<int>(8, 0)
+// rs: 0 R aggressiv, 1 R konservativ, 2 R mit Sweep, 3 R ohne Sweep, 4 R Stufe A+, 5 R Stufe A, 6 R Stufe B
+var array<float> rs = array.new<float>(9, 0.0)   // 7 R mit Trend in M15-FVG, 8 R übrige (grau)
+// Tabellen-Statistik, nur Alarm-Signale: Index = Richtung (0 Long, 1 Short) * 2 + Einstieg (0 aggressiv, 1 Limit)
+var array<int> tbW = array.new<int>(4, 0)        // TP
+var array<int> tbL = array.new<int>(4, 0)        // SL
+var array<float> tbR = array.new<float>(4, 0.0)  // R
+var array<int> tbN = array.new<int>(2, 0)        // Alarm-Signale je Richtung
+
+f_count(Sig g, float r, int slot) =>
+    array.set(rs, slot, array.get(rs, slot) + r)
+    int sw = g.sweep ? 2 : 3
+    array.set(rs, sw, array.get(rs, sw) + r)
+    string gr = f_grade(g.stars)
+    int gi = gr == "A+" ? 4 : gr == "A" ? 5 : 6
+    array.set(rs, gi, array.get(rs, gi) + r)
+    int ti = g.ok ? 7 : 8
+    array.set(rs, ti, array.get(rs, ti) + r)
+    if g.alerted
+        int xi = (g.dir == 1 ? 0 : 2) + (slot == 0 ? 0 : 1)
+        array.set(tbR, xi, array.get(tbR, xi) + r)
+        if r > 0
+            array.set(tbW, xi, array.get(tbW, xi) + 1)
+        else
+            array.set(tbL, xi, array.get(tbL, xi) + 1)
+    0
+
+f_addR(Sig g, float r, int slot) =>
+    if slot == 0
+        g.rA += r
+    else
+        g.rC += r
+    if not g.hid
+        f_count(g, r, slot)
+    0
+
+// ---------- offene FVGs, die invertiert werden können ----------
+// bärische FVGs (für Longs) und bullische FVGs (für Shorts): Oberkante, Unterkante, Kerze, Eröffnung der mittleren Kerze
+var array<float> dTop = array.new<float>()
+var array<float> dBot = array.new<float>()
+var array<int> dBar = array.new<int>()
+var array<float> dMid = array.new<float>()
+var array<int> dCls = array.new<int>()
+var array<float> uTop = array.new<float>()
+var array<float> uBot = array.new<float>()
+var array<int> uBar = array.new<int>()
+var array<float> uMid = array.new<float>()
+var array<int> uCls = array.new<int>()
+
+var array<Sig> sigs = array.new<Sig>()
+
+// ---------- bestehende Signale verwalten ----------
+if bc
+    int k = array.size(sigs) - 1
+    while k >= 0
+        Sig g = array.get(sigs, k)
+        bool isL = g.dir == 1
+        if not g.fin and bar_index > g.bar
+            bool slHit = isL ? low <= g.sl : high >= g.sl
+            bool tpHit = isL ? high >= g.tp : low <= g.tp
+            bool tpHitA = isL ? high >= g.tpA : low <= g.tpA
+            bool chg = false
+            // aggressiver Einstieg (läuft ab der Signal-Kerze)
+            if g.aState == 1
+                if slHit
+                    g.aState := 2
+                    g.aRes := -1
+                    array.set(st, 2, array.get(st, 2) + 1)
+                    f_addR(g, -1.0, 0)
+                    chg := true
+                else if tpHitA
+                    g.aState := 2
+                    g.aRes := 1
+                    array.set(st, 1, array.get(st, 1) + 1)
+                    f_addR(g, g.rrA, 0)
+                    chg := true
+                else if bar_index - g.bar > TRACK
+                    g.aState := 2
+                    chg := true
+            // konservativer Einstieg (Limit an der IFVG)
+            if g.cState == 0
+                bool fill = isL ? low <= g.consE : high >= g.consE
+                bool broken = isL ? close < g.bot : close > g.top
+                if fill
+                    g.cState := 1
+                    g.cBar := bar_index
+                    array.set(st, 3, array.get(st, 3) + 1)
+                    if g.alerted
+                        f_al(f_head(g) + " Limit gefüllt " + f_px(g.consE), alLim)
+                    if slHit
+                        g.cState := 2
+                        g.cRes := -1
+                        array.set(st, 5, array.get(st, 5) + 1)
+                        f_addR(g, -1.0, 1)
+                    chg := true
+                else if broken or tpHit or bar_index - g.bar > MAXAGE
+                    g.cState := 3
+                    if g.alerted
+                        f_al(f_head(g) + " Limit ungültig → löschen", alLim)
+                    chg := true
+                else
+                    float dist = isL ? close - g.consE : g.consE - close
+                    if dist > NEARATR * atr
+                        g.nearArmed := true
+                    else if g.nearArmed and not g.nearSent and dist > 0
+                        g.nearSent := true
+                        if g.alerted
+                            f_al(f_head(g) + " nahe Limit " + f_px(g.consE), nearOn)
+            else if g.cState == 1 and bar_index > g.cBar
+                if slHit
+                    g.cState := 2
+                    g.cRes := -1
+                    array.set(st, 5, array.get(st, 5) + 1)
+                    f_addR(g, -1.0, 1)
+                    chg := true
+                else if tpHit
+                    g.cState := 2
+                    g.cRes := 1
+                    array.set(st, 4, array.get(st, 4) + 1)
+                    f_addR(g, g.rrC, 1)
+                    chg := true
+                else if bar_index - g.cBar > TRACK
+                    g.cState := 2
+                    chg := true
+            bool active = g.aState == 1 or g.cState <= 1
+            if active
+                line.set_x2(g.lnS, bar_index + 1)
+                line.set_x2(g.lnT, bar_index + 1)
+                if g.aState == 1
+                    line.set_x2(g.lnTA, bar_index + 1)
+                if g.cState == 0
+                    line.set_x2(g.lnC, bar_index + 1)
+            else
+                g.fin := true
+                line.delete(g.lnS)
+                line.delete(g.lnT)
+                line.delete(g.lnTA)
+                line.delete(g.lnC)
+                float net = (showAgg ? g.rA : 0.0) + g.rC
+                bool traded = (showAgg and g.aRes != 0) or g.cRes != 0
+                color c = not traded ? color.gray : net > 0 ? color.green : net < 0 ? color.red : color.gray
+                label.set_color(g.lb, color.new(c, 20))
+            if chg or g.fin
+                label.set_text(g.lb, f_lbl(g))
+        k -= 1
+    // Historie begrenzen
+    while array.size(sigs) > HISTN
+        Sig o = array.shift(sigs)
+        box.delete(o.bx)
+        line.delete(o.lnS)
+        line.delete(o.lnT)
+        line.delete(o.lnTA)
+        line.delete(o.lnC)
+        label.delete(o.lb)
+        line.delete(o.lnCi)
+        label.delete(o.lbCi)
+        box.delete(o.bxM)
+
+// ---------- M15-FVGs (offen, Signal nur, wenn das Extrem der Bewegung eine davon erreicht hat) ----------
+// bullische M15-FVG = Unterstützung für Longs, bärische = Widerstand für Shorts; ungültig, wenn ein Schluss die Außenkante bricht
+[mH1, mL1, mH3, mL3] = request.security(syminfo.tickerid, "15", [high[1], low[1], high[3], low[3]], lookahead = barmerge.lookahead_on)
+bool chM15 = timeframe.change("15")
+var array<float> mbT = array.new<float>()
+var array<float> mbB = array.new<float>()
+var array<int> mbI = array.new<int>()
+var array<float> msT = array.new<float>()
+var array<float> msB = array.new<float>()
+var array<int> msI = array.new<int>()
+var array<int> mbF = array.new<int>()     // Kerze der ersten Berührung (−1 = noch unberührt)
+var array<int> msF = array.new<int>()
+f_m15add(bool bull, float top, float bot) =>
+    array<float> T = bull ? mbT : msT
+    array<float> Bo = bull ? mbB : msB
+    array<int> I = bull ? mbI : msI
+    array<int> F = bull ? mbF : msF
+    array.push(T, top)
+    array.push(Bo, bot)
+    array.push(I, bar_index)
+    array.push(F, -1)
+    if array.size(T) > 30
+        array.shift(T)
+        array.shift(Bo)
+        array.shift(I)
+        array.shift(F)
+    0
+if bc
+    if chM15 and not na(mL1) and not na(mH3)
+        if mL1 > mH3
+            f_m15add(true, mL1, mH3)
+        if mH1 < mL3
+            f_m15add(false, mL3, mH1)
+    int zb = array.size(mbT) - 1
+    while zb >= 0
+        if close < array.get(mbB, zb)
+            array.remove(mbT, zb)
+            array.remove(mbB, zb)
+            array.remove(mbI, zb)
+            array.remove(mbF, zb)
+        else if array.get(mbF, zb) < 0 and bar_index > array.get(mbI, zb) and low <= array.get(mbT, zb)
+            array.set(mbF, zb, bar_index)
+        zb -= 1
+    int zs = array.size(msT) - 1
+    while zs >= 0
+        if close > array.get(msT, zs)
+            array.remove(msT, zs)
+            array.remove(msB, zs)
+            array.remove(msI, zs)
+            array.remove(msF, zs)
+        else if array.get(msF, zs) < 0 and bar_index > array.get(msI, zs) and high >= array.get(msB, zs)
+            array.set(msF, zs, bar_index)
+        zs -= 1
+int extOffL = -ta.lowestbars(low, LOOK)
+int extOffH = -ta.highestbars(high, LOOK)
+
+// neueste M15-FVG, die das Extrem der Bewegung erreicht hat: [Oberkante, Unterkante, Kerze, frisch] (na = keine)
+// frisch = die Zone wurde in dieser Bewegung (letzte 20 Kerzen) zum ersten Mal berührt
+f_m15(bool isL) =>
+    float ext = isL ? lowL : highL
+    int extBar = bar_index - (isL ? extOffL : extOffH)
+    array<float> T = isL ? mbT : msT
+    array<float> Bo = isL ? mbB : msB
+    array<int> I = isL ? mbI : msI
+    array<int> F = isL ? mbF : msF
+    float rT = na
+    float rB = na
+    int rI = na
+    bool rF = false
+    int q = 0
+    while q < array.size(T)
+        bool tap = isL ? ext <= array.get(T, q) : ext >= array.get(Bo, q)
+        if tap and array.get(I, q) < extBar and (na(rI) or array.get(I, q) > rI)
+            rT := array.get(T, q)
+            rB := array.get(Bo, q)
+            rI := array.get(I, q)
+            rF := array.get(F, q) >= bar_index - LOOK
+        q += 1
+    [rT, rB, rI, rF]
+
+// neue FVG auf dieser Kerze (ab Mindestgröße)
+float fMin = atr * fvgMinAtr
+bool newBear = bc and high < low[2] and low[2] - high >= fMin
+bool newBull = bc and low > high[2] and low - high[2] >= fMin
+
+// 3. Kerze einer FVG nach Schlusskurs (dir = Richtung der FVG): 0 Konsolidierung, 1 Expansion, 2 Ablehnung, 3 sonstige
+f_k3(int dir, float o2, float c2, float h2, float l2, float o3, float c3) =>
+    float bEdge = dir == 1 ? math.max(o2, c2) : math.min(o2, c2)
+    float bOther = dir == 1 ? math.min(o2, c2) : math.max(o2, c2)
+    bool isExp = dir == 1 ? c3 > h2 : c3 < l2
+    bool isKons = dir == 1 ? c3 >= bEdge : c3 <= bEdge
+    bool isAbl = dir == 1 ? (c3 < o3 and c3 < bEdge and c3 >= bOther) : (c3 > o3 and c3 > bEdge and c3 <= bOther)
+    isExp ? 1 : isKons ? 0 : isAbl ? 2 : 3
+
+// ---------- Signal erzeugen ----------
+f_make(bool isL, float top, float bot, int fbar, float mid, int k3) =>
+    Sig res = na
+    bool wt = trendTf == "Aus" or trSel == (isL ? 1 : -1)
+    float ext = isL ? lowL : highL
+    float prevExt = isL ? prevLowS : prevHighS
+    float swExt = isL ? swLowL : swHighL
+    bool sweep = isL ? swExt < prevExt : swExt > prevExt
+    if wt or ctMode == "grau markieren"
+        float sl = isL ? ext - SLBUF * atr : ext + SLBUF * atr
+        float consE = isL ? top : bot
+        float riskC = math.abs(consE - sl)
+        if riskC >= MINSL * atr and riskC > 0
+            float tpS = f_tp(isL, consE, riskC)
+            if not na(tpS) and (isL ? close < tpS : close > tpS)
+                float riskA = math.abs(close - sl)
+                float tpC = fixRR > 0 ? (isL ? consE + fixRR * riskC : consE - fixRR * riskC) : tpS
+                float tpA = fixRR > 0 ? (isL ? close + fixRR * riskA : close - fixRR * riskA) : tpS
+                bool pd = isL ? consE < rngMid : consE > rngMid
+                bool disp = math.abs(close - open) >= DISP * atr
+                [mT, mB, mI, mFr] = f_m15(isL)
+                bool inM = not na(mI)
+                bool fr = not confM2 or mFr
+                bool uOk = uH4 == (isL ? -1 : 1)
+                bool uDsp = isL ? nz(uDnB, 999) < UDSPN : nz(uUpB, 999) < UDSPN
+                res := Sig.new(dir = isL ? 1 : -1, top = top, bot = bot, bar = bar_index, fBar = fbar, aggE = close, consE = consE, sl = sl, tp = tpC, tpA = tpA, rrA = math.abs(tpA - close) / riskA, rrC = math.abs(tpC - consE) / riskC, stars = 0, sweep = sweep, kz = kzNow, pd = pd, disp = disp, fvg = isL ? newBull : newBear, wt = wt, m15 = inM, fresh = fr, inHz = inHzNow, uOk = uOk, uDsp = uDsp, ok = wt and inM and fr and inHzNow and (not noRej or k3 != 2) and (not usdOn or uOk), k3 = k3, mTop = mT, mBot = mB, mBar = mI, cisd = mid, midBar = fbar - 1, swLvl = prevExt, lbY = isL ? low : high)
+                res.stars := f_conf(res)
+                res.hid := confM2 and res.stars == 0
+    res
+
+// Zeichnen (an der Signal-Kerze g.bar, auch wenn ein M2-Signal erst später sichtbar wird)
+f_draw(Sig g) =>
+    bool isL = g.dir == 1
+    int lim = bar_index - MAXBACK
+    if showFrame
+        g.bx := box.new(math.max(g.fBar - 2, lim), g.top, g.bar + boxExt, g.bot, border_color = color.purple, border_style = frStyle, border_width = frameW, bgcolor = color.new(color.purple, 100), text = "iFVG", text_size = size.tiny, text_color = color.purple, text_halign = text.align_left, text_valign = isL ? text.align_bottom : text.align_top)
+    g.lnS := line.new(g.bar, g.sl, bar_index + 1, g.sl, color = color.red)
+    g.lnT := line.new(g.bar, g.tp, bar_index + 1, g.tp, color = color.green)
+    if showAgg and g.tpA != g.tp and g.aState == 1
+        g.lnTA := line.new(g.bar, g.tpA, bar_index + 1, g.tpA, color = color.green, style = line.style_dotted)
+    if g.cState == 0
+        g.lnC := line.new(g.bar, g.consE, bar_index + 1, g.consE, color = color.gray, style = line.style_dashed)
+    g.lb := label.new(g.bar, g.lbY, f_lbl(g), style = isL ? label.style_label_up : label.style_label_down, color = g.ok ? color.new(color.blue, 30) : color.new(color.gray, 40), textcolor = color.white, size = size.tiny, tooltip = f_tip(g))
+    if showCisd and not na(g.cisd)
+        g.lnCi := line.new(math.max(g.midBar, lim), g.cisd, g.bar + cisdExt, g.cisd, color = color.black, style = line.style_solid, width = cisdW)
+        g.lbCi := label.new(g.bar + cisdExt, g.cisd, "CISD", style = label.style_label_left, color = color.new(color.white, 100), textcolor = color.black, size = cisdW == 3 ? size.normal : cisdW == 2 ? size.small : size.tiny)
+    if showM15 and g.m15
+        g.bxM := box.new(math.max(g.mBar, lim), g.mTop, g.bar, g.mBot, border_color = color.new(#2196F3, 40), border_width = 1, bgcolor = color.new(#2196F3, 88), text = "M15-FVG", text_size = size.tiny, text_color = color.new(#2196F3, 20), text_halign = text.align_left, text_valign = isL ? text.align_bottom : text.align_top)
+    0
+
+// Alarm-Signal zählen und Plan-Alarm senden
+f_alertSig(Sig g, bool late) =>
+    g.alerted := true
+    array.set(st, 7, array.get(st, 7) + 1)
+    array.set(tbN, g.dir == 1 ? 0 : 1, array.get(tbN, g.dir == 1 ? 0 : 1) + 1)
+    alert(f_planMsg(g, late), alert.freq_all)
+    0
+
+f_new(Sig g) =>
+    g.nearArmed := (g.dir == 1 ? close - g.consE : g.consE - close) > NEARATR * atr
+    if not g.hid
+        f_draw(g)
+    array.push(sigs, g)
+    if not g.hid
+        array.set(st, 0, array.get(st, 0) + 1)
+        if g.sweep
+            array.set(st, 6, array.get(st, 6) + 1)
+        if g.ok and f_alOk(g)
+            f_alertSig(g, false)
+    0
+
+// ---------- Inversion + CISD prüfen ----------
+bool sigL = false
+bool sigS = false
+bool ctL = false
+bool ctS = false
+bool blockL = false                    // ein Long-Signal (auch verborgen) blockiert ein Short-Signal auf derselben Kerze
+if bc
+    // Long: Schluss über bärischer FVG und über der Eröffnung ihrer mittleren Kerze
+    int a = array.size(dTop) - 1
+    while a >= 0
+        if bar_index - array.get(dBar, a) > MAXINV
+            array.remove(dTop, a)
+            array.remove(dBot, a)
+            array.remove(dBar, a)
+            array.remove(dMid, a)
+            array.remove(dCls, a)
+        a -= 1
+    int bestL = -1
+    int a2 = array.size(dTop) - 1
+    while a2 >= 0 and bestL < 0
+        if bar_index > array.get(dBar, a2) and close > math.max(array.get(dTop, a2), array.get(dMid, a2) - CISDTOL * atr)
+            bestL := a2
+        a2 -= 1
+    if bestL >= 0
+        float t = array.get(dTop, bestL)
+        float b = array.get(dBot, bestL)
+        int fb = array.get(dBar, bestL)
+        float md = array.get(dMid, bestL)
+        int ce = array.get(dCls, bestL)
+        // alle durchbrochenen bärischen FVGs entfernen
+        int r = array.size(dTop) - 1
+        while r >= 0
+            if close > array.get(dTop, r)
+                array.remove(dTop, r)
+                array.remove(dBot, r)
+                array.remove(dBar, r)
+                array.remove(dMid, r)
+                array.remove(dCls, r)
+            r -= 1
+        Sig g = f_make(true, t, b, fb, md, ce)
+        if not na(g)
+            f_new(g)
+            sigL := g.ok and not g.hid
+            ctL := not g.ok and not g.hid
+            blockL := true
+    // Short: Schluss unter bullischer FVG und unter der Eröffnung ihrer mittleren Kerze
+    int c2 = array.size(uTop) - 1
+    while c2 >= 0
+        if bar_index - array.get(uBar, c2) > MAXINV
+            array.remove(uTop, c2)
+            array.remove(uBot, c2)
+            array.remove(uBar, c2)
+            array.remove(uMid, c2)
+            array.remove(uCls, c2)
+        c2 -= 1
+    int bestS = -1
+    int c3 = array.size(uTop) - 1
+    while c3 >= 0 and bestS < 0
+        if bar_index > array.get(uBar, c3) and close < math.min(array.get(uBot, c3), array.get(uMid, c3) + CISDTOL * atr)
+            bestS := c3
+        c3 -= 1
+    if bestS >= 0 and not blockL
+        float t2 = array.get(uTop, bestS)
+        float b2 = array.get(uBot, bestS)
+        int fb2 = array.get(uBar, bestS)
+        float md2 = array.get(uMid, bestS)
+        int ce2 = array.get(uCls, bestS)
+        int r2 = array.size(uTop) - 1
+        while r2 >= 0
+            if close < array.get(uBot, r2)
+                array.remove(uTop, r2)
+                array.remove(uBot, r2)
+                array.remove(uBar, r2)
+                array.remove(uMid, r2)
+                array.remove(uCls, r2)
+            r2 -= 1
+        Sig g2 = f_make(false, t2, b2, fb2, md2, ce2)
+        if not na(g2)
+            f_new(g2)
+            sigS := g2.ok and not g2.hid
+            ctS := not g2.ok and not g2.hid
+
+// ---------- neue FVGs merken + FVG-Bestätigung prüfen ----------
+int clsBear = f_k3(-1, open[1], close[1], high[1], low[1], open, close)
+int clsBull = f_k3(1, open[1], close[1], high[1], low[1], open, close)
+if newBear
+    array.push(dTop, low[2])
+    array.push(dBot, high)
+    array.push(dBar, bar_index)
+    array.push(dMid, open[1])
+    array.push(dCls, clsBear)
+    if array.size(dTop) > MAXF
+        array.shift(dTop)
+        array.shift(dBot)
+        array.shift(dBar)
+        array.shift(dMid)
+        array.shift(dCls)
+if newBull
+    array.push(uTop, low)
+    array.push(uBot, high[2])
+    array.push(uBar, bar_index)
+    array.push(uMid, open[1])
+    array.push(uCls, clsBull)
+    if array.size(uTop) > MAXF
+        array.shift(uTop)
+        array.shift(uBot)
+        array.shift(uBar)
+        array.shift(uMid)
+        array.shift(uCls)
+// neue FVG in Signalrichtung auf der Signal-Kerze oder den 2 Kerzen danach = Bestätigung „FVG“ (mit oder ohne Überlappung)
+if newBull or newBear
+    int m = array.size(sigs) - 1
+    while m >= 0
+        Sig g = array.get(sigs, m)
+        bool match = (newBull and g.dir == 1) or (newBear and g.dir == -1)
+        if match and not g.fvg and bar_index > g.bar and bar_index - g.bar <= 2
+            g.fvg := true
+            g.stars := f_conf(g)
+            if g.hid
+                // M2-Signal steigt von B auf A: jetzt sichtbar machen und bisherige Ergebnisse zählen
+                g.hid := false
+                f_draw(g)
+                array.set(st, 0, array.get(st, 0) + 1)
+                if g.sweep
+                    array.set(st, 6, array.get(st, 6) + 1)
+                if g.aRes != 0
+                    f_count(g, g.rA, 0)
+                if g.cRes != 0
+                    f_count(g, g.rC, 1)
+            else
+                label.set_text(g.lb, f_lbl(g))
+                label.set_tooltip(g.lb, f_tip(g))
+            // Stufe steigt nach dem Signal: Plan-Alarm nachholen, solange das Limit noch wartet
+            if g.ok and not g.alerted and g.cState == 0 and f_alOk(g)
+                f_alertSig(g, true)
+        m -= 1
+
+// =====================================================================
+// DARSTELLUNG
+// =====================================================================
+plotshape(showStrip and trSel != 0, "Trendstreifen", style = shape.square, location = location.bottom, color = trSel == 1 ? color.new(color.green, 20) : color.new(color.red, 20), size = size.tiny)
+plotshape(showAgg and sigL, "Signal LONG (aggressiv)", style = shape.triangleup, location = location.belowbar, color = color.lime, size = size.tiny)
+plotshape(showAgg and sigS, "Signal SHORT (aggressiv)", style = shape.triangledown, location = location.abovebar, color = color.red, size = size.tiny)
+plotshape(showAgg and ctL, "Gegen-Trend LONG", style = shape.triangleup, location = location.belowbar, color = color.gray, size = size.tiny)
+plotshape(showAgg and ctS, "Gegen-Trend SHORT", style = shape.triangledown, location = location.abovebar, color = color.gray, size = size.tiny)
+
+// Preisschilder rechts für den aktuellen Plan
+var label tgE = na
+var label tgS = na
+var label tgT = na
+Sig cur = na
+int ci = array.size(sigs) - 1
+while ci >= 0 and na(cur)
+    Sig cg = array.get(sigs, ci)
+    if not cg.fin and not cg.hid
+        cur := cg
+    ci -= 1
+if barstate.islast
+    label.delete(tgE)
+    label.delete(tgS)
+    label.delete(tgT)
+    if not na(cur)
+        tgE := label.new(bar_index + 3, cur.consE, "Limit " + f_px(cur.consE), style = label.style_label_left, color = color.gray, textcolor = color.white, size = size.tiny)
+        tgS := label.new(bar_index + 3, cur.sl, "SL " + f_px(cur.sl), style = label.style_label_left, color = color.red, textcolor = color.white, size = size.tiny)
+        tgT := label.new(bar_index + 3, cur.tp, "TP " + f_px(cur.tp), style = label.style_label_left, color = color.green, textcolor = color.white, size = size.tiny)
+
+// Tabelle oben rechts
+var int firstT = time
+var table tb = table.new(position.top_right, 2, 6, border_width = 1)
+f_pct(int w, int l) =>
+    w + l > 0 ? str.tostring(math.round(100.0 * w / (w + l))) + " %" : "– %"
+f_rTxt(float r) =>
+    (r > 0 ? "+" : "") + str.tostring(r, "0.0") + " R"
+f_ent(int i0, int i1) =>
+    int w = array.get(tbW, i0) + (i1 >= 0 ? array.get(tbW, i1) : 0)
+    int l = array.get(tbL, i0) + (i1 >= 0 ? array.get(tbL, i1) : 0)
+    float r = array.get(tbR, i0) + (i1 >= 0 ? array.get(tbR, i1) : 0.0)
+    str.tostring(w + l) + " · " + f_pct(w, l) + " · " + f_rTxt(r)
+if barstate.islast and not showTbl
+    table.clear(tb, 0, 0, 1, 5)
+if barstate.islast and showTbl
+    color cBg = color.rgb(235, 235, 235)
+    color cHd = color.rgb(200, 200, 200)
+    string stTxt = na(cur) ? "Warten" : cur.dir == 1 ? "LONG-Plan" : "SHORT-Plan"
+    color stBg = na(cur) ? cHd : cur.dir == 1 ? color.new(color.green, 40) : color.new(color.red, 40)
+    string flow = ""
+    if not na(cur)
+        flow := cur.cState == 0 ? "Limit wartet (" + str.tostring(bar_index - cur.bar) + " Kerzen)" : cur.cState == 1 ? "Limit gefüllt → Trade läuft" : "aggressiver Einstieg läuft"
+    else
+        bool dOpen = array.size(dTop) > 0
+        bool uOpen = array.size(uTop) > 0
+        flow := dOpen and uOpen ? "FVGs offen → Inversion abwarten" : dOpen ? "bärische FVG offen → Long-Inversion abwarten" : uOpen ? "bullische FVG offen → Short-Inversion abwarten" : "Warten auf FVG"
+    string trInfo = trendTf == "Aus" ? "" : "  → " + (trSel == 1 ? "nur Long" : trSel == -1 ? "nur Short" : "neutral, keine Signale")
+    string trTxt = "M5 " + f_arrow(trM5) + "  M15 " + f_arrow(trM15) + "  H1 " + f_arrow(trH1) + "  H2 " + f_arrow(trH2) + "  H4 " + f_arrow(trH4) + trInfo + "  |  USDX-H4 " + f_arrow(uH4) + (usdOn ? (uH4 == 1 ? " → Gold nur Short" : uH4 == -1 ? " → Gold nur Long" : " → keine Gold-Signale") : " (Bestätigung aus)")
+    string plTxt = na(cur) ? "–" : (cur.ok ? "" : "⚠ ") + (cur.dir == 1 ? "LONG " : "SHORT ") + f_grade(cur.stars) + f_why(cur) + (cur.m15 ? (cur.fresh ? "" : " · M15-FVG schon berührt") : " · nicht in M15-FVG") + (cur.inHz ? "" : " · außerhalb Handelszeit") + (usdOn and not cur.uOk ? " · gegen USDX" : "") + (cur.uDsp ? " · USDX ✓" : "") + (noRej and cur.k3 == 2 ? " · Ablehnungs-Kerze" : "") + " · 3. Kerze " + f_k3txt(cur.k3) + " · Limit " + f_px(cur.consE) + " · SL " + f_px(cur.sl) + " · TP " + f_px(cur.tp) + " · RR " + str.tostring(cur.rrC, "#.#") + (showAgg and cur.tpA != cur.tp ? " · TP aggr. " + f_px(cur.tpA) : "")
+    table.cell(tb, 0, 0, "Ibo IFVG 1.7.2 (" + prof + "-Profil" + (hzOn ? (inHzNow ? ", in Handelszeit" : ", außerhalb Handelszeit") : "") + ")", text_color = color.black, bgcolor = cHd, text_size = tblSize)
+    table.cell(tb, 1, 0, stTxt, text_color = color.black, bgcolor = stBg, text_size = tblSize)
+    table.cell(tb, 0, 1, "Ablauf", text_color = color.black, bgcolor = cBg, text_size = tblSize)
+    table.cell(tb, 1, 1, flow, text_color = color.black, bgcolor = cBg, text_size = tblSize)
+    table.cell(tb, 0, 2, trendTf == "Aus" ? "Trend" : "Trend (" + trendTf + ")", text_color = color.black, bgcolor = cBg, text_size = tblSize)
+    table.cell(tb, 1, 2, trTxt, text_color = color.black, bgcolor = cBg, text_size = tblSize)
+    if lotOn and not na(cur)
+        float money = depot * riskPct / 100
+        float lotC = math.floor(money / (math.abs(cur.consE - cur.sl) * CT * fxQ2E) * 100) / 100
+        float lotA = math.floor(money / (math.abs(cur.aggE - cur.sl) * CT * fxQ2E) * 100) / 100
+        plTxt := plTxt + " · Lot Limit " + str.tostring(lotC, "0.00") + (showAgg ? " / aggr. " + str.tostring(lotA, "0.00") : "") + " (" + str.tostring(money, "0") + " €)"
+    table.cell(tb, 0, 3, "Plan", text_color = color.black, bgcolor = cBg, text_size = tblSize)
+    table.cell(tb, 1, 3, plTxt, text_color = color.black, bgcolor = cBg, text_size = tblSize)
+    if showStat
+        int days = math.round((time - firstT) / 86400000.0)
+        table.cell(tb, 0, 4, "Statistik (" + str.tostring(days) + " Tage, vor Kosten)", text_color = color.black, bgcolor = cBg, text_size = tblSize)
+        table.cell(tb, 1, 4, "Aggressiv " + f_ent(0, 2) + "  |  Limit " + f_ent(1, 3), text_color = color.black, bgcolor = cBg, text_size = tblSize)
+        string lsTxt = "Long " + str.tostring(array.get(tbN, 0)) + " · " + f_rTxt(array.get(tbR, 0) + array.get(tbR, 1)) + "  |  Short " + str.tostring(array.get(tbN, 1)) + " · " + f_rTxt(array.get(tbR, 2) + array.get(tbR, 3))
+        table.cell(tb, 0, 5, "Long / Short", text_color = color.black, bgcolor = cBg, text_size = tblSize)
+        table.cell(tb, 1, 5, lsTxt, text_color = color.black, bgcolor = cBg, text_size = tblSize)
+    else
+        table.clear(tb, 0, 4, 1, 5)
+
+// ---------- Zähler im Datenfenster ----------
+plot(array.get(st, 0), "Zähler: Signale", display = display.data_window)
+plot(array.get(st, 6), "Zähler: Signale mit Sweep", display = display.data_window)
+plot(array.get(st, 7), "Zähler: Signale mit Alarm", display = display.data_window)
+plot(array.get(st, 1), "Zähler: aggressiv TP", display = display.data_window)
+plot(array.get(st, 2), "Zähler: aggressiv SL", display = display.data_window)
+plot(array.get(rs, 0), "Zähler: aggressiv Ergebnis (R)", display = display.data_window)
+plot(array.get(st, 3), "Zähler: Limit gefüllt", display = display.data_window)
+plot(array.get(st, 4), "Zähler: konservativ TP", display = display.data_window)
+plot(array.get(st, 5), "Zähler: konservativ SL", display = display.data_window)
+plot(array.get(rs, 1), "Zähler: konservativ Ergebnis (R)", display = display.data_window)
+plot(array.get(rs, 2), "Zähler: Ergebnis mit Sweep (R)", display = display.data_window)
+plot(array.get(rs, 3), "Zähler: Ergebnis ohne Sweep (R)", display = display.data_window)
+plot(array.get(rs, 4), "Zähler: Ergebnis Stufe A+ (R)", display = display.data_window)
+plot(array.get(rs, 5), "Zähler: Ergebnis Stufe A (R)", display = display.data_window)
+plot(array.get(rs, 6), "Zähler: Ergebnis Stufe B (R)", display = display.data_window)
+plot(array.get(rs, 7), "Zähler: Ergebnis mit Trend in M15-FVG (R)", display = display.data_window)
+plot(array.get(rs, 8), "Zähler: Ergebnis übrige, grau (R)", display = display.data_window)
+plot(uH4, "USDX-H4 Trend", display = display.data_window)
+plot(array.get(tbR, 0) + array.get(tbR, 2), "Tabelle: aggressiv (R)", display = display.data_window)
+plot(array.get(tbR, 1) + array.get(tbR, 3), "Tabelle: Limit (R)", display = display.data_window)
+plot(array.get(tbR, 0) + array.get(tbR, 1), "Tabelle: Long (R)", display = display.data_window)
+plot(array.get(tbR, 2) + array.get(tbR, 3), "Tabelle: Short (R)", display = display.data_window)
+plot((time - firstT) / 86400000.0, "Zähler: Tage", display = display.data_window)
