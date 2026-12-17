@@ -16,7 +16,7 @@ Gleiches Umkehrsignal wie **IFVG-CISD 1.4.2** (Inversion Fair Value Gap + CISD),
 3. **Plan:** Limit an der IFVG beim Rücklauf, mit Alarmen „Plan“ · „nahe“ · „gefüllt / ungültig“. **Empfohlen ist der Limit-Einstieg** – er war im Test auf allen Charts besser als der aggressive.
 4. **SL** unter dem Tief der Bewegung (20 Kerzen), **TP** am nächsten Swing (Mindest-RR 1,5).
 5. **Trend-Filter und HTF-FVG:** Ein Signal braucht den Trend (Auto: M15/H1/H2 → Tag, H4 → Woche) und – je nach Profil – eine offene FVG des höheren Zeitrahmens, die das Extrem der Bewegung erreicht hat. Sonst grau ohne Alarm.
-6. **USDX-Bestätigung** (neu in 1.1.1, Standard an, für Gold gedacht): Ein Gold-Signal zählt nur, wenn der Trend von PEPPERSTONE:USDX in die Gegenrichtung zeigt (Gold Long → USDX abwärts), sonst grau ohne Alarm („gegen USDX“). USDX-Zeitrahmen automatisch je Profil: **M15 Tag · H1 Woche · H2 Tag · H4 aus** (manuell: Tag). Die Tabelle zeigt den USDX-Trend.
+6. **USDX-Bestätigung** (neu in 1.1.1, Standard an, für Gold gedacht): Ein Gold-Signal zählt nur, wenn der Trend von PEPPERSTONE:USDX in die Gegenrichtung zeigt (Gold Long → USDX abwärts), sonst grau ohne Alarm („gegen USDX“). USDX-Zeitrahmen automatisch je Profil: **M15 Tag · H1 Woche · H2 Tag · H4 aus** (manuell: Tag). Die Tabelle zeigt den USDX-Trend. Bestätigte Signale tragen „USDX ✓“ im Label, im Alarm und in der Plan-Zeile.
 7. **Setup-Stufe:** A+ (2 oder mehr Bestätigungen), A (1), B (0). Alarme Standard ab A (wählbar B / A / A+).
 
 | Profil (Auto) | FVG-Mindestgröße | Limit gültig | HTF-FVG-Regel | Bestätigungen |

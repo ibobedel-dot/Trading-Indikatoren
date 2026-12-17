@@ -27,7 +27,7 @@ indicator("Ibo IFVG-CISD HTF 1.1.1", shorttitle = "Ibo IFVG HTF 1.1.1", overlay 
 //   Trendstreifen · kurzes Label mit Tooltip · SSL/BSL- und CISD-Linie · HH/HL/LH/LL.
 // 1.1.1: USDX-Bestätigung (Standard an): Gold-Signal nur, wenn der Trend von PEPPERSTONE:USDX in die Gegenrichtung
 //   zeigt (Gold Long → USDX abwärts), sonst grau ohne Alarm. USDX-Zeitrahmen je Profil (Test Gold):
-//   M15 → Tag, H1 → Woche, H2 → Tag, H4 → aus, manuell → Tag.
+//   M15 → Tag, H1 → Woche, H2 → Tag, H4 → aus, manuell → Tag. Label, Alarm und Plan-Zeile zeigen dann „USDX ✓“.
 // Limit gilt eine feste Anzahl Kerzen, Trades laufen höchstens 2 Wochen (dann Auswertung zum Schlusskurs).
 // Alle Signale nur auf Kerzenschluss.
 // =====================================================================
@@ -279,10 +279,10 @@ f_legend() =>
 f_tip(Sig g) =>
     string w = f_why(g)
     string warn = (g.wt ? "" : " · gegen den Trend") + (zoneOn and not g.inZ ? " · nicht in " + zName : "") + (usdAct and not g.uOk ? " · gegen USDX" : "")
-    "iFVG " + (g.dir == 1 ? "LONG" : "SHORT") + " · Stufe " + f_grade(g.stars) + warn + "\nBestätigungen: " + (w == "" ? "keine" : str.substring(w, 3)) + (zoneOn and g.inZ ? "\n" + zName + " " + f_px(g.zBot) + " – " + f_px(g.zTop) : "") + (g.sweep ? "\nSweep: " + (g.dir == 1 ? "SSL" : "BSL") + " " + f_px(g.swLvl) : "") + "\nLimit " + f_px(g.consE) + " · SL " + f_px(g.sl) + " · TP " + f_px(g.tp) + " · RR " + str.tostring(g.rrC, "#.#") + "\n" + f_legend()
+    "iFVG " + (g.dir == 1 ? "LONG" : "SHORT") + " · Stufe " + f_grade(g.stars) + warn + "\nBestätigungen: " + (w == "" ? "keine" : str.substring(w, 3)) + (usdAct and g.uOk ? "\nUSDX ✓: USDX-Trend " + (uTfSel == "W" ? "Woche" : "Tag") + " " + (g.dir == 1 ? "▼" : "▲") + " (gegen Gold)" : "") + (zoneOn and g.inZ ? "\n" + zName + " " + f_px(g.zBot) + " – " + f_px(g.zTop) : "") + (g.sweep ? "\nSweep: " + (g.dir == 1 ? "SSL" : "BSL") + " " + f_px(g.swLvl) : "") + "\nLimit " + f_px(g.consE) + " · SL " + f_px(g.sl) + " · TP " + f_px(g.tp) + " · RR " + str.tostring(g.rrC, "#.#") + "\n" + f_legend()
 
 f_lbl(Sig g) =>
-    string t = (g.ok ? "" : "⚠ ") + (g.dir == 1 ? "LONG " : "SHORT ") + f_grade(g.stars) + (lblWhy ? f_why(g) : "") + " " + str.tostring(g.rrC, "#.#")
+    string t = (g.ok ? "" : "⚠ ") + (g.dir == 1 ? "LONG " : "SHORT ") + f_grade(g.stars) + (lblWhy ? f_why(g) : "") + " " + str.tostring(g.rrC, "#.#") + (usdAct and g.uOk ? " · USDX ✓" : "")
     if g.aState == 2 or g.cState >= 2
         string kTxt = "K " + (g.cState == 3 ? "–" : g.cState == 2 ? f_res(g.cRes) : "…")
         t := t + "\n" + (showAgg ? "A " + (g.aState == 2 ? f_res(g.aRes) : "…") + "  " : "") + kTxt
@@ -700,7 +700,7 @@ f_alertPlan(Sig g, string extra) =>
     g.alerted := true
     array.set(st, 7, array.get(st, 7) + 1)
     array.set(tbN, g.dir == 1 ? 0 : 1, array.get(tbN, g.dir == 1 ? 0 : 1) + 1)
-    f_al(f_head(g) + " " + f_grade(g.stars) + f_why(g) + extra + " · Plan: Limit " + f_px(g.consE) + " · SL " + f_px(g.sl) + " · TP " + f_px(g.tp) + " · RR " + str.tostring(g.rrC, "#.#"), alSig)
+    f_al(f_head(g) + " " + f_grade(g.stars) + f_why(g) + (usdAct and g.uOk ? " · USDX ✓" : "") + extra + " · Plan: Limit " + f_px(g.consE) + " · SL " + f_px(g.sl) + " · TP " + f_px(g.tp) + " · RR " + str.tostring(g.rrC, "#.#"), alSig)
     0
 
 f_new(Sig g) =>
@@ -897,7 +897,7 @@ if barstate.islast and showTbl
         flow := dOpen and uOpen ? "FVGs offen → Inversion abwarten" : dOpen ? "bärische FVG offen → Long-Inversion abwarten" : uOpen ? "bullische FVG offen → Short-Inversion abwarten" : "Warten auf FVG"
     string trInfo = trEff == "Aus" ? "" : "  → " + (trSel == 1 ? "nur Long" : trSel == -1 ? "nur Short" : "neutral, keine Signale")
     string trTxt = "H1 " + f_arrow(trH1) + "  H2 " + f_arrow(trH2) + "  H4 " + f_arrow(trH4) + "  T " + f_arrow(trD) + "  W " + f_arrow(trW) + trInfo + "  |  USDX " + (uTfSel == "Aus" ? "T " + f_arrow(uD) + " W " + f_arrow(uW) + " (Bestätigung aus im H4-Profil)" : uTfSel + " " + f_arrow(uSel) + (usdOn ? (uSel == 1 ? " → Gold nur Short" : uSel == -1 ? " → Gold nur Long" : " → keine Gold-Signale") : " (Bestätigung aus)"))
-    string plTxt = na(cur) ? "–" : (cur.ok ? "" : "⚠ ") + (cur.dir == 1 ? "LONG " : "SHORT ") + f_grade(cur.stars) + f_why(cur) + (zoneOn and not cur.inZ ? " · nicht in " + zName : "") + (usdAct and not cur.uOk ? " · gegen USDX" : "") + " · Limit " + f_px(cur.consE) + " · SL " + f_px(cur.sl) + " · TP " + f_px(cur.tp) + " · RR " + str.tostring(cur.rrC, "#.#")
+    string plTxt = na(cur) ? "–" : (cur.ok ? "" : "⚠ ") + (cur.dir == 1 ? "LONG " : "SHORT ") + f_grade(cur.stars) + f_why(cur) + (zoneOn and not cur.inZ ? " · nicht in " + zName : "") + (usdAct and not cur.uOk ? " · gegen USDX" : "") + (usdAct and cur.uOk ? " · USDX ✓" : "") + " · Limit " + f_px(cur.consE) + " · SL " + f_px(cur.sl) + " · TP " + f_px(cur.tp) + " · RR " + str.tostring(cur.rrC, "#.#")
     if lotOn and not na(cur)
         float money = depot * riskPct / 100
         float lotC = math.floor(money / (math.abs(cur.consE - cur.sl) * CT * fxQ2E) * 100) / 100

@@ -10,6 +10,7 @@ Datei: `ibo-ifvg-cisd-htf-1.1.1.pine` · Basis HTF 1.1 · Charts M15, H1, H2, H4
 - **USDX-Bestätigung** (Gruppe Trend-Filter, Standard an): Ein Gold-Signal zählt nur, wenn der Trend von PEPPERSTONE:USDX (gleiche Trend-Logik, abgeschlossene Kerze) in die Gegenrichtung zeigt. Gold Long → USDX abwärts, Gold Short → USDX aufwärts. Sonst grau ohne Alarm, Hinweis „gegen USDX“ im Tooltip und in der Tabelle.
 - **USDX-Zeitrahmen je Profil** (aus dem Test): M15 → Tag · H1 → Woche · H2 → Tag · H4 → aus (dort war jede USDX-Variante schlechter) · manuell → Tag (meine Wahl).
 - **Tabelle:** Trend-Zeile zeigt zusätzlich den USDX-Trend und „→ Gold nur Long / nur Short“.
+- **„USDX ✓“** im Label, im Plan-Alarm, in der Plan-Zeile und im Tooltip, wenn der USDX bestätigt (nur Anzeige, Signale unverändert).
 - Mit Schalter aus (und im H4-Profil) gibt 1.1.1 genau die Signale von 1.1.
 
 **Test (17.12.2026, Gold, netto Razor, Alarme ab A, Testkopie „Test HTF 1.1 USDX-Filter“), Hälften in Klammern**
