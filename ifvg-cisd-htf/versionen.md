@@ -29,12 +29,12 @@ Datei: `ibo-ifvg-cisd-htf-1.2.pine` · Basis HTF 1.1.1 · Charts M15, H1, H2, H4
 | Profil | Zeitraum | Alarm-Signale | aggressiv / Limit | Vergleich |
 |---|---|---|---|---|
 | M15 | 319 Tage | 80 | +57,7 / +72,0 R | = 1.1.1 (80); aggressiv −4,2 R durch nachträgliche Alarme |
-| H1, USDX aus | 4 Jahre | 140 | +54,6 / +51,8 R | = Test Punkt 14 „nur ohne Sweep“ (140 Sig) |
-| H1, USDX Woche (Standard) | 4 Jahre | 77 | +49,3 / +36,0 R | neu, siehe unten |
+| H1 (Standard, ohne USDX) | 4 Jahre | 140 | +54,6 / +51,8 R | = Test Punkt 14 „nur ohne Sweep“ (140 Sig) |
+| H1, USDX Woche (nur Test) | 4 Jahre | 77 | +49,3 / +36,0 R | siehe unten |
 | H2 | 7 Jahre | 68 | +30,0 / +32,5 R | = 1.1.1 |
 | H4 | 13 Jahre | 87 | +40,7 / +58,1 R | Test Punkt 12: 82 Sig (5 mehr, Ursache noch nicht geprüft) |
 
-- **H1 und USDX neu geprüft (nach Punkt 14):** Mit der neuen H1-Logik kostet die USDX-Woche R: 77 Sig +85 R statt 140 Sig +106 R (vor Kosten, je Signal 1,1 statt 0,8 R). Entscheidung offen, ob USDX im H1-Profil an bleibt.
+- **H1 ohne USDX (Ibo 18.12.2026):** Netto-Test nach Punkt 14 (Gold H1, 01.02.2023–18.12.2026, Kosten 0,225 $, Hälften ab 01.01.2025, Testkopie „Test HTF 1.2 netto“): ohne USDX 140 Sig +103 R (+45/+58), DD 26 · mit USDX-Woche 77 Sig +84 R (+17/+67), DD 14. USDX hilft auf H1 nur in der 2. Hälfte → im H1-Profil aus. USDX-Bestätigung gilt damit nur noch für M15 und H2. Kontrolle M15 mit derselben Testkopie: 80 Sig +128 R netto, DD 8 (USDX-Test: +132 R, DD 9; Unterschied = nachträgliche Alarme ohne aggressiven Einstieg).
 
 ## Ibo IFVG-CISD HTF 1.1.1
 
