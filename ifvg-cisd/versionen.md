@@ -18,10 +18,38 @@
 | 1.6.1 | M15-FVG-Regel fest (M5 + M2), Stufen A+/A/B statt Sterne/Noten (M5: KZ/FVG/Disp, M2: D/P/Disp/FVG), FVG-Bestätigung statt BPR, CISD-Toleranz 0,2 × ATR auf M5, CISD-Schrift wächst mit der Linie (1–3), M15-FVG-Zone zuschaltbar. |
 | 1.7 | Handelszeiten (2 Fenster, dt. Zeit, zuschaltbar), TP wählbar (Swing/RR 2,0/2,5/3,0), M2 nur frische M15-FVG, Stufe B auf M2 ausgeblendet, ein Plan-Alarm statt vieler Alarme, Rahmen und CISD-Linie verlängerbar, Statistik-Zeilen schaltbar, 27 statt 35 Einstellungen, RE10026 vorgebeugt. |
 | 1.7.1 | Schalter „Einstiegs-FVG ohne Ablehnung“ (Standard aus, M5 + M2), Art der 3. Kerze der Einstiegs-FVG im Label (Kons/Exp/Abl). |
+| 1.7.2 | USDX-Bestätigung H4 (Standard an), M5 mit USDX-Bestätigung Alarm ab B (Standard an), Hinweis „USDX ✓“ bei großer USDX-Kerze gegen Gold (nur Anzeige), USDX-H4-Trend in der Tabelle. |
 
 # Details und Tests je Version
 
-## Ibo IFVG-CISD 1.7.1 (aktuell – in Test)
+## Ibo IFVG-CISD 1.7.2 (aktuell – in Test)
+
+Datei: `ibo-ifvg-cisd-1.7.2.pine` · Basis 1.7.1 · Zeitrahmen M2 und M5 · gebaut 17.12.2026 · Issue #38 Punkte 5–7 · 30 Einstellungen · TradingView „Ibo IFVG-CISD 1.7.2“
+
+**Neu gegenüber 1.7.1**
+- **USDX-Bestätigung (H4)** (Gruppe Trend-Filter, Standard an, M5 und M2, #38 Punkt 5): Ein Gold-Signal zählt nur, wenn der H4-Trend von PEPPERSTONE:USDX (gleiche Trend-Logik wie der Trend-Filter, abgeschlossene H4-Kerze) in die Gegenrichtung zeigt. Gold Long → USDX abwärts, Gold Short → USDX aufwärts. Sonst grau ohne Alarm, Hinweis „gegen USDX“ im Tooltip und in der Tabelle.
+- **M5: mit USDX-Bestätigung Alarm schon ab B** (Gruppe Alarme, Standard an, #38 Punkt 6): wirkt nur im M5-Profil, nur mit USDX-Bestätigung und nur, wenn „Alarme ab Stufe“ auf A steht. M2 unverändert (Stufe B dort ausgeblendet).
+- **Hinweis „USDX ✓“** (#38 Punkt 7, nur Anzeige): im Label, Tooltip, Plan-Alarm und in der Tabelle, wenn der USDX in den letzten 3 Kerzen des Chart-Zeitrahmens eine Kerze gegen das Gold-Signal mit Körper ≥ 1 × USDX-ATR hatte. Kein Filter, keine eigene Stufe. Neu prüfen mit der Endauswertung ab 09.01.2027.
+- **Tabelle:** Trend-Zeile zeigt zusätzlich „USDX-H4 ▲/▼ → Gold nur Short / nur Long“.
+- Mit beiden Schaltern aus gibt 1.7.2 genau die Signale von 1.7.1.
+
+**Test (17.12.2026, Gold M5 ≈ 102 Tage, netto Razor 0,25 $ + Slippage 0,125 $, beide Einstiege, Testkopien „Test 1.7.1 USDX-Filter“ und „Test 1.7.1 USDX-Ideen“), Hälften in Klammern**
+
+| Variante | Alarm-Signale | R netto | Drawdown |
+|---|---|---|---|
+| 1.7.1 (ohne USDX) | 109 | +108 (+55/+53) | 24 |
+| USDX-H4, Alarme ab A | 73 | +104 (+42/+62) | 17 |
+| **USDX-H4, M5 ab B (Standard 1.7.2)** | **94** | **+136 (+66/+70)** | 28 |
+| ohne USDX, ab B (zum Vergleich) | 148 | +118 (+68/+51) | 40 |
+
+- M2 (≈ 46 Tage): USDX-H4 16 Signale +40 R (+29/+11) statt 28 Signale +44 R.
+- „USDX ✓“: 15 Signale +39 R (+17/+23), DD 5 – zu wenige für einen Filter.
+- Gegenproben: mit TVC:DXY statt USDX 69 Signale +109 R (+42/+67), DD 14; auf OANDA-Gold 86 statt 133 Signale, +83 statt +72 R, DD 21 statt 40.
+- Verworfen: Ausstieg, wenn der USDX dreht (alle Varianten schlechter), USDX direkt traden (M5 −29 R netto), mehr Risiko auf A+ (Hälften drehen), USDX-Inversion und USDX in eigener H1-/H4-FVG als Zusatz.
+
+**Kontrolllauf 1.7.2 (17.12.2026, Gold M5, vor Kosten, Datenfenster):** Standard 94 Alarm-Signale (aggressiv +65,8 R, Limit +76,8 R) · ohne „ab B“ 73 Signale (+50,4 / +58,6 R) · USDX-Bestätigung aus 109 Signale (+51,4 / +64,4 R, = 1.7.1). Signalzahlen genau wie im Test.
+
+## Ibo IFVG-CISD 1.7.1
 
 Datei: `ibo-ifvg-cisd-1.7.1.pine` · Basis 1.7 · Zeitrahmen M2 und M5 · gebaut 17.12.2026 · Issue #38 Punkt 3 · 28 Einstellungen
 
