@@ -2,6 +2,40 @@
 
 [← zurück zur Übersicht](README.md)
 
+## Ibo IFVG-CISD HTF 1.2
+
+Datei: `ibo-ifvg-cisd-htf-1.2.pine` · Basis HTF 1.1.1 · Charts M15, H1, H2, H4 · 31 Einstellungen · gebaut 18.12.2026 (Issue #34 Punkte 1–3, 7–12, 14) · TradingView „Ibo IFVG-CISD HTF 1.2“
+
+**Neu gegenüber 1.1.1 (Nummern wie in Issue #34)**
+
+| Punkt | HTF 1.2 |
+|---|---|
+| 1 · Einstellungen wie LTF | Gruppen Profil · Setup · Trend-Filter · Handelszeiten · Alarme · Anzeige · Lot-Rechner, gleiche Namen wie LTF 1.7.2 |
+| 2 · Handelszeiten | zwei Fenster, deutsche Zeit, Standard aus (08–12 und 14–22 vorbelegt), außerhalb grau ohne Alarm |
+| 3 · Take Profit | „Swing“ (Standard) oder fester RR 2,0 / 2,5 / 3,0 je Einstieg. Test auf HTF steht noch aus |
+| 7 · RE10026 | IFVG-Rahmen, CISD-Linie, HTF-FVG-Zone, Struktur- und ZigZag-Linien beginnen höchstens 4.900 Kerzen zurück (nur Zeichnung) |
+| 8 · CISD-Linie | „CISD-Linie verlängern (Kerzen)“, Standard 10 |
+| 9 · IFVG-Rahmen | „IFVG-Rahmen verlängern (Kerzen)“, Standard 10 |
+| 10 · weniger Einstellungen | 40 → 31: Profil „manuell“ und „Manuelle Werte“ gestrichen; fest: Sweep-Pflicht aus, 10 Kerzen bis zur Inversion, Entry an der Kante, Mindest-SL 0,5 × ATR, Historie 50; gestrichen: „Gründe im Label“, „Sweep markieren“ (SSL/BSL-Linie), „Long/Short aufteilen“. Struktur, HH/HL und ZigZag bleiben (am Ende von „Anzeige“) |
+| 11 · Statistik | Schalter „Statistik in der Tabelle“ (Zeilen „Statistik“ und „Long / Short“), Standard an |
+| 12 · H4-Expansion | H4-Profil: nur H4-FVGs, deren 3. Kerze über dem Hoch (Short: unter dem Tief) der 2. Kerze schließt, fest ohne Schalter. Sonst grau („nicht in H4-FVG mit Expansion“) |
+| 14 · H1-Profil neu | keine Stufen mehr, Alarm sofort auf der Signal-Kerze, Signale mit Sweep grau ohne Alarm; „Alarme ab Stufe“ gilt im H1-Profil nicht |
+
+- **Alarme wie LTF 1.7** (meine Wahl, passt zu Punkt 1): Plan und aggressiver Einstieg in einer Nachricht, „nahe Limit“ Standard aus, „gefüllt / ungültig“ bleibt, die alten alertcondition()-Bedingungen sind weg → im Alarm „Any alert() function call“ wählen. Bestehende Alarme von 1.1 / 1.1.1 neu anlegen.
+- **Tabelle:** Kommt der Plan-Alarm erst nachträglich (M15, Stufe steigt durch neue FVG), zählt der aggressive Einstieg dieses Signals nicht mehr in der Tabelle (live nicht handelbar). Limit zählt weiter.
+
+**Kontrolllauf 1.2 (18.12.2026, Gold PEPPERSTONE:XAUUSD, Standard, vor Kosten, Datenfenster „Tabelle“)**
+
+| Profil | Zeitraum | Alarm-Signale | aggressiv / Limit | Vergleich |
+|---|---|---|---|---|
+| M15 | 319 Tage | 80 | +57,7 / +72,0 R | = 1.1.1 (80); aggressiv −4,2 R durch nachträgliche Alarme |
+| H1 (Standard, ohne USDX) | 4 Jahre | 140 | +54,6 / +51,8 R | = Test Punkt 14 „nur ohne Sweep“ (140 Sig) |
+| H1, USDX Woche (nur Test) | 4 Jahre | 77 | +49,3 / +36,0 R | siehe unten |
+| H2 | 7 Jahre | 68 | +30,0 / +32,5 R | = 1.1.1 |
+| H4 | 13 Jahre | 87 | +40,7 / +58,1 R | Test Punkt 12: 82 Sig (5 mehr, Ursache noch nicht geprüft) |
+
+- **H1 ohne USDX (Ibo 18.12.2026):** Netto-Test nach Punkt 14 (Gold H1, 01.02.2023–18.12.2026, Kosten 0,225 $, Hälften ab 01.01.2025, Testkopie „Test HTF 1.2 netto“): ohne USDX 140 Sig +103 R (+45/+58), DD 26 · mit USDX-Woche 77 Sig +84 R (+17/+67), DD 14. USDX hilft auf H1 nur in der 2. Hälfte → im H1-Profil aus. USDX-Bestätigung gilt damit nur noch für M15 und H2. Kontrolle M15 mit derselben Testkopie: 80 Sig +128 R netto, DD 8 (USDX-Test: +132 R, DD 9; Unterschied = nachträgliche Alarme ohne aggressiven Einstieg).
+
 ## Ibo IFVG-CISD HTF 1.1.1
 
 Datei: `ibo-ifvg-cisd-htf-1.1.1.pine` · Basis HTF 1.1 · Charts M15, H1, H2, H4 · 40 Einstellungen · gebaut 17.12.2026 (Issue #34 Punkt 15) · TradingView „Ibo IFVG-CISD HTF 1.1.1“
