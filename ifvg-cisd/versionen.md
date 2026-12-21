@@ -20,6 +20,38 @@
 | 1.7.1 | Schalter „Einstiegs-FVG ohne Ablehnung“ (Standard aus, M5 + M2), Art der 3. Kerze der Einstiegs-FVG im Label (Kons/Exp/Abl). |
 | 1.7.2 | USDX-Bestätigung H4 (Standard an), M5 mit USDX-Bestätigung Alarm ab B (Standard an), Hinweis „USDX ✓“ bei großer USDX-Kerze gegen Gold (nur Anzeige), USDX-H4-Trend in der Tabelle. |
 
+## Versionsvergleich: alle Versionen auf denselben Daten (21.12.2026)
+
+Gold (PEPPERSTONE:XAUUSD), jede Version mit ihren Standard-Einstellungen, nur Signale mit Alarm, netto wie Pepperstone Razor (0,25 $ Spread all-in + 0,125 $ Slippage auf Markt-Einstieg und SL). R = aggressiver Einstieg + Limit zusammen. Signale = Trades mit aggressivem Einstieg. Hälften nach Zeit geteilt. Testkopie in TradingView „Test 1.1-1.7.2 Versionsvergleich“ (Version über die erste Einstellung). Kontrolle: 1.7.2 trifft den Grau-Test vom 21.12. genau.
+
+Gleiche Zeile = auf diesem Zeitrahmen genau dieselben Signale (Unterschied nur Anzeige oder Statistik).
+
+**M5, 106 Tage (Anfang September bis 21.12.2026)**
+
+| Version | Signale | R gesamt | R/Signal | 1. / 2. Hälfte | Drawdown | Long / Short | seit 01.12. |
+|---|---|---|---|---|---|---|---|
+| 1.1 = 1.2 | 670 | +264 | 0,39 | +81 / +183 | 55 | −58 / +321 | +50 |
+| 1.3 = 1.4 = 1.5 | 315 | +126 | 0,40 | +42 / +84 | 79 | −45 / +171 | −37 |
+| 1.4.2 = 1.4.3 = 1.6 | 315 | +130 | 0,41 | +47 / +82 | 77 | −46 / +175 | −35 |
+| 1.6.1 = 1.7 = 1.7.1 | 111 | +118 | 1,06 | +54 / +65 | 24 | +22 / +97 | −11 |
+| **1.7.2** | **101** | **+158** | **1,56** | **+66 / +92** | **28** | **+21 / +137** | **−1** |
+
+**M2, 43 Tage**
+
+| Version | Signale | R gesamt | 1. / 2. Hälfte | Drawdown |
+|---|---|---|---|---|
+| 1.1 = 1.2 | 661 | −60 | −55 / −5 | 140 |
+| 1.3 | 313 | −14 | +36 / −50 | 102 |
+| 1.4 = 1.4.2 = 1.5 = 1.6 | 218 | +10 | +73 / −62 | 98 |
+| 1.6.1 | 61 | +37 | +27 / +10 | 17 |
+| 1.7 = 1.7.1 | 24 | +26 | +22 / +4 | 11 |
+| 1.7.2 | 13 | +22 | +21 / +2 | 7,5 |
+
+- Größter Sprung mit 1.6.1 (M15-FVG-Regel): zwei Drittel weniger Signale, gleich viel R, ein Drittel des Drawdowns. 1.7.2 (USDX) legt auf M5 noch einmal zu.
+- M2 vor 1.6.1 verlustreich oder instabil. 1.7.2 auf M2 mit 13 Signalen zu wenig für ein Urteil.
+- Seit 01.12. (rund 3 Wochen) sind alle Versionen mit Trend-Filter schwach. Gewinne kommen bei allen aus Shorts (Gold fiel im Testzeitraum).
+- Kleine Unterschiede bei 1.4.2 / 1.6 auf M2 (Limit 199 statt 200 Trades) sind in der Tabelle gerundet zusammengefasst.
+
 # Details und Tests je Version
 
 ## Ibo IFVG-CISD 1.7.2 (aktuell – in Test)
