@@ -19,6 +19,7 @@
 | 1.7 | Handelszeiten (2 Fenster, dt. Zeit, zuschaltbar), TP wählbar (Swing/RR 2,0/2,5/3,0), M2 nur frische M15-FVG, Stufe B auf M2 ausgeblendet, ein Plan-Alarm statt vieler Alarme, Rahmen und CISD-Linie verlängerbar, Statistik-Zeilen schaltbar, 27 statt 35 Einstellungen, RE10026 vorgebeugt. |
 | 1.7.1 | Schalter „Einstiegs-FVG ohne Ablehnung“ (Standard aus, M5 + M2), Art der 3. Kerze der Einstiegs-FVG im Label (Kons/Exp/Abl). |
 | 1.7.2 | USDX-Bestätigung H4 (Standard an), M5 mit USDX-Bestätigung Alarm ab B (Standard an), Hinweis „USDX ✓“ bei großer USDX-Kerze gegen Gold (nur Anzeige), USDX-H4-Trend in der Tabelle. |
+| 1.7.3 | Schalter „Graue Signale: anzeigen / ausblenden“ für alle Grau-Gründe (ersetzt „Gegen-Trend-Signale“), graue Signale bleiben nach dem Abschluss grau. Nur Anzeige. |
 
 ## Versionsvergleich: alle Versionen auf denselben Daten (21.12.2026)
 
@@ -54,7 +55,20 @@ Gleiche Zeile = auf diesem Zeitrahmen genau dieselben Signale (Unterschied nur A
 
 # Details und Tests je Version
 
-## Ibo IFVG-CISD 1.7.2 (aktuell – in Test)
+## Ibo IFVG-CISD 1.7.3 (aktuell – in Test)
+
+Datei: `ibo-ifvg-cisd-1.7.3.pine` · Basis 1.7.2 · Zeitrahmen M2 und M5 · gebaut 24.12.2026 · Issue #38 Punkte 10 und 11 · 30 Einstellungen · TradingView „Ibo IFVG-CISD 1.7.3“
+
+**Neu gegenüber 1.7.2 (nur Anzeige, keine Signalregel geändert)**
+- **Schalter „Graue Signale“** (Gruppe Trend-Filter, ersetzt „Gegen-Trend-Signale“, #38 Punkt 10): „anzeigen“ (Standard) oder „ausblenden“. Gilt für alle grauen Signale: gegen den Trend, nicht in (frischer) M15-FVG, gegen USDX, außerhalb der Handelszeit, Ablehnungs-Kerze. Ausgeblendet: kein Label, kein Dreieck, kein IFVG-Rahmen, keine SL/TP/Limit-Linien, keine CISD-Linie, keine M15-Zone, keine Preisschilder und kein Plan in der Tabelle. Die Signale werden intern weiter berechnet und gezählt, deshalb bleiben blaue Signale, Alarme und Statistik gleich.
+- **Graue Signale bleiben nach dem Abschluss grau** (#38 Punkt 11). Das Ergebnis steht weiter als ✓/✗ im Label-Text. Grün/Rot nach dem Ergebnis nur für blaue Signale.
+- Unterschied zu 1.7.2 „ausblenden“: Dort wurden Gegen-Trend-Signale gar nicht erzeugt, ein verstecktes Long konnte also auf derselben Kerze ein Short durchlassen. In 1.7.3 werden graue Signale immer erzeugt und nur nicht gezeichnet, so gilt für beide Stellungen die Signalliste von 1.7.2 mit „grau markieren“ (Standard).
+- Mit den Standard-Einstellungen hat jedes blaue Signal einen Alarm. Nur wer „Alarme ab Stufe“ höher stellt oder die USDX-Bestätigung ausschaltet, kann blaue Signale ohne Alarm bekommen (wie in 1.7.2).
+- Für den Bot (cTrader, baut 1.7.2 nach) ändert sich nichts.
+
+**Kontrolllauf 1.7.3 (24.12.2026, Gold M5, vor Kosten, Datenfenster, gleicher Zeitraum ≈ 102 Tage):** 1.7.2 und 1.7.3 (beide Stellungen) gleich: 755 Signale, 106 Alarm-Signale, Tabelle aggressiv +74,8 R, Limit +87,2 R.
+
+## Ibo IFVG-CISD 1.7.2
 
 Datei: `ibo-ifvg-cisd-1.7.2.pine` · Basis 1.7.1 · Zeitrahmen M2 und M5 · gebaut 17.12.2026 · Issue #38 Punkte 5–7 · 30 Einstellungen · TradingView „Ibo IFVG-CISD 1.7.2“
 
