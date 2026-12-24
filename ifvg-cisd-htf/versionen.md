@@ -2,9 +2,26 @@
 
 [← zurück zur Übersicht](README.md)
 
+## Ibo IFVG-CISD HTF 1.2.1 (aktuell – in Test)
+
+Datei: `ibo-ifvg-cisd-htf-1.2.1.pine` · Basis HTF 1.2 · Charts M15, H1, H2, H4 · 31 Einstellungen · gebaut 24.12.2026 (Issue #34 Punkte 17 und 18, wie LTF 1.7.3) · TradingView „Ibo IFVG-CISD HTF 1.2.1“
+
+**Neu gegenüber 1.2 (nur Anzeige, keine Signalregel geändert)**
+- **Schalter „Graue Signale“** (Gruppe Trend-Filter, ersetzt „Gegen-Trend-Signale“, #34 Punkt 17): „anzeigen“ (Standard) oder „ausblenden“. Gilt für alle grauen Signale: gegen den Trend, nicht in der HTF-FVG, gegen USDX, außerhalb der Handelszeit, H1 mit Sweep. Ausgeblendet: kein Label, kein Dreieck, kein IFVG-Rahmen, keine SL/TP/Limit-Linien, keine CISD-Linie, keine HTF-FVG-Zone, keine Preisschilder und kein Plan in der Tabelle. Die Signale werden intern weiter berechnet und gezählt, deshalb bleiben blaue Signale, Alarme und Statistik gleich.
+- **Graue Signale bleiben nach dem Abschluss grau** (#34 Punkt 18). Das Ergebnis steht weiter als ✓/✗ im Label-Text. Grün/Rot nach dem Ergebnis nur für blaue Signale.
+- Unterschied zu 1.2 „ausblenden“: Dort wurden Gegen-Trend-Signale gar nicht erzeugt, ein verstecktes Long konnte also auf derselben Kerze ein Short durchlassen. In 1.2.1 werden graue Signale immer erzeugt und nur nicht gezeichnet, so gilt für beide Stellungen die Signalliste von 1.2 mit „grau markieren“ (Standard).
+- Dreiecke im Stil-Menü heißen jetzt „Graues Signal LONG / SHORT“ (wie LTF 1.7.3). Alarme laufen weiter über „Any alert() function call“, daran ändert sich nichts.
+
+**Kontrolllauf 1.2.1 (24.12.2026, Gold PEPPERSTONE:XAUUSD, Standard, vor Kosten, Datenfenster):** 1.2 und 1.2.1 (beide Stellungen) gleich.
+
+| Chart | Zeitraum | Signale | Alarm-Signale | Tabelle aggressiv | Tabelle Limit |
+|---|---|---|---|---|---|
+| M15 | ≈ 326 Tage | 865 | 81 | +65,8 R | +86,3 R |
+| H1 | ≈ 1.452 Tage | 1.012 | 141 | +53,6 R | +50,8 R |
+
 ## Ibo IFVG-CISD HTF 1.2
 
-Datei: `ibo-ifvg-cisd-htf-1.2.pine` · Basis HTF 1.1.1 · Charts M15, H1, H2, H4 · 31 Einstellungen · gebaut 18.12.2026 (Issue #34 Punkte 1–3, 7–12, 14) · TradingView „Ibo IFVG-CISD HTF 1.2“
+Datei: `archiv/ibo-ifvg-cisd-htf-1.2.pine` · Basis HTF 1.1.1 · Charts M15, H1, H2, H4 · 31 Einstellungen · gebaut 18.12.2026 (Issue #34 Punkte 1–3, 7–12, 14) · TradingView „Ibo IFVG-CISD HTF 1.2“
 
 **Neu gegenüber 1.1.1 (Nummern wie in Issue #34)**
 
