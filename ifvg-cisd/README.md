@@ -1,15 +1,15 @@
 # Ibo IFVG-CISD
 
 ICT-Modell **Inversion Fair Value Gap + CISD** (Umkehrsignal) für **M2 und M5** auf Gold (Pine Script v6).
-**Status:** 1.6 in Nutzung, **1.7.2 in Test** · aktuelle Version **1.7.2**
+**Status:** 1.6 in Nutzung, **1.7.3 in Test** · aktuelle Version **1.7.3**
 
 | Datei | Wofür |
 |---|---|
-| [`ibo-ifvg-cisd-1.7.2.pine`](ibo-ifvg-cisd-1.7.2.pine) | **Der Indikator** (in TradingView „Ibo IFVG-CISD 1.7.2“) |
+| [`ibo-ifvg-cisd-1.7.3.pine`](ibo-ifvg-cisd-1.7.3.pine) | **Der Indikator** (in TradingView „Ibo IFVG-CISD 1.7.3“) |
 | [`ibo-ifvg-cisd-1.5.pine`](ibo-ifvg-cisd-1.5.pine) | Statistik / Prüfwerkzeug (gleiche Signale, netto nach Kosten) |
 | [`ibo-ifvg-cisd-1.5-strategie.pine`](ibo-ifvg-cisd-1.5-strategie.pine) | Strategietester (gleiche Signale als Orders) |
 | [`trade-journal-vorlage.csv`](trade-journal-vorlage.csv) | Vorlage für deine Trade-Notizen (Excel, Semikolon) |
-| [`archiv/`](archiv/) | ältere Versionen 1.0 – 1.7.1 und 1.4.3 (Alternative mit HTF-Zone, nicht genutzt) |
+| [`archiv/`](archiv/) | ältere Versionen 1.0 – 1.7.2 und 1.4.3 (Alternative mit HTF-Zone, nicht genutzt) |
 | [`versionen.md`](versionen.md) | alle Änderungen und Tests je Version |
 
 ## So funktioniert es (Long, Short spiegelverkehrt)
@@ -22,6 +22,8 @@ ICT-Modell **Inversion Fair Value Gap + CISD** (Umkehrsignal) für **M2 und M5**
 7. **Handelszeiten** (zuschaltbar): zwei Fenster in deutscher Zeit, außerhalb grau ohne Alarm.
 
 Profil „Auto“: M1–M3 → M2-Profil, sonst M5-Profil. Trend-Filter M5, M15, H1, H2 oder H4. Dazu: lila Rahmen um die IFVG (Linienart/Stärke einstellbar), Rahmen und CISD-Linie verlängerbar, Lot-Rechner in der Tabelle, Statistik-Zeilen zuschaltbar.
+
+**Neu in 1.7.3 (nur Anzeige):** Schalter „Graue Signale“ (Gruppe Trend-Filter, ersetzt „Gegen-Trend-Signale“): „anzeigen“ (Standard) oder „ausblenden“. Gilt für alle grauen Signale, egal aus welchem Grund (gegen den Trend, nicht in M15-FVG, gegen USDX, außerhalb der Handelszeit, Ablehnungs-Kerze). Ausgeblendet erscheinen kein Label, kein Dreieck, kein Rahmen, keine Linien und keine Preisschilder. Graue Signale bleiben auch nach dem Abschluss grau, das Ergebnis steht als ✓/✗ im Text. Grün/Rot gibt es nur noch für blaue Signale. Blaue Signale, Alarme und R sind gleich wie in 1.7.2.
 
 **Neu in 1.7.2 (USDX-Bestätigung, nur für Gold gedacht):** Schalter „USDX-Bestätigung (H4)“ in der Gruppe Trend-Filter, Standard an: Ein Gold-Signal zählt nur, wenn der H4-Trend von PEPPERSTONE:USDX in die Gegenrichtung zeigt (Gold Long → USDX abwärts), sonst grau ohne Alarm („gegen USDX“). Dazu „M5: mit USDX-Bestätigung Alarm schon ab B“ (Gruppe Alarme, Standard an, nur wenn „Alarme ab Stufe“ = A) und der Hinweis „USDX ✓“ im Label, wenn der USDX in den letzten 3 Kerzen eine große Kerze gegen das Gold-Signal hatte (nur Anzeige). Die Tabelle zeigt den USDX-H4-Trend. Test netto Gold M5: 94 Alarm-Signale +136 R statt 109 Signale +108 R (siehe `versionen.md`).
 
