@@ -1,12 +1,12 @@
 # Ibo IFVG-CISD HTF
 
 Gleiches Umkehrsignal wie **IFVG-CISD 1.4.2** (Inversion Fair Value Gap + CISD), angepasst für die höheren Zeitrahmen **M15, H1, H2 und H4** (Pine Script v6).
-**Status:** 1.0 in Nutzung, **1.2 in Test** (Gold) · aktuelle Version **1.2**
+**Status:** 1.0 in Nutzung, **1.2.1 in Test** (Gold) · aktuelle Version **1.2.1**
 
 | Datei | Wofür |
 |---|---|
-| [`ibo-ifvg-cisd-htf-1.2.pine`](ibo-ifvg-cisd-htf-1.2.pine) | **Der Indikator** (in TradingView „Ibo IFVG-CISD HTF 1.2“) |
-| [`archiv/`](archiv/) | ältere Versionen 1.0, 1.1 und 1.1.1 |
+| [`ibo-ifvg-cisd-htf-1.2.1.pine`](ibo-ifvg-cisd-htf-1.2.1.pine) | **Der Indikator** (in TradingView „Ibo IFVG-CISD HTF 1.2.1“) |
+| [`archiv/`](archiv/) | ältere Versionen 1.0, 1.1, 1.1.1 und 1.2 |
 | [`tests.md`](tests.md) | Tests auf Gold für 1.0 (Trend-Filter, Limit-Dauer, RR, Long/Short) |
 | [`versionen.md`](versionen.md) | alle Einstellungen, Änderungen und Tests je Version |
 
@@ -19,6 +19,7 @@ Gleiches Umkehrsignal wie **IFVG-CISD 1.4.2** (Inversion Fair Value Gap + CISD),
 6. **USDX-Bestätigung** (neu in 1.1.1, Standard an, für Gold gedacht): Ein Gold-Signal zählt nur, wenn der Trend von PEPPERSTONE:USDX in die Gegenrichtung zeigt (Gold Long → USDX abwärts), sonst grau ohne Alarm („gegen USDX“). USDX-Zeitrahmen automatisch je Profil: **M15 Tag · H2 Tag · H1 und H4 aus** (H1 aus seit 1.2). Die Tabelle zeigt den USDX-Trend. Bestätigte Signale tragen „USDX ✓“ im Label, im Alarm und in der Plan-Zeile.
 7. **Setup-Stufe:** A+ (2 oder mehr Bestätigungen), A (1), B (0). Alarme Standard ab A (wählbar B / A / A+). Im H1-Profil gibt es keine Stufen (siehe Tabelle).
 8. **Handelszeiten** (neu in 1.2, Standard aus): zwei Fenster in deutscher Zeit, Signale außerhalb grau ohne Alarm.
+9. **Graue Signale** (neu in 1.2.1, nur Anzeige): Schalter „Graue Signale“ in der Gruppe Trend-Filter (ersetzt „Gegen-Trend-Signale“), „anzeigen“ (Standard) oder „ausblenden“. Gilt für alle grauen Signale, egal aus welchem Grund (gegen den Trend, nicht in der HTF-FVG, gegen USDX, außerhalb der Handelszeit, H1 mit Sweep). Ausgeblendet erscheinen kein Label, kein Dreieck, kein Rahmen, keine Linien und keine Preisschilder. Graue Signale bleiben auch nach dem Abschluss grau, das Ergebnis steht als ✓/✗ im Text. Grün/Rot gibt es nur noch für blaue Signale. Blaue Signale, Alarme und R sind gleich wie in 1.2.
 
 | Profil (Auto) | FVG-Mindestgröße | Limit gültig | HTF-FVG-Regel | Bestätigungen |
 |---|---|---|---|---|
