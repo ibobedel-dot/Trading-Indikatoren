@@ -1,0 +1,207 @@
+//@version=6
+indicator("Ibo Silver Bullet 1.0", shorttitle = "Ibo SB 1.0", overlay = true, max_lines_count = 500, max_labels_count = 500)
+
+// =====================================================================
+// IBO SILVER BULLET 1.0 — Gold M15, nur zum ANSEHEN der Signale
+// STATUS: NICHT BESTÄTIGT, NICHT FÜR ECHTES GELD.
+//   Test netto (0,375 $ Kosten je Trade): 2019–2026 481 Trades +106 R (Gewinn fast nur aus Longs),
+//   2012–2018 (cTrader) 332 Trades −15 R. Der Vorteil kam sehr wahrscheinlich vom Goldanstieg, nicht von der Regel.
+// Regeln (gleich wie Test 1.1 Silver Bullet, Variante s5, damit der Chart zu den Testzahlen passt):
+// 1 Zeitfenster: M15-Kerzen mit Eröffnung 10:00–10:59 New Yorker Zeit (meist 16:00–17:00 Wien).
+// 2 FVG (Lücke) nach Kerzenschluss: bullisch = Tief > Hoch vor 2 Kerzen, bärisch = Hoch < Tief vor 2 Kerzen.
+//   Nur die ERSTE bullische und die ERSTE bärische FVG im Fenster zählen.
+// 3 H4-Trend (letzte abgeschlossene H4-Kerze, kein Blick in die Zukunft): Schluss über letztem Pivot-Hoch (3/3) = Long,
+//   unter letztem Pivot-Tief = Short. Long nur mit Long-Trend, Short nur mit Short-Trend.
+// 4 Einstieg zum Schluss der FVG-Kerze. SL = tiefstes Tief / höchstes Hoch der letzten 12 Kerzen. Risiko mind. 2 $.
+// 5 TP = 2R. SL bleibt stehen, kein Break-even. Nur ein Trade gleichzeitig. SL und TP in derselben Kerze = SL.
+// Blau = alle Regeln erfüllt (wird im Test gezählt). Grau = erste FVG im Fenster, aber eine Regel fehlt (⚠ mit Grund).
+// Alarme: Standard AUS. Wenn eingeschaltet höchstens 2 pro Signal (Signal, Ergebnis), Bedingung „Any alert() function call“.
+// =====================================================================
+
+const float COST = 0.375    // 0,25 $ Spread inkl. Kommission + 0,125 $ Schlupf
+const float MINRISK = 2.0
+const float RR = 2.0
+
+bool showGray = input.bool(true, "Graue Signale anzeigen", tooltip = "Grau = erste FVG im Fenster, aber gegen den H4-Trend, Risiko unter 2 $ oder schon ein Trade offen. Kein Alarm, wird nicht gezählt.")
+bool showLines = input.bool(true, "Einstieg, SL und TP als Linien")
+bool showWin = input.bool(true, "Zeitfenster 10–11 Uhr New York einfärben")
+bool showTab = input.bool(true, "Statistik-Tabelle")
+float riskPct = input.float(0.5, "Risiko pro Trade in % (nur für die Tabelle)", minval = 0.01, step = 0.1)
+bool alOn = input.bool(false, "Alarme einschalten", tooltip = "Standard aus, der Indikator ist zum Ansehen gedacht. Eingeschaltet: Alarm beim blauen Signal und beim Ergebnis. Im TradingView-Alarm 'Any alert() function call' wählen.")
+
+// ---------- H4-Trend (wie im Test) ----------
+f_bos(int len) =>
+    float bph = ta.pivothigh(high, len, len)
+    float bpl = ta.pivotlow(low, len, len)
+    var float lastH = na
+    var float lastL = na
+    var int bt = 0
+    if not na(bph)
+        lastH := bph
+    if not na(bpl)
+        lastL := bpl
+    if not na(lastH) and close > lastH
+        bt := 1
+    else if not na(lastL) and close < lastL
+        bt := -1
+    bt
+int trH4 = nz(request.security(syminfo.tickerid, "240", f_bos(3)[1], lookahead = barmerge.lookahead_on))
+
+// ---------- Zeitfenster, FVG, SL-Bereich ----------
+int nyhm = hour(time, "America/New_York") * 100 + minute(time, "America/New_York")
+bool inW = nyhm >= 1000 and nyhm < 1100
+bool stW = inW and not inW[1]
+bool fvgUp = low > high[2]
+bool fvgDn = high < low[2]
+float rLo = ta.lowest(low, 12)
+float rHi = ta.highest(high, 12)
+
+bgcolor(showWin and inW ? color.new(color.blue, 93) : na, title = "Zeitfenster")
+
+f_px(float p) => str.tostring(p, format.mintick)
+f_r(float r) => (r >= 0 ? "+" : "−") + str.tostring(math.abs(r), "0.0") + " R"
+f_pc(float r) => (r >= 0 ? "+" : "−") + str.tostring(math.abs(r * riskPct), "0.0") + " %"
+
+// ---------- Zustand ----------
+var int pos = 0
+var float pE = na
+var float pSL = na
+var float pTP = na
+var int pBar = 0
+var int pT0 = 0
+var label pLb = na
+var line lE = na
+var line lS = na
+var line lT = na
+var bool uL = false
+var bool uS = false
+var int nSig = 0
+var int nWin = 0
+var int nL = 0
+var int nS = 0
+var float rSum = 0.0
+var float rL = 0.0
+var float rS = 0.0
+var float eqPk = 0.0
+var float dd = 0.0
+var int firstT = na
+// Kontrolle gegen den Test: Trades mit Einstieg 01.01.–27.12.2026 (Test: 72 Trades, +26,2 R)
+var int n26 = 0
+var float r26 = 0.0
+
+if barstate.isconfirmed
+    // offenen Trade prüfen (erst ab der Kerze nach dem Einstieg)
+    if pos != 0 and bar_index > pBar
+        bool slHit = pos == 1 ? low <= pSL : high >= pSL
+        bool tpHit = pos == 1 ? high >= pTP : low <= pTP
+        if slHit or tpHit
+            float rk = math.abs(pE - pSL)
+            float r = (slHit ? -1.0 : math.abs(pTP - pE) / rk) - COST / rk
+            nSig += 1
+            nWin += slHit ? 0 : 1
+            rSum += r
+            if pos == 1
+                nL += 1
+                rL += r
+            else
+                nS += 1
+                rS += r
+            eqPk := math.max(eqPk, rSum)
+            dd := math.max(dd, eqPk - rSum)
+            int tE = pT0
+            if year(tE, "UTC") == 2026 and tE < timestamp("UTC", 2026, 12, 28, 0, 0)
+                n26 += 1
+                r26 += r
+            label.set_text(pLb, label.get_text(pLb) + "\n" + (slHit ? "✗ " : "✓ ") + f_r(r))
+            if showLines
+                line.set_x2(lE, bar_index)
+                line.set_x2(lS, bar_index)
+                line.set_x2(lT, bar_index)
+            if alOn
+                alert("Silver Bullet " + syminfo.ticker + " M15: " + (pos == 1 ? "Long" : "Short") + (slHit ? " SL" : " TP") + " " + f_r(r) + " netto (nur ansehen, nicht bestätigt)", alert.freq_once_per_bar_close)
+            pos := 0
+        else if showLines
+            line.set_x2(lE, bar_index)
+            line.set_x2(lS, bar_index)
+            line.set_x2(lT, bar_index)
+
+    // neue Signale im Fenster
+    if stW
+        uL := false
+        uS := false
+    if inW
+        for side = 0 to 1
+            int d = side == 0 ? 1 : -1
+            bool isF = d == 1 ? fvgUp : fvgDn
+            bool used = d == 1 ? uL : uS
+            if isF and not used
+                if d == 1
+                    uL := true
+                else
+                    uS := true
+                float en = close
+                float sl = d == 1 ? rLo : rHi
+                float rk = math.abs(en - sl)
+                bool badSide = d == 1 ? sl >= en : sl <= en
+                string why = trH4 != d ? "gegen H4-Trend" : pos != 0 ? "Trade offen" : badSide ? "SL ungültig" : rk < MINRISK ? "Risiko " + str.tostring(rk, "0.00") + " $ < 2 $" : ""
+                string nm = d == 1 ? "SB Long" : "SB Short"
+                float yL = d == 1 ? low : high
+                string stl = d == 1 ? label.style_label_up : label.style_label_down
+                if why == ""
+                    float tp = en + d * rk * RR
+                    pos := d
+                    pE := en
+                    pSL := sl
+                    pTP := tp
+                    pBar := bar_index
+                    pT0 := time
+                    if na(firstT)
+                        firstT := time
+                    string tip = nm + "\nEinstieg " + f_px(en) + "\nSL " + f_px(sl) + "\nTP " + f_px(tp) + " (2R)\nRisiko " + str.tostring(rk, "0.00") + " $, Kosten " + str.tostring(COST / rk, "0.00") + " R\nH4-Trend " + (trH4 == 1 ? "Long" : "Short")
+                    pLb := label.new(bar_index, yL, nm, style = stl, color = color.new(color.blue, 20), textcolor = color.white, size = size.small, tooltip = tip)
+                    if showLines
+                        lE := line.new(bar_index, en, bar_index + 1, en, color = color.blue, width = 1)
+                        lS := line.new(bar_index, sl, bar_index + 1, sl, color = color.red, width = 1)
+                        lT := line.new(bar_index, tp, bar_index + 1, tp, color = color.green, width = 1)
+                    if alOn
+                        alert("Silver Bullet " + syminfo.ticker + " M15 " + (d == 1 ? "LONG" : "SHORT") + ": Einstieg " + f_px(en) + ", SL " + f_px(sl) + ", TP " + f_px(tp) + " (2R). Nur ansehen, nicht bestätigt, kein Echtgeld.", alert.freq_once_per_bar_close)
+                else if showGray
+                    label.new(bar_index, yL, nm + " ⚠", style = stl, color = color.new(color.gray, 40), textcolor = color.white, size = size.tiny, tooltip = "Grau, kein Alarm, nicht gezählt: " + why)
+
+// ---------- Werte für das Datenfenster (Kontrolle) ----------
+plot(nSig, "Trades abgeschlossen", display = display.data_window)
+plot(rSum, "R netto gesamt", display = display.data_window)
+plot(n26, "Kontrolle 2026 Trades", display = display.data_window)
+plot(r26, "Kontrolle 2026 R", display = display.data_window)
+plot(firstT, "Erster Trade (Zeit)", display = display.none)
+
+// ---------- Tabelle ----------
+var table tb = table.new(position.top_right, 2, 12, bgcolor = color.new(color.white, 10), border_width = 1, border_color = color.new(color.gray, 70))
+if showTab and barstate.islast
+    color cH = color.new(color.blue, 20)
+    color cW = color.orange
+    string tf = timeframe.period == "15" ? "" : " · nur für M15 gedacht!"
+    table.cell(tb, 0, 0, "Ibo Silver Bullet 1.0", text_color = color.white, bgcolor = cH, text_size = size.small)
+    table.cell(tb, 1, 0, "nur ansehen", text_color = color.white, bgcolor = cH, text_size = size.small)
+    table.cell(tb, 0, 1, "Status", text_size = size.small)
+    table.cell(tb, 1, 1, "nicht bestätigt, kein Echtgeld" + tf, text_color = color.white, bgcolor = cW, text_size = size.small)
+    table.cell(tb, 0, 2, "H4-Trend", text_size = size.small)
+    table.cell(tb, 1, 2, trH4 == 1 ? "Long" : trH4 == -1 ? "Short" : "keiner", text_color = trH4 == 1 ? color.green : trH4 == -1 ? color.red : color.gray, text_size = size.small)
+    table.cell(tb, 0, 3, "Offener Trade", text_size = size.small)
+    table.cell(tb, 1, 3, pos == 0 ? "–" : (pos == 1 ? "Long " : "Short ") + f_px(pE) + " · SL " + f_px(pSL) + " · TP " + f_px(pTP), text_size = size.small)
+    table.cell(tb, 0, 4, "Zeitraum im Chart", text_size = size.small)
+    table.cell(tb, 1, 4, na(firstT) ? "–" : "ab " + str.format_time(firstT, "dd.MM.yyyy", "Europe/Vienna"), text_size = size.small)
+    table.cell(tb, 0, 5, "Signale (abgeschlossen)", text_size = size.small)
+    table.cell(tb, 1, 5, str.tostring(nSig) + "  (TP " + str.tostring(nWin) + " / SL " + str.tostring(nSig - nWin) + ")", text_size = size.small)
+    table.cell(tb, 0, 6, "R netto", text_size = size.small)
+    table.cell(tb, 1, 6, f_r(rSum) + "  (≈ " + f_pc(rSum) + ")", text_color = rSum >= 0 ? color.green : color.red, text_size = size.small)
+    table.cell(tb, 0, 7, "R pro Signal", text_size = size.small)
+    table.cell(tb, 1, 7, nSig > 0 ? str.tostring(rSum / nSig, "0.00") + " R" : "–", text_size = size.small)
+    table.cell(tb, 0, 8, "Drawdown", text_size = size.small)
+    table.cell(tb, 1, 8, str.tostring(dd, "0.0") + " R  (≈ " + str.tostring(dd * riskPct, "0.0") + " %)", text_size = size.small)
+    table.cell(tb, 0, 9, "Long / Short", text_size = size.small)
+    table.cell(tb, 1, 9, str.tostring(nL) + " / " + f_r(rL) + "   ·   " + str.tostring(nS) + " / " + f_r(rS), text_size = size.small)
+    table.cell(tb, 0, 10, "Test 2019–2026", text_size = size.small)
+    table.cell(tb, 1, 10, "481 Trades, +106 R (fast nur Longs)", text_size = size.small)
+    table.cell(tb, 0, 11, "Test 2012–2018", text_size = size.small)
+    table.cell(tb, 1, 11, "332 Trades, −15 R → nicht bestanden", text_color = color.red, text_size = size.small)
